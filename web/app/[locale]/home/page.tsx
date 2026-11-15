@@ -10,6 +10,11 @@ import { api, ApiError, BrowseItem } from "../../lib/api";
 import MultiSelect from "../../components/MultiSelect";
 import { useTax } from "../../lib/taxo";
 import { useT } from "../../../i18n/useT";
+import ApplyGate from "../../components/ApplyGate";
+import BookmarkIcon from "../../components/BookmarkIcon";
+import Ring from "../../components/Ring";
+import { completeness } from "../../lib/completeness";
+import { loadProfileRemote, type Profile } from "../../lib/store";
 
 const PAGE = 12;
 type Scope = "all" | "suitable";
@@ -18,6 +23,9 @@ export default function HomePage() {
   const tr = useT();
   const router = useRouter();
   const { toast, show } = useToast();
+  const [prof, setProf] = useState<Profile | null>(null);
+  const levelItems = useTax("education_level").items;
+  useEffect(() => { loadProfileRemote().then(setProf).catch(() => {}); }, []);
   const sectors = useTax("sector").items;
   const cities = useTax("city").items;
   const skillOpts = useTax("skill").items;
@@ -80,12 +88,30 @@ export default function HomePage() {
             <p className="reco-sub">{tr("Browse every listing, see where you are eligible, and check your match before you apply.")}</p>
             <div className="reco-actions">
               <Link href="/recommendations" className="apply-btn linklike">★ {tr("My top matches")}</Link>
-              <Link href="/saved" className="reco-edit">♥ {tr("Saved")}</Link>
+              <Link href="/saved" className="reco-edit"><BookmarkIcon filled /> {tr("Saved")}</Link>
               <Link href="/pmis-check" className="reco-edit">✓ {tr("Can I apply to PMIS?")}</Link>
               <Link href="/profile/edit" className="reco-edit">{tr("Edit profile")}</Link>
             </div>
           </div>
         </div>
+        {prof && (() => {
+          const c = completeness(prof, levelItems.find((i) => i.name === prof.education)?.id, tr);
+          const todo = c.items.filter((i) => !i.done);
+          if (c.percent === 100 && todo.length === 0) return null;
+          return (
+            <div className="complete-card card-rise" role="region" aria-label={tr("Profile completeness")}>
+              <div className="complete-ring"><Ring value={c.percent} /></div>
+              <div className="complete-body">
+                <h2>{c.percent === 100 ? tr("Your profile is ready") : `${tr("Your profile is")} ${c.percent}% ${tr("complete")}`}</h2>
+                <p>{c.percent === 100 ? tr("Add the optional details below to improve your matches.") : tr("The more you add, the better your matches.")}</p>
+                <div className="complete-todo">
+                  {todo.map((i) => <Link key={i.key} href="/profile/edit">+ {i.label}{i.optional ? ` (${tr("optional")})` : ""}</Link>)}
+                </div>
+              </div>
+              <Link href="/profile/edit" className="apply-btn linklike">{c.next ? `${tr("Add")}: ${c.next.label}` : tr("Edit profile")}</Link>
+            </div>
+          );
+        })()}
         <p className="notice">ⓘ {tr("These are demo listings (sample data), not official PMIS vacancies. Apply only on the official PMIS portal.")}</p>
 
         <div className="tabs" role="tablist" aria-label={tr("Internship views")}>
@@ -150,8 +176,8 @@ export default function HomePage() {
               <div className="job-bottom">
                 <button type="button" className="ghost-btn" onClick={() => setOpen(j.internship_id)}>{tr("Check match")}</button>
                 <div>
-                  <button type="button" className={`save-btn ${j.saved ? "on" : ""}`} aria-pressed={j.saved} aria-label={tr("Save internship")} onClick={() => toggleSave(j)}>{j.saved ? "♥" : "♡"}</button>
-                  <a className="apply-btn linklike" href={j.apply_url} target="_blank" rel="noopener noreferrer">{tr("Apply on PMIS")}</a>
+                  <button type="button" className={`save-btn ${j.saved ? "on" : ""}`} aria-pressed={j.saved} aria-label={j.saved ? tr("Remove from saved") : tr("Save internship")} onClick={() => toggleSave(j)}><BookmarkIcon filled={!!j.saved} /></button>
+                  <ApplyGate href={j.apply_url} />
                 </div>
               </div>
               <ApplyHelp />

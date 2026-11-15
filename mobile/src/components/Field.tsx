@@ -2,12 +2,14 @@ import React, { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from "react-native";
 import { useTheme, Colors, fonts } from "../theme";
 import MicButton from "./MicButton";
+import { useI18n } from "../i18n";
 
 type Props = TextInputProps & { label: string; secure?: boolean; rightLabel?: string; onRightPress?: () => void; hint?: string; voice?: boolean };
 
 export default function Field({ label, secure, rightLabel, onRightPress, hint, voice, ...rest }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
+  const { t } = useI18n();
   const [focus, setFocus] = useState(false);
   const [hidden, setHidden] = useState(true);
   return (
@@ -31,8 +33,8 @@ export default function Field({ label, secure, rightLabel, onRightPress, hint, v
           style={[styles.input, voice && { flex: 1 }, focus && styles.focus, secure && { paddingRight: 70 }]}
         />
         {secure ? (
-          <Pressable style={styles.show} onPress={() => setHidden(!hidden)} hitSlop={8} accessibilityRole="button">
-            <Text style={styles.link}>{hidden ? "Show" : "Hide"}</Text>
+          <Pressable style={styles.show} onPress={() => setHidden(!hidden)} hitSlop={8} accessibilityRole="button" accessibilityLabel={hidden ? t("Show password") : t("Hide password")}>
+            <Text style={styles.link}>{hidden ? t("Show") : t("Hide")}</Text>
           </Pressable>
         ) : null}
         {voice ? <MicButton onText={(x) => rest.onChangeText?.(x)} /> : null}

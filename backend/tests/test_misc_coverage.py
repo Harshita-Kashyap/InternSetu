@@ -1,23 +1,12 @@
 import pytest
 
-from app.core.validators import clean_free_text, clean_name, normalize_mobile, validate_password
+from app.core.validators import clean_free_text, clean_name, validate_password
 from tests.conftest import API, auth_header, make_admin, register
 
 
 def test_root_and_health(client):
     assert client.get("/").json()["status"] == "running"
     assert client.get("/health").status_code == 200
-
-
-@pytest.mark.parametrize("raw", ["9876543210", "+91 98765 43210", "09876543210", "919876543210", "(98765)-43210"])
-def test_mobile_formats_normalise(raw):
-    assert normalize_mobile(raw) == "9876543210"
-
-
-@pytest.mark.parametrize("raw", ["12345", "5876543210", "98765432101234", "abcdefghij"])
-def test_bad_mobiles_are_refused(raw):
-    with pytest.raises(ValueError):
-        normalize_mobile(raw)
 
 
 def test_password_rules():

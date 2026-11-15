@@ -13,7 +13,18 @@
    "skill_ids": [
     "SK-EVERY-001",
     "SK-AGRI-001"
-   ]
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
   },
   {
    "id": "ACT-002",
@@ -27,7 +38,18 @@
    "skill_ids": [
     "SK-EVERY-002",
     "SK-AGRI-008"
-   ]
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
   },
   {
    "id": "ACT-003",
@@ -40,7 +62,147 @@
    },
    "skill_ids": [
     "SK-EVERY-003"
-   ]
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
+  },
+  {
+   "id": "ACT-018",
+   "icon": "🏘️",
+   "label": {
+    "en": "Worked with people in my village",
+    "hi": "गाँव में लोगों के साथ काम किया",
+    "mr": "गावात लोकांसोबत काम केले",
+    "bn": "আমার গ্রামের মানুষের সঙ্গে কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-017",
+    "SK-GOV-002"
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
+  },
+  {
+   "id": "ACT-036",
+   "icon": "🌱",
+   "label": {
+    "en": "Grew vegetables, fruit or plants",
+    "hi": "सब्ज़ी, फल या पौधे उगाए",
+    "mr": "भाजीपाला, फळे किंवा रोपे वाढवली",
+    "bn": "সবজি, ফল বা গাছ ফলিয়েছি"
+   },
+   "skill_ids": [
+    "SK-AGRI-005",
+    "SK-AGRI-004",
+    "SK-AGRI-002"
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
+  },
+  {
+   "id": "ACT-037",
+   "icon": "🧑‍🌾",
+   "label": {
+    "en": "Helped farmers with advice or schemes",
+    "hi": "किसानों को सलाह या योजनाओं में मदद की",
+    "mr": "शेतकऱ्यांना सल्ला किंवा योजनांमध्ये मदत केली",
+    "bn": "কৃষকদের পরামর্শ বা সরকারি প্রকল্পে সাহায্য করেছি"
+   },
+   "skill_ids": [
+    "SK-AGRI-003",
+    "SK-AGRI-006",
+    "SK-GOV-004"
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
+  },
+  {
+   "id": "ACT-038",
+   "icon": "💧",
+   "label": {
+    "en": "Looked after water, waste or cleanliness work",
+    "hi": "पानी, कचरे या सफ़ाई का काम संभाला",
+    "mr": "पाणी, कचरा किंवा स्वच्छतेचे काम पाहिले",
+    "bn": "পানি, বর্জ্য বা পরিচ্ছন্নতার কাজ দেখেছি"
+   },
+   "skill_ids": [
+    "SK-ENV-006",
+    "SK-ENV-002",
+    "SK-HEALTH-010"
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
+  },
+  {
+   "id": "ACT-039",
+   "icon": "🏛️",
+   "label": {
+    "en": "Worked in a panchayat or government office",
+    "hi": "पंचायत या सरकारी दफ़्तर में काम किया",
+    "mr": "पंचायत किंवा सरकारी कार्यालयात काम केले",
+    "bn": "পঞ্চায়েত বা সরকারি অফিসে কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-GOV-006",
+    "SK-GOV-005",
+    "SK-GOV-001"
+   ],
+   "group": {
+    "id": "farm",
+    "icon": "🌾",
+    "label": {
+     "en": "Farming and village work",
+     "hi": "खेती और गाँव का काम",
+     "mr": "शेती आणि गावातील काम",
+     "bn": "কৃষি ও গ্রামের কাজ"
+    },
+    "order": 0
+   }
   },
   {
    "id": "ACT-004",
@@ -55,46 +217,18 @@
     "SK-EVERY-004",
     "SK-SALES-005",
     "SK-EVERY-014"
-   ]
-  },
-  {
-   "id": "ACT-005",
-   "icon": "🧵",
-   "label": {
-    "en": "Stitched clothes",
-    "hi": "कपड़े सिले",
-    "mr": "कपडे शिवले",
-    "bn": "জামাকাপড় সেলাই করেছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-005"
-   ]
-  },
-  {
-   "id": "ACT-006",
-   "icon": "🧶",
-   "label": {
-    "en": "Weaving or handicraft",
-    "hi": "बुनाई या हस्तशिल्प",
-    "mr": "विणकाम किंवा हस्तकला",
-    "bn": "তাঁত বা হস্তশিল্পের কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-012"
-   ]
-  },
-  {
-   "id": "ACT-007",
-   "icon": "🚗",
-   "label": {
-    "en": "Drove a car, auto or bike for work",
-    "hi": "काम के लिए गाड़ी या बाइक चलाई",
-    "mr": "कामासाठी गाडी किंवा बाइक चालवली",
-    "bn": "কাজের জন্য গাড়ি, অটো বা বাইক চালিয়েছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-006"
-   ]
+   ],
+   "group": {
+    "id": "shop",
+    "icon": "🛍️",
+    "label": {
+     "en": "Shops, sales and customers",
+     "hi": "दुकान, बिक्री और ग्राहक",
+     "mr": "दुकान, विक्री आणि ग्राहक",
+     "bn": "দোকান, বিক্রি ও গ্রাহক"
+    },
+    "order": 1
+   }
   },
   {
    "id": "ACT-008",
@@ -107,155 +241,18 @@
    },
    "skill_ids": [
     "SK-EVERY-007"
-   ]
-  },
-  {
-   "id": "ACT-009",
-   "icon": "🍳",
-   "label": {
-    "en": "Cooked for many people",
-    "hi": "कई लोगों के लिए खाना बनाया",
-    "mr": "अनेक लोकांसाठी स्वयंपाक केला",
-    "bn": "অনেক মানুষের জন্য রান্না করেছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-008"
-   ]
-  },
-  {
-   "id": "ACT-010",
-   "icon": "💡",
-   "label": {
-    "en": "Fixed electrical wiring",
-    "hi": "बिजली की वायरिंग ठीक की",
-    "mr": "विजेची वायरिंग दुरुस्त केली",
-    "bn": "বৈদ্যুতিক তার সারিয়েছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-009",
-    "SK-ELEC-006"
-   ]
-  },
-  {
-   "id": "ACT-011",
-   "icon": "🚰",
-   "label": {
-    "en": "Fixed taps or pipes",
-    "hi": "नल या पाइप ठीक किए",
-    "mr": "नळ किंवा पाइप दुरुस्त केले",
-    "bn": "কল বা পাইপ সারিয়েছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-010"
-   ]
-  },
-  {
-   "id": "ACT-012",
-   "icon": "🪚",
-   "label": {
-    "en": "Did wood work",
-    "hi": "लकड़ी का काम किया",
-    "mr": "लाकडाचे काम केले",
-    "bn": "কাঠের কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-011"
-   ]
-  },
-  {
-   "id": "ACT-013",
-   "icon": "📦",
-   "label": {
-    "en": "Loaded, packed or moved goods",
-    "hi": "सामान चढ़ाया, पैक किया या पहुँचाया",
-    "mr": "माल चढवला, पॅक केला किंवा पोहोचवला",
-    "bn": "মাল তুলেছি, প্যাক করেছি বা সরিয়েছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-013"
-   ]
-  },
-  {
-   "id": "ACT-014",
-   "icon": "📒",
-   "label": {
-    "en": "Kept accounts or counted cash",
-    "hi": "हिसाब रखा या नकद गिना",
-    "mr": "हिशोब ठेवला किंवा रोख मोजली",
-    "bn": "হিসাব রেখেছি বা নগদ টাকা গুনেছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-014",
-    "SK-FIN-002"
-   ]
-  },
-  {
-   "id": "ACT-015",
-   "icon": "⌨️",
-   "label": {
-    "en": "Typed or entered data on a computer",
-    "hi": "कंप्यूटर पर टाइपिंग या डेटा एंट्री की",
-    "mr": "संगणकावर टायपिंग किंवा डेटा एंट्री केली",
-    "bn": "কম্পিউটারে টাইপ করেছি বা তথ্য ঢুকিয়েছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-015",
-    "SK-OFFICE-006"
-   ]
-  },
-  {
-   "id": "ACT-016",
-   "icon": "🔧",
-   "label": {
-    "en": "Repaired mobile phones",
-    "hi": "मोबाइल फोन ठीक किए",
-    "mr": "मोबाइल फोन दुरुस्त केले",
-    "bn": "মোবাইল ফোন সারিয়েছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-016"
-   ]
-  },
-  {
-   "id": "ACT-017",
-   "icon": "🛠️",
-   "label": {
-    "en": "Repaired machines",
-    "hi": "मशीनें ठीक कीं",
-    "mr": "यंत्रे दुरुस्त केली",
-    "bn": "যন্ত্র সারিয়েছি"
-   },
-   "skill_ids": [
-    "SK-ENGG-014"
-   ]
-  },
-  {
-   "id": "ACT-018",
-   "icon": "🏘️",
-   "label": {
-    "en": "Worked with people in my village",
-    "hi": "गाँव में लोगों के साथ काम किया",
-    "mr": "गावात लोकांसोबत काम केले",
-    "bn": "আমার গ্রামের মানুষের সঙ্গে কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-EVERY-017",
-    "SK-GOV-002"
-   ]
-  },
-  {
-   "id": "ACT-019",
-   "icon": "🩹",
-   "label": {
-    "en": "Gave first aid or cared for the sick",
-    "hi": "प्राथमिक उपचार दिया या बीमारों की देखभाल की",
-    "mr": "प्रथमोपचार दिला किंवा आजारी लोकांची काळजी घेतली",
-    "bn": "প্রাথমিক চিকিৎসা দিয়েছি বা অসুস্থদের যত্ন নিয়েছি"
-   },
-   "skill_ids": [
-    "SK-HEALTH-004",
-    "SK-HEALTH-001"
-   ]
+   ],
+   "group": {
+    "id": "shop",
+    "icon": "🛍️",
+    "label": {
+     "en": "Shops, sales and customers",
+     "hi": "दुकान, बिक्री और ग्राहक",
+     "mr": "दुकान, विक्री आणि ग्राहक",
+     "bn": "দোকান, বিক্রি ও গ্রাহক"
+    },
+    "order": 1
+   }
   },
   {
    "id": "ACT-020",
@@ -269,7 +266,477 @@
    "skill_ids": [
     "SK-CUST-001",
     "SK-COMM-002"
-   ]
+   ],
+   "group": {
+    "id": "shop",
+    "icon": "🛍️",
+    "label": {
+     "en": "Shops, sales and customers",
+     "hi": "दुकान, बिक्री और ग्राहक",
+     "mr": "दुकान, विक्री आणि ग्राहक",
+     "bn": "দোকান, বিক্রি ও গ্রাহক"
+    },
+    "order": 1
+   }
+  },
+  {
+   "id": "ACT-046",
+   "icon": "📞",
+   "label": {
+    "en": "Answered calls or complaints",
+    "hi": "कॉल या शिकायतें सुनीं",
+    "mr": "कॉल किंवा तक्रारी हाताळल्या",
+    "bn": "ফোন বা অভিযোগ সামলেছি"
+   },
+   "skill_ids": [
+    "SK-CUST-003",
+    "SK-CUST-002",
+    "SK-CUST-005"
+   ],
+   "group": {
+    "id": "shop",
+    "icon": "🛍️",
+    "label": {
+     "en": "Shops, sales and customers",
+     "hi": "दुकान, बिक्री और ग्राहक",
+     "mr": "दुकान, विक्री आणि ग्राहक",
+     "bn": "দোকান, বিক্রি ও গ্রাহক"
+    },
+    "order": 1
+   }
+  },
+  {
+   "id": "ACT-047",
+   "icon": "🤝",
+   "label": {
+    "en": "Sold products or found new customers",
+    "hi": "सामान बेचा या नए ग्राहक खोजे",
+    "mr": "माल विकला किंवा नवे ग्राहक शोधले",
+    "bn": "পণ্য বিক্রি করেছি বা নতুন গ্রাহক খুঁজেছি"
+   },
+   "skill_ids": [
+    "SK-SALES-001",
+    "SK-SALES-002",
+    "SK-SALES-008",
+    "SK-SALES-004",
+    "SK-SALES-006"
+   ],
+   "group": {
+    "id": "shop",
+    "icon": "🛍️",
+    "label": {
+     "en": "Shops, sales and customers",
+     "hi": "दुकान, बिक्री और ग्राहक",
+     "mr": "दुकान, विक्री आणि ग्राहक",
+     "bn": "দোকান, বিক্রি ও গ্রাহক"
+    },
+    "order": 1
+   }
+  },
+  {
+   "id": "ACT-048",
+   "icon": "📣",
+   "label": {
+    "en": "Promoted a business on social media",
+    "hi": "सोशल मीडिया पर व्यापार का प्रचार किया",
+    "mr": "सोशल मीडियावर व्यवसायाचा प्रचार केला",
+    "bn": "সোশ্যাল মিডিয়ায় ব্যবসার প্রচার করেছি"
+   },
+   "skill_ids": [
+    "SK-MKT-011",
+    "SK-MKT-004",
+    "SK-MKT-005",
+    "SK-MKT-006",
+    "SK-MKT-013",
+    "SK-MKT-008",
+    "SK-DATA-013"
+   ],
+   "group": {
+    "id": "shop",
+    "icon": "🛍️",
+    "label": {
+     "en": "Shops, sales and customers",
+     "hi": "दुकान, बिक्री और ग्राहक",
+     "mr": "दुकान, विक्री आणि ग्राहक",
+     "bn": "দোকান, বিক্রি ও গ্রাহক"
+    },
+    "order": 1
+   }
+  },
+  {
+   "id": "ACT-007",
+   "icon": "🚗",
+   "label": {
+    "en": "Drove a car, auto or bike for work",
+    "hi": "काम के लिए गाड़ी या बाइक चलाई",
+    "mr": "कामासाठी गाडी किंवा बाइक चालवली",
+    "bn": "কাজের জন্য গাড়ি, অটো বা বাইক চালিয়েছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-006"
+   ],
+   "group": {
+    "id": "move",
+    "icon": "🚚",
+    "label": {
+     "en": "Driving, delivery and stock",
+     "hi": "ड्राइविंग, डिलीवरी और स्टॉक",
+     "mr": "ड्रायव्हिंग, डिलिव्हरी आणि साठा",
+     "bn": "গাড়ি চালানো, ডেলিভারি ও মজুত"
+    },
+    "order": 2
+   }
+  },
+  {
+   "id": "ACT-013",
+   "icon": "📦",
+   "label": {
+    "en": "Loaded, packed or moved goods",
+    "hi": "सामान चढ़ाया, पैक किया या पहुँचाया",
+    "mr": "माल चढवला, पॅक केला किंवा पोहोचवला",
+    "bn": "মাল তুলেছি, প্যাক করেছি বা সরিয়েছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-013"
+   ],
+   "group": {
+    "id": "move",
+    "icon": "🚚",
+    "label": {
+     "en": "Driving, delivery and stock",
+     "hi": "ड्राइविंग, डिलीवरी और स्टॉक",
+     "mr": "ड्रायव्हिंग, डिलिव्हरी आणि साठा",
+     "bn": "গাড়ি চালানো, ডেলিভারি ও মজুত"
+    },
+    "order": 2
+   }
+  },
+  {
+   "id": "ACT-022",
+   "icon": "🔥",
+   "label": {
+    "en": "Delivered gas cylinders",
+    "hi": "गैस सिलेंडर पहुँचाए",
+    "mr": "गॅस सिलिंडर पोहोचवले",
+    "bn": "গ্যাস সিলিন্ডার পৌঁছে দিয়েছি"
+   },
+   "skill_ids": [
+    "SK-OILGAS-003"
+   ],
+   "group": {
+    "id": "move",
+    "icon": "🚚",
+    "label": {
+     "en": "Driving, delivery and stock",
+     "hi": "ड्राइविंग, डिलीवरी और स्टॉक",
+     "mr": "ड्रायव्हिंग, डिलिव्हरी आणि साठा",
+     "bn": "গাড়ি চালানো, ডেলিভারি ও মজুত"
+    },
+    "order": 2
+   }
+  },
+  {
+   "id": "ACT-034",
+   "icon": "🏬",
+   "label": {
+    "en": "Managed stock in a store or godown",
+    "hi": "दुकान या गोदाम में स्टॉक संभाला",
+    "mr": "दुकान किंवा गोदामातील माल सांभाळला",
+    "bn": "দোকান বা গুদামে মজুত মাল সামলেছি"
+   },
+   "skill_ids": [
+    "SK-LOGI-002",
+    "SK-LOGI-003",
+    "SK-LOGI-005"
+   ],
+   "group": {
+    "id": "move",
+    "icon": "🚚",
+    "label": {
+     "en": "Driving, delivery and stock",
+     "hi": "ड्राइविंग, डिलीवरी और स्टॉक",
+     "mr": "ड्रायव्हिंग, डिलिव्हरी आणि साठा",
+     "bn": "গাড়ি চালানো, ডেলিভারি ও মজুত"
+    },
+    "order": 2
+   }
+  },
+  {
+   "id": "ACT-035",
+   "icon": "🚚",
+   "label": {
+    "en": "Planned deliveries or managed vehicles",
+    "hi": "डिलीवरी की योजना बनाई या गाड़ियाँ संभालीं",
+    "mr": "डिलिव्हरीचे नियोजन केले किंवा वाहने सांभाळली",
+    "bn": "ডেলিভারির পরিকল্পনা করেছি বা গাড়ি সামলেছি"
+   },
+   "skill_ids": [
+    "SK-LOGI-004",
+    "SK-LOGI-007",
+    "SK-LOGI-001",
+    "SK-LOGI-008"
+   ],
+   "group": {
+    "id": "move",
+    "icon": "🚚",
+    "label": {
+     "en": "Driving, delivery and stock",
+     "hi": "ड्राइविंग, डिलीवरी और स्टॉक",
+     "mr": "ड्रायव्हिंग, डिलिव्हरी आणि साठा",
+     "bn": "গাড়ি চালানো, ডেলিভারি ও মজুত"
+    },
+    "order": 2
+   }
+  },
+  {
+   "id": "ACT-005",
+   "icon": "🧵",
+   "label": {
+    "en": "Stitched clothes",
+    "hi": "कपड़े सिले",
+    "mr": "कपडे शिवले",
+    "bn": "জামাকাপড় সেলাই করেছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-005"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-006",
+   "icon": "🧶",
+   "label": {
+    "en": "Weaving or handicraft",
+    "hi": "बुनाई या हस्तशिल्प",
+    "mr": "विणकाम किंवा हस्तकला",
+    "bn": "তাঁত বা হস্তশিল্পের কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-012"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-010",
+   "icon": "💡",
+   "label": {
+    "en": "Fixed electrical wiring",
+    "hi": "बिजली की वायरिंग ठीक की",
+    "mr": "विजेची वायरिंग दुरुस्त केली",
+    "bn": "বৈদ্যুতিক তার সারিয়েছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-009",
+    "SK-ELEC-006"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-011",
+   "icon": "🚰",
+   "label": {
+    "en": "Fixed taps or pipes",
+    "hi": "नल या पाइप ठीक किए",
+    "mr": "नळ किंवा पाइप दुरुस्त केले",
+    "bn": "কল বা পাইপ সারিয়েছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-010"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-012",
+   "icon": "🪚",
+   "label": {
+    "en": "Did wood work",
+    "hi": "लकड़ी का काम किया",
+    "mr": "लाकडाचे काम केले",
+    "bn": "কাঠের কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-011"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-016",
+   "icon": "🔧",
+   "label": {
+    "en": "Repaired mobile phones",
+    "hi": "मोबाइल फोन ठीक किए",
+    "mr": "मोबाइल फोन दुरुस्त केले",
+    "bn": "মোবাইল ফোন সারিয়েছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-016"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-017",
+   "icon": "🛠️",
+   "label": {
+    "en": "Repaired machines",
+    "hi": "मशीनें ठीक कीं",
+    "mr": "यंत्रे दुरुस्त केली",
+    "bn": "যন্ত্র সারিয়েছি"
+   },
+   "skill_ids": [
+    "SK-ENGG-014"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-024",
+   "icon": "☀️",
+   "label": {
+    "en": "Installed solar or electrical equipment",
+    "hi": "सोलर या बिजली के उपकरण लगाए",
+    "mr": "सोलर किंवा विद्युत उपकरणे बसवली",
+    "bn": "সোলার বা বৈদ্যুতিক সরঞ্জাম বসিয়েছি"
+   },
+   "skill_ids": [
+    "SK-ELEC-006",
+    "SK-ELEC-010"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-030",
+   "icon": "🏭",
+   "label": {
+    "en": "Worked in a factory or workshop",
+    "hi": "फैक्ट्री या वर्कशॉप में काम किया",
+    "mr": "कारखान्यात किंवा वर्कशॉपमध्ये काम केले",
+    "bn": "কারখানা বা ওয়ার্কশপে কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-ENGG-006",
+    "SK-ENGG-016",
+    "SK-ENGG-007"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
+  },
+  {
+   "id": "ACT-061",
+   "icon": "🔌",
+   "label": {
+    "en": "Built electronics or sensor projects",
+    "hi": "इलेक्ट्रॉनिक्स या सेंसर प्रोजेक्ट बनाए",
+    "mr": "इलेक्ट्रॉनिक्स किंवा सेन्सर प्रकल्प बनवले",
+    "bn": "ইলেকট্রনিক্স বা সেন্সরের প্রজেক্ট বানিয়েছি"
+   },
+   "skill_ids": [
+    "SK-ELEC-003",
+    "SK-ELEC-004",
+    "SK-ELEC-007",
+    "SK-ELEC-008",
+    "SK-ELEC-009",
+    "SK-ELEC-005",
+    "SK-ENGG-010"
+   ],
+   "group": {
+    "id": "trades",
+    "icon": "🔧",
+    "label": {
+     "en": "Repair and making things",
+     "hi": "मरम्मत और चीज़ें बनाना",
+     "mr": "दुरुस्ती आणि वस्तू बनवणे",
+     "bn": "মেরামত ও জিনিস তৈরি"
+    },
+    "order": 3
+   }
   },
   {
    "id": "ACT-021",
@@ -283,20 +750,18 @@
    "skill_ids": [
     "SK-OILGAS-002",
     "SK-OILGAS-001"
-   ]
-  },
-  {
-   "id": "ACT-022",
-   "icon": "🔥",
-   "label": {
-    "en": "Delivered gas cylinders",
-    "hi": "गैस सिलेंडर पहुँचाए",
-    "mr": "गॅस सिलिंडर पोहोचवले",
-    "bn": "গ্যাস সিলিন্ডার পৌঁছে দিয়েছি"
-   },
-   "skill_ids": [
-    "SK-OILGAS-003"
-   ]
+   ],
+   "group": {
+    "id": "sites",
+    "icon": "🏗️",
+    "label": {
+     "en": "Oil, gas and building sites",
+     "hi": "तेल, गैस और निर्माण स्थल",
+     "mr": "तेल, गॅस आणि बांधकाम स्थळे",
+     "bn": "তেল, গ্যাস ও নির্মাণ স্থল"
+    },
+    "order": 4
+   }
   },
   {
    "id": "ACT-023",
@@ -311,21 +776,364 @@
     "SK-OILGAS-001",
     "SK-OILGAS-007",
     "SK-CIVIL-010"
-   ]
+   ],
+   "group": {
+    "id": "sites",
+    "icon": "🏗️",
+    "label": {
+     "en": "Oil, gas and building sites",
+     "hi": "तेल, गैस और निर्माण स्थल",
+     "mr": "तेल, गॅस आणि बांधकाम स्थळे",
+     "bn": "তেল, গ্যাস ও নির্মাণ স্থল"
+    },
+    "order": 4
+   }
   },
   {
-   "id": "ACT-024",
-   "icon": "☀️",
+   "id": "ACT-031",
+   "icon": "🔩",
    "label": {
-    "en": "Installed solar or electrical equipment",
-    "hi": "सोलर या बिजली के उपकरण लगाए",
-    "mr": "सोलर किंवा विद्युत उपकरणे बसवली",
-    "bn": "সোলার বা বৈদ্যুতিক সরঞ্জাম বসিয়েছি"
+    "en": "Checked pumps, valves or pipes",
+    "hi": "पंप, वाल्व या पाइप जाँचे",
+    "mr": "पंप, व्हॉल्व्ह किंवा पाइप तपासले",
+    "bn": "পাম্প, ভালভ বা পাইপ পরীক্ষা করেছি"
    },
    "skill_ids": [
-    "SK-ELEC-006",
-    "SK-ELEC-010"
-   ]
+    "SK-OILGAS-005",
+    "SK-OILGAS-004",
+    "SK-OILGAS-006"
+   ],
+   "group": {
+    "id": "sites",
+    "icon": "🏗️",
+    "label": {
+     "en": "Oil, gas and building sites",
+     "hi": "तेल, गैस और निर्माण स्थल",
+     "mr": "तेल, गॅस आणि बांधकाम स्थळे",
+     "bn": "তেল, গ্যাস ও নির্মাণ স্থল"
+    },
+    "order": 4
+   }
+  },
+  {
+   "id": "ACT-032",
+   "icon": "🏗️",
+   "label": {
+    "en": "Supervised or measured building work",
+    "hi": "निर्माण कार्य की निगरानी या नाप-जोख की",
+    "mr": "बांधकामाची देखरेख किंवा मोजमाप केले",
+    "bn": "নির্মাণকাজ তদারকি বা মাপজোক করেছি"
+   },
+   "skill_ids": [
+    "SK-CIVIL-007",
+    "SK-CIVIL-008",
+    "SK-CIVIL-003"
+   ],
+   "group": {
+    "id": "sites",
+    "icon": "🏗️",
+    "label": {
+     "en": "Oil, gas and building sites",
+     "hi": "तेल, गैस और निर्माण स्थल",
+     "mr": "तेल, गॅस आणि बांधकाम स्थळे",
+     "bn": "তেল, গ্যাস ও নির্মাণ স্থল"
+    },
+    "order": 4
+   }
+  },
+  {
+   "id": "ACT-033",
+   "icon": "📐",
+   "label": {
+    "en": "Drew plans or designs",
+    "hi": "नक्शे या डिज़ाइन बनाए",
+    "mr": "आराखडे किंवा डिझाइन काढले",
+    "bn": "নকশা বা ডিজাইন এঁকেছি"
+   },
+   "skill_ids": [
+    "SK-ENGG-002",
+    "SK-CIVIL-001",
+    "SK-ENGG-003",
+    "SK-ENGG-001",
+    "SK-DESIGN-014",
+    "SK-DESIGN-012"
+   ],
+   "group": {
+    "id": "sites",
+    "icon": "🏗️",
+    "label": {
+     "en": "Oil, gas and building sites",
+     "hi": "तेल, गैस और निर्माण स्थल",
+     "mr": "तेल, गॅस आणि बांधकाम स्थळे",
+     "bn": "তেল, গ্যাস ও নির্মাণ স্থল"
+    },
+    "order": 4
+   }
+  },
+  {
+   "id": "ACT-014",
+   "icon": "📒",
+   "label": {
+    "en": "Kept accounts or counted cash",
+    "hi": "हिसाब रखा या नकद गिना",
+    "mr": "हिशोब ठेवला किंवा रोख मोजली",
+    "bn": "হিসাব রেখেছি বা নগদ টাকা গুনেছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-014",
+    "SK-FIN-002"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-015",
+   "icon": "⌨️",
+   "label": {
+    "en": "Typed or entered data on a computer",
+    "hi": "कंप्यूटर पर टाइपिंग या डेटा एंट्री की",
+    "mr": "संगणकावर टायपिंग किंवा डेटा एंट्री केली",
+    "bn": "কম্পিউটারে টাইপ করেছি বা তথ্য ঢুকিয়েছি"
+   },
+   "skill_ids": [
+    "SK-EVERY-015",
+    "SK-OFFICE-006"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-026",
+   "icon": "📊",
+   "label": {
+    "en": "Used Excel or Google Sheets",
+    "hi": "Excel या Google Sheets इस्तेमाल किया",
+    "mr": "Excel किंवा Google Sheets वापरले",
+    "bn": "Excel বা Google Sheets ব্যবহার করেছি"
+   },
+   "skill_ids": [
+    "SK-OFFICE-003"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-027",
+   "icon": "🗣️",
+   "label": {
+    "en": "Spoke Hindi or a local language at work",
+    "hi": "काम पर हिंदी या स्थानीय भाषा बोली",
+    "mr": "कामावर हिंदी किंवा स्थानिक भाषा बोललो",
+    "bn": "কাজে হিন্দি বা স্থানীয় ভাষায় কথা বলেছি"
+   },
+   "skill_ids": [
+    "SK-LANG-001",
+    "SK-LANG-003"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-029",
+   "icon": "✍️",
+   "label": {
+    "en": "Wrote letters or reports",
+    "hi": "पत्र या रिपोर्ट लिखी",
+    "mr": "पत्रे किंवा अहवाल लिहिला",
+    "bn": "চিঠি বা প্রতিবেদন লিখেছি"
+   },
+   "skill_ids": [
+    "SK-COMM-001",
+    "SK-COMM-005"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-044",
+   "icon": "🏦",
+   "label": {
+    "en": "Worked at a bank or with loans and insurance",
+    "hi": "बैंक में या लोन व बीमा का काम किया",
+    "mr": "बँकेत किंवा कर्ज व विम्याचे काम केले",
+    "bn": "ব্যাংকে বা ঋণ ও বিমার কাজে কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-FIN-011",
+    "SK-FIN-004",
+    "SK-FIN-005"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-045",
+   "icon": "🧮",
+   "label": {
+    "en": "Did accounts on Tally or filed GST",
+    "hi": "Tally पर हिसाब किया या GST भरा",
+    "mr": "Tally वर हिशोब केला किंवा GST भरला",
+    "bn": "Tally-তে হিসাব করেছি বা GST দাখিল করেছি"
+   },
+   "skill_ids": [
+    "SK-FIN-003",
+    "SK-FIN-001",
+    "SK-HR-004",
+    "SK-FIN-008",
+    "SK-FIN-013",
+    "SK-FIN-014"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-055",
+   "icon": "👥",
+   "label": {
+    "en": "Helped with hiring or staff records",
+    "hi": "भर्ती या कर्मचारियों के रिकॉर्ड में मदद की",
+    "mr": "भरती किंवा कर्मचाऱ्यांच्या नोंदींमध्ये मदत केली",
+    "bn": "নিয়োগ বা কর্মীদের নথিতে সাহায্য করেছি"
+   },
+   "skill_ids": [
+    "SK-HR-003",
+    "SK-HR-002",
+    "SK-HR-009",
+    "SK-HR-008",
+    "SK-HR-005",
+    "SK-HR-006"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-056",
+   "icon": "⚖️",
+   "label": {
+    "en": "Helped with legal papers or rules",
+    "hi": "कानूनी कागज़ों या नियमों में मदद की",
+    "mr": "कायदेशीर कागदपत्रे किंवा नियमांमध्ये मदत केली",
+    "bn": "আইনি কাগজপত্র বা নিয়মকানুনে সাহায্য করেছি"
+   },
+   "skill_ids": [
+    "SK-LEGAL-001",
+    "SK-LEGAL-003",
+    "SK-LEGAL-002",
+    "SK-LEGAL-004",
+    "SK-LEGAL-005",
+    "SK-SEC-008"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
+  },
+  {
+   "id": "ACT-057",
+   "icon": "🛡️",
+   "label": {
+    "en": "Checked risks or followed company rules",
+    "hi": "जोखिम जाँचे या कंपनी के नियम निभाए",
+    "mr": "जोखीम तपासली किंवा कंपनीचे नियम पाळले",
+    "bn": "ঝুঁকি যাচাই করেছি বা কোম্পানির নিয়ম মেনেছি"
+   },
+   "skill_ids": [
+    "SK-FIN-015",
+    "SK-ENGG-008",
+    "SK-ENV-003",
+    "SK-ENV-005",
+    "SK-SEC-007"
+   ],
+   "group": {
+    "id": "office",
+    "icon": "🗂️",
+    "label": {
+     "en": "Office, money and paperwork",
+     "hi": "दफ़्तर, पैसा और काग़ज़ी काम",
+     "mr": "कार्यालय, पैसा आणि कागदपत्रे",
+     "bn": "অফিস, টাকা ও কাগজপত্র"
+    },
+    "order": 5
+   }
   },
   {
    "id": "ACT-025",
@@ -345,362 +1153,18 @@
     "SK-WEB-005",
     "SK-WEB-012",
     "SK-WEB-013"
-   ]
-  },
-  {
-   "id": "ACT-026",
-   "icon": "📊",
-   "label": {
-    "en": "Used Excel or Google Sheets",
-    "hi": "Excel या Google Sheets इस्तेमाल किया",
-    "mr": "Excel किंवा Google Sheets वापरले",
-    "bn": "Excel বা Google Sheets ব্যবহার করেছি"
-   },
-   "skill_ids": [
-    "SK-OFFICE-003"
-   ]
-  },
-  {
-   "id": "ACT-027",
-   "icon": "🗣️",
-   "label": {
-    "en": "Spoke Hindi or a local language at work",
-    "hi": "काम पर हिंदी या स्थानीय भाषा बोली",
-    "mr": "कामावर हिंदी किंवा स्थानिक भाषा बोललो",
-    "bn": "কাজে হিন্দি বা স্থানীয় ভাষায় কথা বলেছি"
-   },
-   "skill_ids": [
-    "SK-LANG-001",
-    "SK-LANG-003"
-   ]
-  },
-  {
-   "id": "ACT-028",
-   "icon": "🧹",
-   "label": {
-    "en": "Cleaned and looked after guest rooms",
-    "hi": "मेहमानों के कमरे साफ़ किए और संभाले",
-    "mr": "पाहुण्यांच्या खोल्या स्वच्छ केल्या व सांभाळल्या",
-    "bn": "অতিথিদের ঘর পরিষ্কার ও গুছিয়ে রেখেছি"
-   },
-   "skill_ids": [
-    "SK-HOSP-002"
-   ]
-  },
-  {
-   "id": "ACT-029",
-   "icon": "✍️",
-   "label": {
-    "en": "Wrote letters or reports",
-    "hi": "पत्र या रिपोर्ट लिखी",
-    "mr": "पत्रे किंवा अहवाल लिहिला",
-    "bn": "চিঠি বা প্রতিবেদন লিখেছি"
-   },
-   "skill_ids": [
-    "SK-COMM-001",
-    "SK-COMM-005"
-   ]
-  },
-  {
-   "id": "ACT-030",
-   "icon": "🏭",
-   "label": {
-    "en": "Worked in a factory or workshop",
-    "hi": "फैक्ट्री या वर्कशॉप में काम किया",
-    "mr": "कारखान्यात किंवा वर्कशॉपमध्ये काम केले",
-    "bn": "কারখানা বা ওয়ার্কশপে কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-ENGG-006",
-    "SK-ENGG-016",
-    "SK-ENGG-007"
-   ]
-  },
-  {
-   "id": "ACT-031",
-   "icon": "🔩",
-   "label": {
-    "en": "Checked pumps, valves or pipes",
-    "hi": "पंप, वाल्व या पाइप जाँचे",
-    "mr": "पंप, व्हॉल्व्ह किंवा पाइप तपासले",
-    "bn": "পাম্প, ভালভ বা পাইপ পরীক্ষা করেছি"
-   },
-   "skill_ids": [
-    "SK-OILGAS-005",
-    "SK-OILGAS-004",
-    "SK-OILGAS-006"
-   ]
-  },
-  {
-   "id": "ACT-032",
-   "icon": "🏗️",
-   "label": {
-    "en": "Supervised or measured building work",
-    "hi": "निर्माण कार्य की निगरानी या नाप-जोख की",
-    "mr": "बांधकामाची देखरेख किंवा मोजमाप केले",
-    "bn": "নির্মাণকাজ তদারকি বা মাপজোক করেছি"
-   },
-   "skill_ids": [
-    "SK-CIVIL-007",
-    "SK-CIVIL-008",
-    "SK-CIVIL-003"
-   ]
-  },
-  {
-   "id": "ACT-033",
-   "icon": "📐",
-   "label": {
-    "en": "Drew plans or designs",
-    "hi": "नक्शे या डिज़ाइन बनाए",
-    "mr": "आराखडे किंवा डिझाइन काढले",
-    "bn": "নকশা বা ডিজাইন এঁকেছি"
-   },
-   "skill_ids": [
-    "SK-ENGG-002",
-    "SK-CIVIL-001",
-    "SK-ENGG-003",
-    "SK-ENGG-001",
-    "SK-DESIGN-014",
-    "SK-DESIGN-012"
-   ]
-  },
-  {
-   "id": "ACT-034",
-   "icon": "🏬",
-   "label": {
-    "en": "Managed stock in a store or godown",
-    "hi": "दुकान या गोदाम में स्टॉक संभाला",
-    "mr": "दुकान किंवा गोदामातील माल सांभाळला",
-    "bn": "দোকান বা গুদামে মজুত মাল সামলেছি"
-   },
-   "skill_ids": [
-    "SK-LOGI-002",
-    "SK-LOGI-003",
-    "SK-LOGI-005"
-   ]
-  },
-  {
-   "id": "ACT-035",
-   "icon": "🚚",
-   "label": {
-    "en": "Planned deliveries or managed vehicles",
-    "hi": "डिलीवरी की योजना बनाई या गाड़ियाँ संभालीं",
-    "mr": "डिलिव्हरीचे नियोजन केले किंवा वाहने सांभाळली",
-    "bn": "ডেলিভারির পরিকল্পনা করেছি বা গাড়ি সামলেছি"
-   },
-   "skill_ids": [
-    "SK-LOGI-004",
-    "SK-LOGI-007",
-    "SK-LOGI-001",
-    "SK-LOGI-008"
-   ]
-  },
-  {
-   "id": "ACT-036",
-   "icon": "🌱",
-   "label": {
-    "en": "Grew vegetables, fruit or plants",
-    "hi": "सब्ज़ी, फल या पौधे उगाए",
-    "mr": "भाजीपाला, फळे किंवा रोपे वाढवली",
-    "bn": "সবজি, ফল বা গাছ ফলিয়েছি"
-   },
-   "skill_ids": [
-    "SK-AGRI-005",
-    "SK-AGRI-004",
-    "SK-AGRI-002"
-   ]
-  },
-  {
-   "id": "ACT-037",
-   "icon": "🧑‍🌾",
-   "label": {
-    "en": "Helped farmers with advice or schemes",
-    "hi": "किसानों को सलाह या योजनाओं में मदद की",
-    "mr": "शेतकऱ्यांना सल्ला किंवा योजनांमध्ये मदत केली",
-    "bn": "কৃষকদের পরামর্শ বা সরকারি প্রকল্পে সাহায্য করেছি"
-   },
-   "skill_ids": [
-    "SK-AGRI-003",
-    "SK-AGRI-006",
-    "SK-GOV-004"
-   ]
-  },
-  {
-   "id": "ACT-038",
-   "icon": "💧",
-   "label": {
-    "en": "Looked after water, waste or cleanliness work",
-    "hi": "पानी, कचरे या सफ़ाई का काम संभाला",
-    "mr": "पाणी, कचरा किंवा स्वच्छतेचे काम पाहिले",
-    "bn": "পানি, বর্জ্য বা পরিচ্ছন্নতার কাজ দেখেছি"
-   },
-   "skill_ids": [
-    "SK-ENV-006",
-    "SK-ENV-002",
-    "SK-HEALTH-010"
-   ]
-  },
-  {
-   "id": "ACT-039",
-   "icon": "🏛️",
-   "label": {
-    "en": "Worked in a panchayat or government office",
-    "hi": "पंचायत या सरकारी दफ़्तर में काम किया",
-    "mr": "पंचायत किंवा सरकारी कार्यालयात काम केले",
-    "bn": "পঞ্চায়েত বা সরকারি অফিসে কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-GOV-006",
-    "SK-GOV-005",
-    "SK-GOV-001"
-   ]
-  },
-  {
-   "id": "ACT-040",
-   "icon": "🏨",
-   "label": {
-    "en": "Worked at a hotel front desk or restaurant",
-    "hi": "होटल रिसेप्शन या रेस्तरां में काम किया",
-    "mr": "हॉटेल रिसेप्शन किंवा रेस्टॉरंटमध्ये काम केले",
-    "bn": "হোটেলের রিসেপশনে বা রেস্তোরাঁয় কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-HOSP-001",
-    "SK-HOSP-005"
-   ]
-  },
-  {
-   "id": "ACT-041",
-   "icon": "🧳",
-   "label": {
-    "en": "Planned trips or tours",
-    "hi": "यात्राओं या टूर की योजना बनाई",
-    "mr": "सहली किंवा टूरचे नियोजन केले",
-    "bn": "ভ্রমণ বা ট্যুরের পরিকল্পনা করেছি"
-   },
-   "skill_ids": [
-    "SK-HOSP-006",
-    "SK-HOSP-003",
-    "SK-HOSP-004"
-   ]
-  },
-  {
-   "id": "ACT-042",
-   "icon": "💊",
-   "label": {
-    "en": "Worked at a medical shop or clinic",
-    "hi": "मेडिकल दुकान या क्लिनिक में काम किया",
-    "mr": "मेडिकल दुकान किंवा क्लिनिकमध्ये काम केले",
-    "bn": "ওষুধের দোকান বা ক্লিনিকে কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-HEALTH-007",
-    "SK-HEALTH-002",
-    "SK-HEALTH-003",
-    "SK-HEALTH-009",
-    "SK-HEALTH-008",
-    "SK-HEALTH-006"
-   ]
-  },
-  {
-   "id": "ACT-043",
-   "icon": "🏫",
-   "label": {
-    "en": "Taught or tutored students",
-    "hi": "विद्यार्थियों को पढ़ाया या ट्यूशन दी",
-    "mr": "विद्यार्थ्यांना शिकवले किंवा शिकवणी घेतली",
-    "bn": "শিক্ষার্থীদের পড়িয়েছি বা প্রাইভেট টিউশন দিয়েছি"
-   },
-   "skill_ids": [
-    "SK-EDU-002",
-    "SK-EDU-001",
-    "SK-EDU-003",
-    "SK-EDU-005"
-   ]
-  },
-  {
-   "id": "ACT-044",
-   "icon": "🏦",
-   "label": {
-    "en": "Worked at a bank or with loans and insurance",
-    "hi": "बैंक में या लोन व बीमा का काम किया",
-    "mr": "बँकेत किंवा कर्ज व विम्याचे काम केले",
-    "bn": "ব্যাংকে বা ঋণ ও বিমার কাজে কাজ করেছি"
-   },
-   "skill_ids": [
-    "SK-FIN-011",
-    "SK-FIN-004",
-    "SK-FIN-005"
-   ]
-  },
-  {
-   "id": "ACT-045",
-   "icon": "🧮",
-   "label": {
-    "en": "Did accounts on Tally or filed GST",
-    "hi": "Tally पर हिसाब किया या GST भरा",
-    "mr": "Tally वर हिशोब केला किंवा GST भरला",
-    "bn": "Tally-তে হিসাব করেছি বা GST দাখিল করেছি"
-   },
-   "skill_ids": [
-    "SK-FIN-003",
-    "SK-FIN-001",
-    "SK-HR-004",
-    "SK-FIN-008",
-    "SK-FIN-013",
-    "SK-FIN-014"
-   ]
-  },
-  {
-   "id": "ACT-046",
-   "icon": "📞",
-   "label": {
-    "en": "Answered calls or complaints",
-    "hi": "कॉल या शिकायतें सुनीं",
-    "mr": "कॉल किंवा तक्रारी हाताळल्या",
-    "bn": "ফোন বা অভিযোগ সামলেছি"
-   },
-   "skill_ids": [
-    "SK-CUST-003",
-    "SK-CUST-002",
-    "SK-CUST-005"
-   ]
-  },
-  {
-   "id": "ACT-047",
-   "icon": "🤝",
-   "label": {
-    "en": "Sold products or found new customers",
-    "hi": "सामान बेचा या नए ग्राहक खोजे",
-    "mr": "माल विकला किंवा नवे ग्राहक शोधले",
-    "bn": "পণ্য বিক্রি করেছি বা নতুন গ্রাহক খুঁজেছি"
-   },
-   "skill_ids": [
-    "SK-SALES-001",
-    "SK-SALES-002",
-    "SK-SALES-008",
-    "SK-SALES-004",
-    "SK-SALES-006"
-   ]
-  },
-  {
-   "id": "ACT-048",
-   "icon": "📣",
-   "label": {
-    "en": "Promoted a business on social media",
-    "hi": "सोशल मीडिया पर व्यापार का प्रचार किया",
-    "mr": "सोशल मीडियावर व्यवसायाचा प्रचार केला",
-    "bn": "সোশ্যাল মিডিয়ায় ব্যবসার প্রচার করেছি"
-   },
-   "skill_ids": [
-    "SK-MKT-011",
-    "SK-MKT-004",
-    "SK-MKT-005",
-    "SK-MKT-006",
-    "SK-MKT-013",
-    "SK-MKT-008",
-    "SK-DATA-013"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-049",
@@ -718,7 +1182,18 @@
     "SK-DESIGN-004",
     "SK-DESIGN-006",
     "SK-DESIGN-005"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-050",
@@ -734,7 +1209,18 @@
     "SK-CONTENT-005",
     "SK-DESIGN-010",
     "SK-CONTENT-007"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-051",
@@ -753,7 +1239,18 @@
     "SK-CONTENT-004",
     "SK-CONTENT-002",
     "SK-CONTENT-009"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-052",
@@ -766,7 +1263,18 @@
    },
    "skill_ids": [
     "SK-CONTENT-010"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-053",
@@ -783,7 +1291,18 @@
     "SK-RESEARCH-006",
     "SK-RESEARCH-001",
     "SK-RESEARCH-002"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-054",
@@ -801,60 +1320,18 @@
     "SK-RESEARCH-005",
     "SK-MKT-009",
     "SK-SALES-007"
-   ]
-  },
-  {
-   "id": "ACT-055",
-   "icon": "👥",
-   "label": {
-    "en": "Helped with hiring or staff records",
-    "hi": "भर्ती या कर्मचारियों के रिकॉर्ड में मदद की",
-    "mr": "भरती किंवा कर्मचाऱ्यांच्या नोंदींमध्ये मदत केली",
-    "bn": "নিয়োগ বা কর্মীদের নথিতে সাহায্য করেছি"
-   },
-   "skill_ids": [
-    "SK-HR-003",
-    "SK-HR-002",
-    "SK-HR-009",
-    "SK-HR-008",
-    "SK-HR-005",
-    "SK-HR-006"
-   ]
-  },
-  {
-   "id": "ACT-056",
-   "icon": "⚖️",
-   "label": {
-    "en": "Helped with legal papers or rules",
-    "hi": "कानूनी कागज़ों या नियमों में मदद की",
-    "mr": "कायदेशीर कागदपत्रे किंवा नियमांमध्ये मदत केली",
-    "bn": "আইনি কাগজপত্র বা নিয়মকানুনে সাহায্য করেছি"
-   },
-   "skill_ids": [
-    "SK-LEGAL-001",
-    "SK-LEGAL-003",
-    "SK-LEGAL-002",
-    "SK-LEGAL-004",
-    "SK-LEGAL-005",
-    "SK-SEC-008"
-   ]
-  },
-  {
-   "id": "ACT-057",
-   "icon": "🛡️",
-   "label": {
-    "en": "Checked risks or followed company rules",
-    "hi": "जोखिम जाँचे या कंपनी के नियम निभाए",
-    "mr": "जोखीम तपासली किंवा कंपनीचे नियम पाळले",
-    "bn": "ঝুঁকি যাচাই করেছি বা কোম্পানির নিয়ম মেনেছি"
-   },
-   "skill_ids": [
-    "SK-FIN-015",
-    "SK-ENGG-008",
-    "SK-ENV-003",
-    "SK-ENV-005",
-    "SK-SEC-007"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-058",
@@ -872,7 +1349,18 @@
     "SK-CLOUD-010",
     "SK-SEC-005",
     "SK-CLOUD-002"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-059",
@@ -896,7 +1384,18 @@
     "SK-WEB-011",
     "SK-PROG-003",
     "SK-PROG-012"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
    "id": "ACT-060",
@@ -922,26 +1421,198 @@
     "SK-AIML-006",
     "SK-AIML-009",
     "SK-AIML-010"
-   ]
+   ],
+   "group": {
+    "id": "digital",
+    "icon": "💻",
+    "label": {
+     "en": "Computers, data and media",
+     "hi": "कंप्यूटर, डेटा और मीडिया",
+     "mr": "संगणक, डेटा आणि मीडिया",
+     "bn": "কম্পিউটার, ডেটা ও মিডিয়া"
+    },
+    "order": 6
+   }
   },
   {
-   "id": "ACT-061",
-   "icon": "🔌",
+   "id": "ACT-009",
+   "icon": "🍳",
    "label": {
-    "en": "Built electronics or sensor projects",
-    "hi": "इलेक्ट्रॉनिक्स या सेंसर प्रोजेक्ट बनाए",
-    "mr": "इलेक्ट्रॉनिक्स किंवा सेन्सर प्रकल्प बनवले",
-    "bn": "ইলেকট্রনিক্স বা সেন্সরের প্রজেক্ট বানিয়েছি"
+    "en": "Cooked for many people",
+    "hi": "कई लोगों के लिए खाना बनाया",
+    "mr": "अनेक लोकांसाठी स्वयंपाक केला",
+    "bn": "অনেক মানুষের জন্য রান্না করেছি"
    },
    "skill_ids": [
-    "SK-ELEC-003",
-    "SK-ELEC-004",
-    "SK-ELEC-007",
-    "SK-ELEC-008",
-    "SK-ELEC-009",
-    "SK-ELEC-005",
-    "SK-ENGG-010"
-   ]
+    "SK-EVERY-008"
+   ],
+   "group": {
+    "id": "care",
+    "icon": "🤝",
+    "label": {
+     "en": "Health, teaching and hospitality",
+     "hi": "स्वास्थ्य, पढ़ाना और आतिथ्य",
+     "mr": "आरोग्य, शिकवणे आणि आतिथ्य",
+     "bn": "স্বাস্থ্য, শেখানো ও আতিথেয়তা"
+    },
+    "order": 7
+   }
+  },
+  {
+   "id": "ACT-019",
+   "icon": "🩹",
+   "label": {
+    "en": "Gave first aid or cared for the sick",
+    "hi": "प्राथमिक उपचार दिया या बीमारों की देखभाल की",
+    "mr": "प्रथमोपचार दिला किंवा आजारी लोकांची काळजी घेतली",
+    "bn": "প্রাথমিক চিকিৎসা দিয়েছি বা অসুস্থদের যত্ন নিয়েছি"
+   },
+   "skill_ids": [
+    "SK-HEALTH-004",
+    "SK-HEALTH-001"
+   ],
+   "group": {
+    "id": "care",
+    "icon": "🤝",
+    "label": {
+     "en": "Health, teaching and hospitality",
+     "hi": "स्वास्थ्य, पढ़ाना और आतिथ्य",
+     "mr": "आरोग्य, शिकवणे आणि आतिथ्य",
+     "bn": "স্বাস্থ্য, শেখানো ও আতিথেয়তা"
+    },
+    "order": 7
+   }
+  },
+  {
+   "id": "ACT-028",
+   "icon": "🧹",
+   "label": {
+    "en": "Cleaned and looked after guest rooms",
+    "hi": "मेहमानों के कमरे साफ़ किए और संभाले",
+    "mr": "पाहुण्यांच्या खोल्या स्वच्छ केल्या व सांभाळल्या",
+    "bn": "অতিথিদের ঘর পরিষ্কার ও গুছিয়ে রেখেছি"
+   },
+   "skill_ids": [
+    "SK-HOSP-002"
+   ],
+   "group": {
+    "id": "care",
+    "icon": "🤝",
+    "label": {
+     "en": "Health, teaching and hospitality",
+     "hi": "स्वास्थ्य, पढ़ाना और आतिथ्य",
+     "mr": "आरोग्य, शिकवणे आणि आतिथ्य",
+     "bn": "স্বাস্থ্য, শেখানো ও আতিথেয়তা"
+    },
+    "order": 7
+   }
+  },
+  {
+   "id": "ACT-040",
+   "icon": "🏨",
+   "label": {
+    "en": "Worked at a hotel front desk or restaurant",
+    "hi": "होटल रिसेप्शन या रेस्तरां में काम किया",
+    "mr": "हॉटेल रिसेप्शन किंवा रेस्टॉरंटमध्ये काम केले",
+    "bn": "হোটেলের রিসেপশনে বা রেস্তোরাঁয় কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-HOSP-001",
+    "SK-HOSP-005"
+   ],
+   "group": {
+    "id": "care",
+    "icon": "🤝",
+    "label": {
+     "en": "Health, teaching and hospitality",
+     "hi": "स्वास्थ्य, पढ़ाना और आतिथ्य",
+     "mr": "आरोग्य, शिकवणे आणि आतिथ्य",
+     "bn": "স্বাস্থ্য, শেখানো ও আতিথেয়তা"
+    },
+    "order": 7
+   }
+  },
+  {
+   "id": "ACT-041",
+   "icon": "🧳",
+   "label": {
+    "en": "Planned trips or tours",
+    "hi": "यात्राओं या टूर की योजना बनाई",
+    "mr": "सहली किंवा टूरचे नियोजन केले",
+    "bn": "ভ্রমণ বা ট্যুরের পরিকল্পনা করেছি"
+   },
+   "skill_ids": [
+    "SK-HOSP-006",
+    "SK-HOSP-003",
+    "SK-HOSP-004"
+   ],
+   "group": {
+    "id": "care",
+    "icon": "🤝",
+    "label": {
+     "en": "Health, teaching and hospitality",
+     "hi": "स्वास्थ्य, पढ़ाना और आतिथ्य",
+     "mr": "आरोग्य, शिकवणे आणि आतिथ्य",
+     "bn": "স্বাস্থ্য, শেখানো ও আতিথেয়তা"
+    },
+    "order": 7
+   }
+  },
+  {
+   "id": "ACT-042",
+   "icon": "💊",
+   "label": {
+    "en": "Worked at a medical shop or clinic",
+    "hi": "मेडिकल दुकान या क्लिनिक में काम किया",
+    "mr": "मेडिकल दुकान किंवा क्लिनिकमध्ये काम केले",
+    "bn": "ওষুধের দোকান বা ক্লিনিকে কাজ করেছি"
+   },
+   "skill_ids": [
+    "SK-HEALTH-007",
+    "SK-HEALTH-002",
+    "SK-HEALTH-003",
+    "SK-HEALTH-009",
+    "SK-HEALTH-008",
+    "SK-HEALTH-006"
+   ],
+   "group": {
+    "id": "care",
+    "icon": "🤝",
+    "label": {
+     "en": "Health, teaching and hospitality",
+     "hi": "स्वास्थ्य, पढ़ाना और आतिथ्य",
+     "mr": "आरोग्य, शिकवणे आणि आतिथ्य",
+     "bn": "স্বাস্থ্য, শেখানো ও আতিথেয়তা"
+    },
+    "order": 7
+   }
+  },
+  {
+   "id": "ACT-043",
+   "icon": "🏫",
+   "label": {
+    "en": "Taught or tutored students",
+    "hi": "विद्यार्थियों को पढ़ाया या ट्यूशन दी",
+    "mr": "विद्यार्थ्यांना शिकवले किंवा शिकवणी घेतली",
+    "bn": "শিক্ষার্থীদের পড়িয়েছি বা প্রাইভেট টিউশন দিয়েছি"
+   },
+   "skill_ids": [
+    "SK-EDU-002",
+    "SK-EDU-001",
+    "SK-EDU-003",
+    "SK-EDU-005"
+   ],
+   "group": {
+    "id": "care",
+    "icon": "🤝",
+    "label": {
+     "en": "Health, teaching and hospitality",
+     "hi": "स्वास्थ्य, पढ़ाना और आतिथ्य",
+     "mr": "आरोग्य, शिकवणे आणि आतिथ्य",
+     "bn": "স্বাস্থ্য, শেখানো ও আতিথেয়তা"
+    },
+    "order": 7
+   }
   }
  ]
 }

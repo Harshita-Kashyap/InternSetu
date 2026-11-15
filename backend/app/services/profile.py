@@ -17,7 +17,7 @@ LIST_FIELDS = {  # field -> (taxonomy type, link kind)
 }
 OTHER_PAIRS = {"degree_id": "degree_other", "field_of_study_id": "field_of_study_other",
                "home_location_id": "home_location_other"}  # id column -> free-text column (mutually exclusive)
-PLAIN_FIELDS = ("year_of_completion", "willing_to_relocate", "willing_to_travel", "stipend_expectation")
+PLAIN_FIELDS = ("willing_to_relocate", "willing_to_travel", "stipend_expectation")
 
 
 def get_or_create(db: Session, user: User) -> CandidateProfile:
@@ -108,7 +108,7 @@ def to_response(p: CandidateProfile) -> ProfileResponse:
     return ProfileResponse(
         status=p.status, missing_fields=missing_fields(p),
         education_level_id=p.education_level_id, degree_id=p.degree_id, field_of_study_id=p.field_of_study_id,
-        year_of_completion=p.year_of_completion, skill_ids=ids("skill"),
+        skill_ids=ids("skill"),
         preferred_role_ids=ids("preferred_role"), preferred_sector_ids=ids("preferred_sector"),
         home_location_id=p.home_location_id, preferred_location_ids=ids("preferred_location"),
         degree_other=p.degree_other, field_of_study_other=p.field_of_study_other,

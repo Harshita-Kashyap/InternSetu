@@ -1,6 +1,6 @@
 {
- "_note": "Editable PMIS rules. Sources disagree (age 18-25 vs 21-24; income 8 vs 12 lakh; duration 12 vs 6/9 months). VERIFY on https://pminternship.mca.gov.in before relying on them. The portal always decides.",
- "version": "phase3-2026-unverified",
+ "_note": "Editable PMIS rules, cross-checked against current official guidance (age 18-25, family income up to Rs 12 lakh, stipend Rs 9,000 per month plus a one-time grant of Rs 6,000, 6 to 9 months). Final-year UG/PG students may apply with a No Objection Certificate. Rules can change between rounds: always confirm on https://pminternship.mca.gov.in before applying. The portal always decides.",
+ "version": "phase3-2026-cross-checked",
  "official_url": "https://pminternship.mca.gov.in/",
  "age_min": 18,
  "age_max": 25,
@@ -13,5 +13,5 @@
  "stipend_govt": 8100,
  "stipend_company": 900,
  "one_time_grant_inr": 6000,
- "excluded_qualifications_note": "IIT / IIM / IISER / NLU graduates, CA, CMA, CS, MBA, MBBS, BDS, PhD and similar professional or master's-level degrees are excluded in earlier guidelines; final-year students of graduation/PG are allowed in Phase III."
+ "excluded_qualifications_note": "Not eligible: graduates of IIT, IIM, NLU, IISER, NID or IIIT; holders of CA, CMA, CS, MBBS, BDS, MBA or PhD or similar professional or higher degrees; people in a government skill, apprenticeship or internship scheme; full-time employees; and anyone whose family earns over the income limit or has a permanent or regular government employee. Final-year UG/PG students may apply with a No Objection Certificate (NOC); online or distance learners are eligible."
 }

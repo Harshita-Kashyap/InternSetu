@@ -24,7 +24,8 @@ export default function LoginScreen({ navigation }: Props) {
   const [loading, setLoading] = useState(false);
 
   const login = async () => {
-    if (!identifier.trim() || !password) return toast(t("Please enter your email or mobile and password."));
+    if (!identifier.trim() || !password) return toast(t("Please enter your email and password."));
+    if (!/^\S+@\S+\.\S+$/.test(identifier.trim())) return toast(t("Please enter a valid email."));
     setLoading(true);
     try {
       const r = await api.login(identifier.trim(), password);
@@ -51,7 +52,7 @@ export default function LoginScreen({ navigation }: Props) {
         <Text style={styles.sub}>{t("Your pathway to meaningful internship opportunities.")}</Text>
       </View>
 
-      <Field label={t("Email")} placeholder={t("Enter your emailr")} value={identifier} onChangeText={setUsername} autoCapitalize="none" autoComplete="username" keyboardType="email-address" />
+      <Field label={t("Email")} placeholder={t("Enter your email address")} value={identifier} onChangeText={setUsername} autoCapitalize="none" autoComplete="username" keyboardType="email-address" />
       <Field label={t("Password")} placeholder={t("Enter your password")} secure value={password} onChangeText={setPassword}
         rightLabel={t("Forgot password?")} onRightPress={() => navigation.navigate("ForgotPassword")} />
       <Button title={t("Login")} onPress={login} loading={loading} />

@@ -12,8 +12,7 @@ jest.mock("../src/api", () => {
     api: {
       taxonomy: jest.fn(async (t: string) => taxo[t] ?? []),
       normalize: jest.fn(async (_t: string, text: string) => (text === "excell" ? { entry: { id: "S1" } } : { entry: null, suggestion: null })),
-      getProfile: jest.fn(async () => ({ status: "draft", missing_fields: [], education_level_id: "EDU-12", degree_id: "D1", field_of_study_id: "F1", year_of_completion: null,
-        skill_ids: ["S1", "S2"], preferred_role_ids: [], preferred_sector_ids: ["SEC1"], home_location_id: "C1", preferred_location_ids: ["C1", "C2"],
+      getProfile: jest.fn(async () => ({ status: "draft", missing_fields: [], education_level_id: "EDU-12", degree_id: "D1", field_of_study_id: "F1", skill_ids: ["S1", "S2"], preferred_role_ids: [], preferred_sector_ids: ["SEC1"], home_location_id: "C1", preferred_location_ids: ["C1", "C2"],
         willing_to_relocate: false, willing_to_travel: true, duration_preference: null, stipend_expectation: null })),
       updateProfile: (...a: unknown[]) => mockUpdate(...a),
     },

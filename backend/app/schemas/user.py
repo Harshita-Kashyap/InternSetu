@@ -15,7 +15,6 @@ class UserResponse(BaseModel):
     id: int
     full_name: str
     email: str | None
-    mobile: str | None
     role: str
     preferred_language: str
     created_at: datetime

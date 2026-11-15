@@ -14,6 +14,9 @@ import { api, ApiError, BrowseItem } from "../api";
 import { useTax } from "../taxo";
 import { useI18n } from "../i18n";
 import { useTheme, Colors, fonts } from "../theme";
+import Ring from "../components/Ring";
+import { completeness } from "../completeness";
+import { loadProfileRemote, type Profile } from "../store";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 type Scope = "all" | "suitable";
@@ -26,6 +29,9 @@ export default function HomeScreen({ navigation }: Props) {
   const toast = useToast();
   const sectors = useTax("sector");
   const cities = useTax("city");
+  const levelTax = useTax("education_level");
+  const [prof, setProf] = useState<Profile | null>(null);
+  useEffect(() => { loadProfileRemote().then(setProf).catch(() => {}); }, []);
   const [scope, setScope] = useState<Scope>("all");
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
@@ -82,7 +88,7 @@ export default function HomeScreen({ navigation }: Props) {
       <Header />
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(0, true)} tintColor={colors.teal} />}>
-        <Text style={styles.eyebrow}>{t("Discover")}</Text>
+        <Text style={styles.eyebrow}>{t("DISCOVER")}</Text>
         <Text style={styles.h1}>{t("Find your internship")}</Text>
         <Text style={styles.sub}>{t("Browse every listing, see where you are eligible, and check your match before you apply.")}</Text>
         <Text style={styles.notice}>ⓘ {t("These are demo listings (sample data), not official PMIS vacancies. Apply only on the official PMIS portal.")}</Text>
@@ -125,6 +131,28 @@ export default function HomeScreen({ navigation }: Props) {
           })}
         </View>
 
+        {prof ? (() => {
+          const c = completeness(prof, levelTax.items.find((i) => i.name === prof.education)?.id, t);
+          const todo = c.items.filter((i) => !i.done);
+          if (c.percent === 100 && todo.length === 0) return null;
+          return (
+            <View style={styles.completeCard} accessibilityRole="summary" accessibilityLabel={`${t("Profile completeness")}: ${c.percent}%`}>
+              <Ring value={c.percent} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.completeH}>{c.percent === 100 ? t("Your profile is ready") : `${t("Your profile is")} ${c.percent}% ${t("complete")}`}</Text>
+                <Text style={styles.completeP}>{c.percent === 100 ? t("Add the optional details below to improve your matches.") : t("The more you add, the better your matches.")}</Text>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+                  {todo.map((i) => (
+                    <Pressable key={i.key} onPress={() => navigation.navigate("EditProfile")} accessibilityRole="button" style={styles.completeChip}>
+                      <Text style={styles.completeChipTxt}>+ {i.label}{i.optional ? ` (${t("optional")})` : ""}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
+            </View>
+          );
+        })() : null}
+
         {complete === false ? (
           <Text style={styles.notice} onPress={() => navigation.navigate("Profile")}>{t("Complete your profile to see eligibility and match scores.")} <Text style={{ color: colors.teal, fontFamily: fonts.bold }}>{t("Complete profile")}</Text></Text>
         ) : null}
@@ -156,6 +184,11 @@ export default function HomeScreen({ navigation }: Props) {
 }
 
 const makeStyles = (colors: Colors) => StyleSheet.create({
+  completeCard: { flexDirection: "row", alignItems: "center", gap: 14, padding: 14, marginBottom: 14, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white },
+  completeH: { fontSize: 15, fontFamily: fonts.bold, color: colors.text },
+  completeP: { fontSize: 13, color: colors.muted, marginTop: 2 },
+  completeChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderStyle: "dashed", borderColor: colors.tealBorder, minHeight: 36, justifyContent: "center" },
+  completeChipTxt: { fontSize: 13, color: colors.tealDark },
   eyebrow: { color: colors.teal, fontSize: 12, fontFamily: fonts.bold, letterSpacing: 1.5, marginTop: 6 },
   h1: { fontSize: 28, fontFamily: fonts.headXL, color: colors.text, letterSpacing: -0.8, marginTop: 6 },
   sub: { fontSize: 14, color: colors.muted, fontFamily: fonts.body, lineHeight: 21, marginTop: 8 },

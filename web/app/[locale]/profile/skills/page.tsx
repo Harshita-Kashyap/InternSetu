@@ -20,7 +20,7 @@ export default function SkillsPage() {
   const { items: categories } = useTax("skill_category");
   const lang = L3_LANG(useLocale());
   const [activities, setActivities] = useState<Activity[]>([]);
-  const [moreActs, setMoreActs] = useState(false);
+  const [openActs, setOpenActs] = useState<Record<string, boolean>>({});
   const { toast, show } = useToast();
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
@@ -30,6 +30,15 @@ export default function SkillsPage() {
 
   const idToName = new Map(skillItems.map((i) => [i.id, i.name]));
   const namesOf = (a: Activity) => a.skill_ids.map((i) => idToName.get(i)).filter(Boolean) as string[];
+  const actGroups = (() => {
+    const m = new Map<string, { id: string; icon: string; order: number; name: string; items: Activity[] }>();
+    for (const a of activities) {
+      const g = a.group ?? { id: "other", icon: "✨", order: 99, label: { en: tr("Other"), hi: tr("Other"), mr: tr("Other") } };
+      if (!m.has(g.id)) m.set(g.id, { id: g.id, icon: g.icon, order: g.order, name: (g.label as Record<string, string | undefined>)[lang] || g.label.en, items: [] });
+      m.get(g.id)!.items.push(a);
+    }
+    return [...m.values()].sort((x, y) => x.order - y.order);
+  })();
   const isOn = (a: Activity) => namesOf(a).length > 0 && namesOf(a).every((n) => selectedSkills.includes(n));
   const toggleActivity = (a: Activity) => {
     const ns = namesOf(a);
@@ -77,15 +86,32 @@ export default function SkillsPage() {
             <div className="activity-block">
               <h2>{tr("What have you done?")}</h2>
               <p className="activity-hint">{tr("Tap everything you have done. We add the matching skills for you.")}</p>
-              <div className="activity-grid">
-                {activities.filter((a, i) => moreActs || i < 16 || isOn(a)).map((a) => (
-                  <button key={a.id} type="button" aria-pressed={isOn(a)} className={`activity-tile ${isOn(a) ? "selected" : ""}`} onClick={() => toggleActivity(a)}>
-                    <span className="activity-icon" aria-hidden="true">{a.icon}</span>
-                    <span>{(a.label[lang] || a.label.en)}</span>
-                  </button>
-                ))}
+              <div className="act-groups">
+                {actGroups.map((g) => {
+                  const n = g.items.filter(isOn).length;
+                  const open = !!openActs[g.id] || (openActs[g.id] === undefined && (n > 0 || g.order === 0));
+                  return (
+                    <article key={g.id} className={`umb-card act-group ${n > 0 ? "has-picks" : ""}`}>
+                      <button type="button" className="act-group-head" aria-expanded={open} aria-controls={`ag-${g.id}`} onClick={() => setOpenActs((o) => ({ ...o, [g.id]: !open }))}>
+                        <span className="umb-icon" aria-hidden="true">{g.icon}</span>
+                        <span className="umb-title"><h3>{g.name}</h3><small>{g.items.length} {tr("activities")}</small></span>
+                        {n > 0 && <span className="umb-badge" aria-label={`${n} ${tr("selected")}`}>{n}/{g.items.length}</span>}
+                        <span className="act-chevron" aria-hidden="true">{open ? "▴" : "▾"}</span>
+                      </button>
+                      {open && (
+                        <div className="activity-grid" id={`ag-${g.id}`}>
+                          {g.items.map((a) => (
+                            <button key={a.id} type="button" aria-pressed={isOn(a)} className={`activity-tile ${isOn(a) ? "selected" : ""}`} onClick={() => toggleActivity(a)}>
+                              <span className="activity-icon" aria-hidden="true">{a.icon}</span>
+                              <span>{(a.label[lang] || a.label.en)}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
-              {activities.length > 16 && <button type="button" className="ghost-btn" onClick={() => setMoreActs(!moreActs)}>{moreActs ? tr("Show fewer activities") : tr("Show more activities")}</button>}
             </div>
           )}
           <GroupedSkillPicker title={tr("Your skills")} hint={tr("Select all that apply.")} skills={skillItems} categories={categories}

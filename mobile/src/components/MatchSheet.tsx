@@ -1,3 +1,4 @@
+import { openApply } from "../applyGate";
 import React, { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -80,7 +81,7 @@ export default function MatchSheet({ id, onClose, onProfile }: { id: string | nu
               ) : null}
 
               <Text style={[styles.strong, { marginTop: 18 }]}>{d.stipend_inr_per_month ? `₹${d.stipend_inr_per_month.toLocaleString("en-IN")}/${t("mo")}` : t("Stipend not listed")}</Text>
-              <View style={{ marginTop: 12 }}><Button title={t("Apply on PMIS")} onPress={() => Linking.openURL(d.apply_url)} /></View>
+              <View style={{ marginTop: 12 }}><Button title={t("Apply on PMIS")} onPress={() => openApply(d.apply_url, t)} /></View>
               {d.is_demo_data ? <Text style={[styles.muted, { marginTop: 10 }]}>{t("Demo listing: not an official PMIS vacancy. Apply only through the official PMIS portal.")}</Text> : null}
             </>
           ) : null}

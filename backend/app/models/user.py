@@ -14,14 +14,12 @@ ROLE_ADMIN = "admin"
 class User(Base):
     __tablename__ = "users"
     __table_args__ = (
-        CheckConstraint("email IS NOT NULL OR mobile IS NOT NULL", name="ck_users_email_or_mobile"),
         CheckConstraint("role IN ('candidate', 'admin')", name="ck_users_role"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     full_name: Mapped[str] = mapped_column(String(150), nullable=False)
-    email: Mapped[str | None] = mapped_column(String(255), unique=True, index=True, nullable=True)
-    mobile: Mapped[str | None] = mapped_column(String(15), unique=True, index=True, nullable=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     role: Mapped[str] = mapped_column(String(20), default=ROLE_CANDIDATE, server_default=ROLE_CANDIDATE, nullable=False)
     is_active: Mapped[bool] = mapped_column(default=True, server_default=sa.true(), nullable=False)

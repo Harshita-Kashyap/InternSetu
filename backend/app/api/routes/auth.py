@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import or_, select
+from sqlalchemy import select
 
 from app.core.config import settings
 from app.core.deps import CurrentUser, DbSession
@@ -11,7 +11,6 @@ from app.core.otp import make_code, otp_limiter, used_codes, verify_code
 from app.core.ratelimit import login_limiter
 from app.core.security import create_access_token, decode_token, dummy_hash, hash_password, verify_password
 from app.core.utils import utcnow
-from app.core.validators import normalize_mobile
 from app.models.consent import PURPOSE_RECOMMENDATION, Consent
 from app.models.user import ROLE_CANDIDATE, User
 from app.schemas.auth import (
@@ -40,12 +39,7 @@ def _token_response(user: User, session_start: int | None = None) -> TokenRespon
 
 def _parse_identifier(raw: str) -> tuple[str, str] | None:
     raw = raw.strip()
-    if "@" in raw:
-        return "email", raw.lower()
-    try:
-        return "mobile", normalize_mobile(raw)
-    except ValueError:
-        return None
+    return ("email", raw.lower()) if "@" in raw else None
 
 
 SIGNUP_PURPOSE = "signup"
@@ -67,11 +61,8 @@ def request_register_code(payload: RegisterCodeRequest, db: DbSession):
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterRequest, db: DbSession):
-    conditions = [User.email == payload.email]
-    if payload.mobile:
-        conditions.append(User.mobile == payload.mobile)
-    if db.scalar(select(User.id).where(or_(*conditions)).limit(1)) is not None:
-        raise ApiError(409, "account_exists", "An account with this email or mobile number already exists.")
+    if db.scalar(select(User.id).where(User.email == payload.email).limit(1)) is not None:
+        raise ApiError(409, "account_exists", "An account with this email already exists.")
 
     key = f"signup:{payload.email}"
     if otp_limiter.locked(key):
@@ -84,7 +75,6 @@ def register(payload: RegisterRequest, db: DbSession):
     user = User(
         full_name=payload.full_name,
         email=payload.email,
-        mobile=payload.mobile,
         password_hash=hash_password(payload.password),
         role=ROLE_CANDIDATE,  # never taken from the request
         preferred_language=payload.preferred_language,
@@ -96,7 +86,7 @@ def register(payload: RegisterRequest, db: DbSession):
         db.commit()
     except Exception:
         db.rollback()
-        raise ApiError(409, "account_exists", "An account with this email or mobile number already exists.")
+        raise ApiError(409, "account_exists", "An account with this email already exists.")
     db.refresh(user)
     return _token_response(user)
 
@@ -109,13 +99,12 @@ def login(payload: LoginRequest, db: DbSession):
 
     user = None
     if parsed:
-        column = User.email if parsed[0] == "email" else User.mobile
-        user = db.scalar(select(User).where(column == parsed[1]))
+        user = db.scalar(select(User).where(User.email == parsed[1]))
 
     password_ok = verify_password(payload.password, user.password_hash if user else dummy_hash())
     if user is None or not password_ok:
         login_limiter.fail(key)
-        raise ApiError(401, "invalid_credentials", "Incorrect email, mobile number or password.")
+        raise ApiError(401, "invalid_credentials", "Incorrect email or password.")
     if not user.is_active:
         raise ApiError(403, "account_disabled", "This account has been disabled.")
 

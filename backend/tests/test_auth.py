@@ -18,24 +18,13 @@ def test_register_with_email(client):
     assert "password" not in str(body).lower().replace("password_hash", "")
 
 
-def test_register_with_mobile_is_normalised(client):
-    r = register(client, mobile="+91 98765 43210")
-    assert r.status_code == 201
-    assert r.json()["user"]["mobile"] == "9876543210"
-
-
 def test_register_blank_email_is_refused(client):
-    assert register(client, email="", mobile="9876543210").status_code == 422
+    assert register(client, email="").status_code == 422
 
 
 def test_register_needs_an_email(client):
     r = register(client, email=None)
     assert r.status_code == 422 and r.json()["error"]["code"] == "validation_error"
-
-
-def test_register_invalid_mobile(client):
-    r = register(client, mobile="12345")
-    assert r.status_code == 422
 
 
 def test_register_requires_consent(client):
@@ -68,9 +57,9 @@ def test_password_is_stored_hashed(client):
         assert user.password_hash != GOOD["password"] and user.password_hash.startswith("$2")
 
 
-def test_login_by_email_and_mobile(client):
-    register(client, mobile="9876543210")
-    for ident in ["asha@example.com", "ASHA@example.com", "9876543210", "+91 9876543210"]:
+def test_login_by_email_is_case_insensitive(client):
+    register(client)
+    for ident in ["asha@example.com", "ASHA@example.com"]:
         r = client.post(f"{API}/auth/login", json={"identifier": ident, "password": "Secret123"})
         assert r.status_code == 200, ident
 

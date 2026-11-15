@@ -1,3 +1,5 @@
+import BookmarkIcon from "./BookmarkIcon";
+import { openApply } from "../applyGate";
 import React, { useMemo } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { BrowseItem } from "../api";
@@ -52,13 +54,13 @@ export default function JobCard({ item: j, onCheck, onSave, onRemove, busy }: Pr
         <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
           {onSave ? (
             <Pressable onPress={onSave} style={styles.heart} accessibilityRole="button" accessibilityLabel={t("Save internship")} accessibilityState={{ selected: j.saved }}>
-              <Text style={{ fontSize: 18, color: j.saved ? colors.rose : colors.muted }}>{j.saved ? "♥" : "♡"}</Text>
+              <BookmarkIcon filled={!!j.saved} color={j.saved ? colors.teal : colors.muted} />
             </Pressable>
           ) : null}
           {onRemove ? (
             <Pressable onPress={onRemove} disabled={busy} style={[styles.ghost, styles.ghostDanger]} accessibilityRole="button"><Text style={[styles.ghostTxt, { color: colors.danger }]}>{busy ? "…" : t("Remove")}</Text></Pressable>
           ) : (
-            <Pressable onPress={() => Linking.openURL(j.apply_url)} style={styles.apply} accessibilityRole="link"><Text style={styles.applyTxt}>{t("Apply on PMIS")}</Text></Pressable>
+            <Pressable onPress={() => openApply(j.apply_url, t)} style={styles.apply} accessibilityRole="link"><Text style={styles.applyTxt}>{t("Apply on PMIS")}</Text></Pressable>
           )}
         </View>
       </View>

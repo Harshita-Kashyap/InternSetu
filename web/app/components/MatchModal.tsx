@@ -1,5 +1,6 @@
 "use client";
 
+import ApplyGate from "./ApplyGate";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "../../i18n/navigation";
 import { useLocale } from "next-intl";
@@ -79,7 +80,7 @@ export default function MatchModal({ id, onClose }: { id: string; onClose: () =>
 
             <div className="job-bottom">
               <strong>{d.stipend_inr_per_month ? `₹${d.stipend_inr_per_month.toLocaleString("en-IN")}/${tr("mo")}` : tr("Stipend not listed")}</strong>
-              <a className="apply-btn linklike" href={d.apply_url} target="_blank" rel="noopener noreferrer">{tr("Apply on PMIS")}</a>
+              <ApplyGate href={d.apply_url} />
             </div>
             {d.distance_km != null && d.distance_km > 0 && <p className="muted">📍 {d.location_name} · {d.distance_km} km {tr("away")}</p>}
             <ApplyHelp />

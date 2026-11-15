@@ -16,7 +16,6 @@ class ProfileUpdate(BaseModel):
     education_level_id: str | None = None
     degree_id: str | None = None
     field_of_study_id: str | None = None
-    year_of_completion: int | None = Field(None, ge=1980, le=2040)
     skill_ids: list[str] | None = Field(None, max_length=80)
     interest_ids: list[str] | None = Field(None, exclude=True)   # retired: accepted from old apps, ignored, never stored or returned
     preferred_role_ids: list[str] | None = Field(None, max_length=30)
@@ -63,7 +62,6 @@ class ProfileResponse(BaseModel):
     education_level_id: str | None
     degree_id: str | None
     field_of_study_id: str | None
-    year_of_completion: int | None
     skill_ids: list[str]
     preferred_role_ids: list[str]
     preferred_sector_ids: list[str]

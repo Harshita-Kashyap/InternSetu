@@ -65,7 +65,7 @@ You need installed: **Python 3.11+**, **Node.js 20+**, **Git** (optional). Check
 
 If the phone cannot reach the backend, start it with `uvicorn app.main:app --reload --host 0.0.0.0` and allow port 8000 in the Windows firewall.
 
-## Step 3. Set up email so codes are sent (about 15 minutes) - Done (Gmail)
+## Step 3. Set up email so codes are sent (about 15 minutes)
 
 Sign-up, forgot-password and delete-account all send a 6-digit code by email. **Until you finish this step, the code is only printed in the backend terminal** (search for `EMAIL (dev mode`). That is fine for testing alone, but real people cannot use the site.
 

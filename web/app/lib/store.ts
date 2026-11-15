@@ -3,7 +3,7 @@ import { loadTax } from "./taxo";
 import { findId, idOrOther, nameOf } from "./profileMap";
 
 export type Profile = {
-  education?: string; degree?: string; field?: string; college?: string;
+  education?: string; degree?: string; field?: string; status?: "school" | "college" | "graduate";
   skills?: string[]; location?: string; preferredLocations?: string[]; relocate?: "nearby" | "selected" | "anywhere"; domains?: string[];
 };
 
@@ -54,7 +54,9 @@ export async function saveProfileRemote(patch: Partial<Profile>) {
   const u: ProfileUpdate = {};
   if (patch.education) { const m = idsOf(await loadTax("education_level"), [patch.education]); if (m[0]) u.education_level_id = m[0]; }
   if (patch.degree) Object.assign(u, idOrOther(await loadTax("degree"), patch.degree, "degree_id", "degree_other"));
+  else if (patch.degree === "") { u.degree_id = null; u.degree_other = null; }   // moved to a level that has no degree: clear the old one
   if (patch.field) Object.assign(u, idOrOther(await loadTax("field_of_study"), patch.field, "field_of_study_id", "field_of_study_other"));
+  else if (patch.field === "") { u.field_of_study_id = null; u.field_of_study_other = null; }
   if (patch.skills) u.skill_ids = idsOf(await loadTax("skill"), patch.skills);
   if (patch.domains) u.preferred_sector_ids = idsOf(await loadTax("sector"), patch.domains);
   if (patch.location) {

@@ -1,3 +1,5 @@
+import BookmarkIcon from "../components/BookmarkIcon";
+import { openApply } from "../applyGate";
 import { useSpeakable } from "../speak";
 import React, { useMemo, useCallback, useEffect, useState } from "react";
 import { useI18n } from "../i18n";
@@ -62,7 +64,7 @@ export default function RecommendationsScreen({ navigation }: Props) {
     try { await (on ? api.unsave(id) : api.save(id)); toast(on ? t("Removed from saved.") : "Saved for later.", "success"); }
     catch (e) { setSaved((c) => (on ? [...c, id] : c.filter((x) => x !== id))); toast(e instanceof ApiError ? e.message : t("Could not update saved list.")); }
   };
-  const apply = (url: string) => Linking.openURL(url).catch(() => toast(t("Could not open the PMIS portal link.")));
+  const apply = (url: string) => openApply(url, t, () => toast(t("Could not open the PMIS portal link.")));
 
   const recs = data?.recommendations ?? [];
   const best = recs.length ? Math.max(...recs.map((r) => r.match_percentage)) : 0;
@@ -91,7 +93,7 @@ export default function RecommendationsScreen({ navigation }: Props) {
             <View style={styles.heroBtns}>
               <Pressable style={styles.heroBtn} onPress={() => navigation.navigate("Profile")}><Text style={styles.heroBtnTxt}>{t("Edit profile")}</Text></Pressable>
               <Pressable style={styles.heroBtn} onPress={() => navigation.navigate("Preferences")}><Text style={styles.heroBtnTxt}>{t("Change preferences")}</Text></Pressable>
-              <Pressable style={styles.heroBtn} onPress={() => navigation.navigate("Saved")}><Text style={styles.heroBtnTxt}>♥ {t("Saved")}</Text></Pressable>
+              <Pressable style={styles.heroBtn} onPress={() => navigation.navigate("Saved")}><Text style={styles.heroBtnTxt}>{t("Saved")}</Text></Pressable>
             </View>
           </LinearGradient>
         </FadeIn>
@@ -169,7 +171,7 @@ export default function RecommendationsScreen({ navigation }: Props) {
                 <Text style={styles.stipend}>{j.stipend_inr_per_month != null ? `₹${j.stipend_inr_per_month.toLocaleString("en-IN")}/mo` : "Stipend not listed"}</Text>
                 <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
                   <Pressable onPress={() => toggleSave(j.internship_id)} style={[styles.save, isSaved && styles.saveOn]}>
-                    <Text style={{ fontSize: 18, color: isSaved ? colors.rose : colors.muted }}>{isSaved ? "♥" : "♡"}</Text>
+                    <BookmarkIcon filled={isSaved} color={isSaved ? colors.teal : colors.muted} />
                   </Pressable>
                   <Pressable onPress={() => apply(j.apply_url)} style={styles.apply}><Text style={styles.applyTxt}>{t("Apply on PMIS")}</Text></Pressable>
                 </View>

@@ -8,16 +8,17 @@ import { useToast } from "../components/Toast";
 import { api, ApiError } from "../lib/api";
 import { useTranslations } from "next-intl";
 import { useT } from "../../i18n/useT";
+import PasswordInput from "../components/PasswordInput";
 
 export default function Home() {
   const t = useTranslations("Login");
   const tr = useT();
   const router = useRouter();
   const { toast, show } = useToast();
-  const [showPassword, setShowPassword] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [emailErr, setEmailErr] = useState("");
 
   const handleLogin = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -25,6 +26,8 @@ export default function Home() {
       show(t("passwordRequired"));
       return;
     }
+    if (!/^\S+@\S+\.\S+$/.test(username.trim())) { setEmailErr(tr("Please enter a valid email.")); return; }
+    setEmailErr("");
     setLoading(true);
     try {
       const r = await api.login(username.trim(), password);
@@ -55,17 +58,21 @@ export default function Home() {
 </p>
         </div>
 
-        <form className="login-form" onSubmit={handleLogin}>
+        <form className="login-form" onSubmit={handleLogin} noValidate>
           <div className="form-field">
             <label htmlFor="username">{t("username")}</label>
             <input
               id="username"
-              type="text"
+              type="email"
+              inputMode="email"
               placeholder={t("usernamePlaceholder")}
               autoComplete="username"
+              className={emailErr ? "invalid" : ""}
+              aria-invalid={!!emailErr}
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e) => { setUsername(e.target.value); if (emailErr) setEmailErr(""); }}
             />
+            {emailErr && <p className="field-error" role="alert">{emailErr}</p>}
           </div>
 
           <div className="form-field">
@@ -76,24 +83,7 @@ export default function Home() {
 </Link>
             </div>
 
-            <div className="password-wrapper">
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-               placeholder={t("passwordPlaceholder")}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <button
-                type="button"
-                className="show-password"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? t("hidePassword") : t("showPassword")}
-              >
-                {showPassword ? t("hidePassword") : t("showPassword")}
-              </button>
-            </div>
+            <PasswordInput id="password" autoComplete="current-password" placeholder={t("passwordPlaceholder")} value={password} onChange={setPassword} />
           </div>
 
           <button type="submit" className="login-button" disabled={loading}>
@@ -112,7 +102,7 @@ export default function Home() {
           <span className="footer-dot"></span>
           {t("secureFooter")}
         </div>
-        <p className="admin-entry"><Link href="/pmis-check">{tr("Can I apply to PMIS?")}</Link> &nbsp;·&nbsp; <Link href="/admin">{tr("Administrator sign-in")}</Link></p>
+        <p className="admin-entry"><Link href="/pmis-check">{tr("Can I apply to PMIS?")}</Link></p>
       </section>
       {toast}
     </AuthShell>

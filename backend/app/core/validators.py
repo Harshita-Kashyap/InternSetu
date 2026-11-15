@@ -1,22 +1,5 @@
 import re
 
-_MOBILE_RE = re.compile(r"^[6-9]\d{9}$")
-
-
-def normalize_mobile(raw: str) -> str:
-    """Accepts 9876543210, +91 98765 43210, 09876543210, 919876543210."""
-    digits = re.sub(r"[\s\-()]", "", raw)
-    if digits.startswith("+91"):
-        digits = digits[3:]
-    elif digits.startswith("91") and len(digits) == 12:
-        digits = digits[2:]
-    elif digits.startswith("0") and len(digits) == 11:
-        digits = digits[1:]
-    if not _MOBILE_RE.match(digits):
-        raise ValueError("Enter a valid 10-digit mobile number.")
-    return digits
-
-
 def validate_password(pw: str) -> str:
     if len(pw) < 8:
         raise ValueError("Password must be at least 8 characters.")

@@ -1,18 +1,14 @@
 import type { Metadata, Viewport } from "next";
-
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource/noto-sans-devanagari/400.css";
 import "@fontsource/noto-sans-devanagari/500.css";
 import "@fontsource/noto-sans-devanagari/700.css";
-
 import "@fontsource/noto-sans-bengali/400.css";
 import "@fontsource/noto-sans-bengali/500.css";
 import "@fontsource/noto-sans-bengali/700.css";
-
 import "./globals.css";
+
 import RegisterSW from "./components/RegisterSW";
-
-
 
 export const metadata: Metadata = {
   title: "InternSetu",
@@ -48,11 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>

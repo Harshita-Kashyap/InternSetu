@@ -103,7 +103,6 @@ export default function ProfileSummaryPage() {
               <p><strong>{tr("Education level:")}</strong> {value(profile.education)}</p>
               <p><strong>{tr("Degree / qualification:")}</strong> {value(profile.degree)}</p>
               <p><strong>{tr("Field of study:")}</strong> {value(profile.field)}</p>
-              <p><strong>{tr("College / institution:")}</strong> {value(profile.college)}</p>
               <button
                 type="button"
                 className="register-button"
@@ -128,7 +127,7 @@ export default function ProfileSummaryPage() {
                 className="register-button"
                 onClick={() => editSection("/profile/skills")}
               >
-                {tr("Edit Skills")}
+                {tr("Edit skills")}
               </button>
             </section>
 
@@ -140,7 +139,7 @@ export default function ProfileSummaryPage() {
                 borderRadius: "14px",
               }}
             >
-              <h2>{tr("Internship Preferences")}</h2>
+              <h2>{tr("Internship preferences")}</h2>
               <p><strong>{tr("Preferred location:")}</strong> {value(profile.location)}</p>
               <p><strong>{tr("Location preference:")}</strong> {profile.relocate === "nearby" ? tr("Nearby only") : profile.relocate === "selected" ? `${tr("Selected cities")}: ${(profile.preferredLocations ?? []).join(", ")}` : profile.relocate === "anywhere" ? tr("Can move anywhere") : "Not provided"}</p>
               <p><strong>{tr("Preferred domains:")}</strong> {domains.join(", ") || "Not provided"}</p>
@@ -149,7 +148,7 @@ export default function ProfileSummaryPage() {
                 className="register-button"
                 onClick={() => editSection("/profile/preferences")}
               >
-                {tr("Edit Preferences")}
+                {tr("Edit preferences")}
               </button>
             </section>
 
@@ -158,7 +157,7 @@ export default function ProfileSummaryPage() {
               className="primary-button"
               onClick={getRecommendations}
             >
-              {tr("Get Recommendations")}
+              {tr("Get recommendations")}
             </button>
 
             <button

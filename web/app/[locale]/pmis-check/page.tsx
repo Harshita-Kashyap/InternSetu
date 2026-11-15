@@ -8,7 +8,7 @@ import AuthShell from "../../components/AuthShell";
 import { api, L3_LANG, PmisAnswers, PmisHandoff, PmisPrecheck, PmisRules } from "../../lib/api";
 
 // Fallback so the page works even if the rules endpoint is unreachable (the server re-checks anyway).
-const FALLBACK: PmisRules = { age_min: 18, age_max: 25, family_income_limit_lakh: 12, duration_months: [6, 9], stipend_inr_per_month: 9000, official_url: "https://pminternship.mca.gov.in/", version: "local" };
+const FALLBACK: PmisRules = { age_min: 21, age_max: 24, family_income_limit_lakh: 8, duration_months: [6, 9], stipend_inr_per_month: 5000, official_url: "https://pminternship.mca.gov.in/", version: "local" };
 type Yes = "yes" | "no" | "unsure";
 type Key = "family_govt_job" | "excluded_qualification" | "govt_apprenticeship" | "employed_full_time" | "income";
 
@@ -62,13 +62,38 @@ export default function PmisCheckPage() {
   const official = result?.official_url || rules.official_url;
 
   return (
-    <AuthShell visual={false}>
+    <AuthShell visual={false} scroll>
       <section className="login-card card-rise legal-card pmis-card">
         <div className="login-header">
           <p className="welcome-text">PMIS</p>
           <h1>{tr("Can I apply to PMIS?")}</h1>
           <p className="subtitle">{tr("Answer a few quick questions. Nothing you answer is saved.")}</p>
         </div>
+
+        {!result && step === 0 && (
+          <div className="pmis-rules" aria-label={tr("Who can and cannot apply")}>
+            <div className="pmis-rules-col ok">
+              <h3>{tr("You can apply if")}</h3>
+              <ul>
+                <li>{tr("You are an Indian citizen.")}</li>
+                <li>{`${tr("You are aged")} ${rules.age_min}–${rules.age_max} ${tr("years (on the last date to apply).")}`}</li>
+                <li>{tr("You are not in a full-time job or full-time study. Online or distance learners, and final-year UG or PG students with a No Objection Certificate (NOC) from their institution, can still apply.")}</li>
+                <li>{tr("You have passed Class 10 or 12, or hold an ITI certificate, a Diploma, or a graduate or postgraduate degree such as BA, BSc, BCom, BCA, BBA, BPharma, BE or BTech, MA, MSc, MCom, MCA or MTech.")}</li>
+              </ul>
+            </div>
+            <div className="pmis-rules-col no">
+              <h3>{tr("You cannot apply if")}</h3>
+              <ul>
+                <li>{`${tr("Anyone in your family (you, your parents or your spouse) earns more than")} ₹${rules.family_income_limit_lakh} ${tr("lakh a year.")}`}</li>
+                <li>{tr("Anyone in your family (you, your parents or your spouse) has a permanent or regular government job.")}</li>
+                <li>{tr("You studied at an IIT, IIM, NLU, IISER, NID or IIIT.")}</li>
+                <li>{tr("You hold a CA, CMA, CS, MBBS, BDS, MBA or PhD degree.")}</li>
+                <li>{tr("You are in, or have finished, a government skill, apprenticeship (NATS or NAPS), internship or training scheme.")}</li>
+              </ul>
+            </div>
+            <p className="notice">ⓘ {tr("These rules come from the official PMIS FAQ and can change. InternSetu recommendations do not guarantee that you are eligible. Always check the official PMIS portal.")} <a href={rules.official_url} target="_blank" rel="noopener noreferrer">{tr("Open official PMIS portal")}</a></p>
+          </div>
+        )}
 
         {!result && (
           <div className="login-form" aria-live="polite">

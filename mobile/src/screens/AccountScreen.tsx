@@ -1,7 +1,7 @@
 import { useSpeakable } from "../speak";
 import Illustration from "../components/Illustration";
 import React, { useMemo, useState } from "react";
-import { ScrollView, Share, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Share, StyleSheet, Text, View, Alert } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../types";
 import Header from "../components/Header";
@@ -57,7 +57,7 @@ export default function AccountScreen({ navigation }: Props) {
         <View style={styles.card}>
           <Text style={styles.h2}>{t("Withdraw my consent")}</Text>
           <Text style={styles.sub}>{t("You will not get recommendations until you agree again. Your profile stays saved.")}</Text>
-          <Button title={t("Withdraw my consent")} variant="outline" onPress={withdraw} disabled={busy} />
+          <Button title={t("Withdraw my consent")} variant="outline" onPress={() => Alert.alert(t("Withdraw my consent"), t("You will not get recommendations until you agree again. Your profile stays saved."), [{ text: t("Cancel"), style: "cancel" }, { text: t("Yes, withdraw"), style: "destructive", onPress: withdraw }])} disabled={busy} />
         </View>
         <View style={styles.card}>
           <Text style={styles.h2}>{t("Delete my account")}</Text>

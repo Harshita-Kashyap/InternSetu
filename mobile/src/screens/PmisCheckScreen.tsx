@@ -20,6 +20,8 @@ export default function PmisCheckScreen({ navigation }: Props) {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { t, lang } = useI18n();
   const [limit, setLimit] = useState(12);
+  const [ageMin, setAgeMin] = useState(18);
+  const [ageMax, setAgeMax] = useState(25);
   const [officialUrl, setOfficialUrl] = useState("https://pminternship.mca.gov.in/");
   const [step, setStep] = useState(0);
   const [age, setAge] = useState("");
@@ -29,7 +31,7 @@ export default function PmisCheckScreen({ navigation }: Props) {
   const [error, setError] = useState("");
   const [handoff, setHandoff] = useState<PmisHandoff | null>(null);
 
-  useEffect(() => { api.pmisRules().then((r) => { setLimit(r.family_income_limit_lakh); setOfficialUrl(r.official_url); }).catch(() => {}); api.pmisHandoff().then(setHandoff).catch(() => {}); }, []);
+  useEffect(() => { api.pmisRules().then((r) => { setLimit(r.family_income_limit_lakh); setAgeMin(r.age_min); setAgeMax(r.age_max); setOfficialUrl(r.official_url); }).catch(() => {}); api.pmisHandoff().then(setHandoff).catch(() => {}); }, []);
 
   const questions: { key: Key; icon: string; text: string }[] = [
     { key: "income", icon: "₹", text: `${t("Is your family's total income more than")} ₹${limit} ${t("lakh in a year?")}` },
@@ -69,6 +71,16 @@ export default function PmisCheckScreen({ navigation }: Props) {
         <Text style={styles.h1}>{t("Can I apply to PMIS?")}</Text>
         <Text style={styles.sub}>{t("Answer a few quick questions. Nothing you answer is saved.")}</Text>
       </View>
+
+      {!result && step === 0 ? (
+        <View style={styles.rules} accessibilityLabel={t("Who can and cannot apply")}>
+          <Text style={styles.rulesH}>{t("You can apply if")}</Text>
+          {[t("You are an Indian citizen."), `${t("You are aged")} ${ageMin}\u2013${ageMax} ${t("years (on the last date to apply).")}`, t("You are not in a full-time job or full-time study. Online or distance learners, and final-year UG or PG students with a No Objection Certificate (NOC) from their institution, can still apply."), t("You have passed Class 10 or 12, or hold an ITI certificate, a Diploma, or a graduate or postgraduate degree such as BA, BSc, BCom, BCA, BBA, BPharma, BE or BTech, MA, MSc, MCom, MCA or MTech.")].map((x) => <Text key={x} style={styles.rulesLi}>{"\u2022 "}{x}</Text>)}
+          <Text style={[styles.rulesH, { marginTop: 12 }]}>{t("You cannot apply if")}</Text>
+          {[`${t("Anyone in your family (you, your parents or your spouse) earns more than")} \u20B9${limit} ${t("lakh a year.")}`, t("Anyone in your family (you, your parents or your spouse) has a permanent or regular government job."), t("You studied at an IIT, IIM, NLU, IISER, NID or IIIT."), t("You hold a CA, CMA, CS, MBBS, BDS, MBA or PhD degree."), t("You are in, or have finished, a government skill, apprenticeship (NATS or NAPS), internship or training scheme.")].map((x) => <Text key={x} style={styles.rulesLi}>{"\u2022 "}{x}</Text>)}
+          <Text style={[styles.rulesLi, { marginTop: 10, fontStyle: "italic" }]}>{t("These rules come from the official PMIS FAQ and can change. InternSetu recommendations do not guarantee that you are eligible. Always check the official PMIS portal.")}</Text>
+        </View>
+      ) : null}
 
       {!result && (
         <FadeIn key={step} style={{ alignItems: "center" }}>
@@ -127,6 +139,9 @@ export default function PmisCheckScreen({ navigation }: Props) {
 }
 
 const makeStyles = (colors: Colors) => StyleSheet.create({
+  rules: { borderWidth: 1, borderColor: colors.tealBorder, backgroundColor: colors.tealLight, borderRadius: 14, padding: 14, marginBottom: 14 },
+  rulesH: { fontSize: 15, fontWeight: "700", color: colors.text, marginBottom: 6 },
+  rulesLi: { fontSize: 13.5, lineHeight: 20, color: colors.text, marginBottom: 4 },
   h1: { fontSize: 24, color: colors.teal, fontFamily: fonts.headXL, letterSpacing: -0.5, textAlign: "center" },
   sub: { fontSize: 14, color: colors.muted, textAlign: "center", marginTop: 8, lineHeight: 21, fontFamily: fonts.body },
   progress: { fontSize: 14, color: colors.muted, fontFamily: fonts.medium, alignSelf: "flex-start", marginBottom: 6 },

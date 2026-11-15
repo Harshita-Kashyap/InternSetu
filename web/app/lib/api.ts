@@ -5,12 +5,12 @@ const TOKEN_KEY = "internsetu_token";
 
 export type ReasonCode = { code: string; params: Record<string, string | number> };
 
-export type User = { id: number; full_name: string; email: string | null; mobile: string | null; role: string; preferred_language: string; created_at: string };
+export type User = { id: number; full_name: string; email: string | null; role: string; preferred_language: string; created_at: string };
 export type TokenResponse = { access_token: string; token_type: string; expires_in: number; user: User };
 export type TaxonomyItem = { id: string; name: string; parent_id?: string | null };
 export type ApiProfile = {
   status: "draft" | "complete"; missing_fields: string[];
-  education_level_id: string | null; degree_id: string | null; field_of_study_id: string | null; year_of_completion: number | null;
+  education_level_id: string | null; degree_id: string | null; field_of_study_id: string | null;
   skill_ids: string[]; preferred_role_ids: string[]; preferred_sector_ids: string[];
   home_location_id: string | null; degree_other?: string | null; field_of_study_other?: string | null; home_location_other?: string | null; preferred_location_ids: string[];
   willing_to_relocate: boolean; willing_to_travel: boolean; duration_preference: string | null; stipend_expectation: number | null;
@@ -31,7 +31,7 @@ export type PmisHandoff = { official_url: string; documents: { id: string; label
 export type PmisAnswers = { age: number; family_income_lakh?: number | null; family_govt_job?: boolean | null; excluded_qualification?: boolean | null; govt_apprenticeship?: boolean | null; employed_full_time?: boolean | null };
 export type PmisPrecheck = { status: "likely_eligible" | "check_details" | "likely_not_eligible"; summary: L3; blockers: { code: string; text: L3 }[]; unanswered: string[]; official_url: string; notice: L3; rules_version: string };
 
-export type Activity = { id: string; icon: string; label: { en: string; hi: string; mr: string; bn?: string }; skill_ids: string[] };
+export type Activity = { id: string; icon: string; label: { en: string; hi: string; mr: string; bn?: string }; skill_ids: string[]; group?: { id: string; icon: string; order: number; label: { en: string; hi: string; mr: string; bn?: string } } };
 
 export type BrowseItem = {
   internship_id: string; title: string; company_name: string; location: string; location_name: string; sector_name: string; role_name: string;

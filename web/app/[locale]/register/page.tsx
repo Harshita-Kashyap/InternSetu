@@ -7,6 +7,7 @@ import AuthShell from "../../components/AuthShell";
 import Illustration from "../../components/Illustration";
 import { useToast } from "../../components/Toast";
 import { api, ApiError } from "../../lib/api";
+import PasswordInput from "../../components/PasswordInput";
 
 export default function RegisterPage() {
   const tr = useT();
@@ -19,6 +20,7 @@ export default function RegisterPage() {
   const [agree, setAgree] = useState(false);
   const [sent, setSent] = useState(false);
   const [code, setCode] = useState("");
+  const [errs, setErrs] = useState<Record<string, string>>({});
 
   const DRAFT = "internsetu_register_draft";
   useEffect(() => {
@@ -43,11 +45,13 @@ export default function RegisterPage() {
   const labels = [tr("Too short"), tr("Weak"), tr("Fair"), tr("Good"), tr("Strong")];
 
   const check = () => {
-    if (!name.trim()) return show(tr("Please enter your full name.")), false;
-    if (!/^\S+@\S+\.\S+$/.test(email)) return show(tr("Please enter a valid email.")), false;
-    if (password.length < 8) return show(tr("Password must be at least 8 characters.")), false;
-    if (!agree) return show(tr("Please accept the privacy notice to continue.")), false;
-    return true;
+    const e: Record<string, string> = {};
+    if (!name.trim()) e.name = tr("Please enter your full name.");
+    if (!/^\S+@\S+\.\S+$/.test(email)) e.email = tr("Please enter a valid email.");
+    if (password.length < 8) e.pw = tr("Password must be at least 8 characters.");
+    if (!agree) e.agree = tr("Please accept the privacy notice to continue.");
+    setErrs(e);
+    return Object.keys(e).length === 0;
   };
 
   const sendCode = async () => {
@@ -67,7 +71,7 @@ export default function RegisterPage() {
     e.preventDefault();
     if (!sent) return sendCode();
     if (!check()) return;
-    if (!/^\d{6}$/.test(code.trim())) return show(tr("Please enter the 6-digit code."));
+    if (!/^\d{6}$/.test(code.trim())) return setErrs({ code: tr("Please enter the 6-digit code.") });
     setLoading(true);
     try {
       await api.register({ full_name: name.trim(), email: email.trim(), password, code: code.trim(), consent: true });
@@ -94,18 +98,21 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <form className="login-form" onSubmit={submit}>
+        <form className="login-form" onSubmit={submit} noValidate>
           <div className="form-field">
             <label htmlFor="name">{tr("Full name")}</label>
-            <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={tr("Your full name")} />
+            <input id="name" className={errs.name ? "invalid" : ""} aria-invalid={!!errs.name} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr("Your full name")} />
+            {errs.name && <p className="field-error" role="alert">{errs.name}</p>}
           </div>
           <div className="form-field">
             <label htmlFor="email">{tr("Email")}</label>
-            <input id="email" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setSent(false); setCode(""); }} placeholder="you@example.com" />
+            <input id="email" type="email" className={errs.email ? "invalid" : ""} aria-invalid={!!errs.email} value={email} onChange={(e) => { setEmail(e.target.value); setSent(false); setCode(""); }} placeholder="you@example.com" />
+            {errs.email && <p className="field-error" role="alert">{errs.email}</p>}
           </div>
           <div className="form-field">
             <label htmlFor="pw">{tr("Password")}</label>
-            <input id="pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={tr("Create a password")} />
+            <PasswordInput id="pw" autoComplete="new-password" invalid={!!errs.pw} value={password} onChange={setPassword} placeholder={tr("Create a password")} />
+            {errs.pw && <p className="field-error" role="alert">{errs.pw}</p>}
             <div className="strength">
               {[1, 2, 3, 4].map((n) => (
                 <span key={n} className={strength >= n ? `on s${strength}` : ""} />
@@ -113,26 +120,29 @@ export default function RegisterPage() {
               <small>{password ? labels[strength] : tr("Use 8+ characters, a number & a symbol")}</small>
             </div>
           </div>
-          <label style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer" }}>
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 5 }} />
+          <label className="agree-row">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
             <span>{tr("I have read the ")}<Link href="/privacy" className="register-button">{tr("Privacy Policy")}</Link>{tr(" and consent to my information being used to find internships.")}</span>
           </label>
+          {errs.agree && <p className="field-error" role="alert">{errs.agree}</p>}
           {sent && (
             <div className="form-field">
               <label htmlFor="rc">{tr("Enter the 6-digit code we emailed you")}</label>
-              <input id="rc" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="123456" />
+              <input id="rc" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} className={errs.code ? "invalid" : ""} placeholder="123456" />
+              {errs.code && <p className="field-error" role="alert">{errs.code}</p>}
             </div>
           )}
           <button type="submit" className="login-button" disabled={loading}>
             {loading ? <span className="spinner" /> : sent ? tr("Create account") : tr("Send verification code")}
           </button>
-          {sent && <button type="button" className="ghost-btn" disabled={loading} onClick={sendCode}>{tr("Send a new code")}</button>}
+          {sent && <button type="button" className="ghost-btn form-secondary" disabled={loading} onClick={sendCode}>{tr("Send a new code")}</button>}
         </form>
 
         <div className="register-section">
           <span>{tr("Already have an account?")}</span>
           <Link href="/" className="register-button">{tr("Login")}</Link>
         </div>
+        <p className="admin-entry"><Link href="/pmis-check">{tr("Can I apply to PMIS?")}</Link></p>
       </section>
       {toast}
     </AuthShell>

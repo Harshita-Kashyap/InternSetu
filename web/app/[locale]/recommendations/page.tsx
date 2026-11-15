@@ -12,6 +12,8 @@ import ApplyHelp from "../../components/ApplyHelp";
 import { useToast } from "../../components/Toast";
 import { loadRecs, saveRecs } from "../../lib/offlineCache";
 import { api, ApiError, RecommendationsResponse } from "../../lib/api";
+import ApplyGate from "../../components/ApplyGate";
+import BookmarkIcon from "../../components/BookmarkIcon";
 
 export default function RecommendationsPage() {
   const tr = useT();
@@ -102,7 +104,7 @@ export default function RecommendationsPage() {
 
   return (
     <main className="profile-page">
-      <Header label={tr("Your Recommendations")} />
+      <Header label={tr("Your recommendations")} />
 
       <section className="reco-wrap">
         {/* Recommendations Hero */}
@@ -129,7 +131,7 @@ export default function RecommendationsPage() {
 
             <div className="reco-actions">
               <Link href="/saved" className="apply-btn">
-                ♥ {tr("Saved")}
+                <BookmarkIcon filled /> {tr("Saved")}
               </Link>
 
               <Link href="/profile/edit" className="reco-edit">
@@ -319,21 +321,14 @@ export default function RecommendationsPage() {
                     className={`save-btn ${
                       saved.includes(j.internship_id) ? "on" : ""
                     }`}
-                    aria-label={tr("Save internship")}
+                    aria-label={saved.includes(j.internship_id) ? tr("Remove from saved") : tr("Save internship")}
                     aria-pressed={saved.includes(j.internship_id)}
                     onClick={() => toggleSave(j.internship_id)}
                   >
-                    {saved.includes(j.internship_id) ? "♥" : "♡"}
+                    <BookmarkIcon filled={saved.includes(j.internship_id)} />
                   </button>
 
-                  <a
-                    className="apply-btn"
-                    href={j.apply_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {tr("Apply on PMIS")}
-                  </a>
+                  <ApplyGate href={j.apply_url} className="apply-btn" />
                 </div>
               </div>
               <ApplyHelp />

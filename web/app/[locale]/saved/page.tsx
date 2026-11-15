@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "../../../i18n/navigation";
+import BookmarkIcon from "../../components/BookmarkIcon";
 import Header from "../../components/Header";
 import MatchModal from "../../components/MatchModal";
 import { useToast } from "../../components/Toast";
@@ -43,7 +44,7 @@ export default function SavedPage() {
           <div>
             <p className="profile-eyebrow">{tr("YOUR SHORTLIST")}</p>
             <h1>{tr("Saved internships")}</h1>
-            <p className="reco-sub muted">{tr("Internships you bookmarked. Tap the heart on a recommendation to save it.")}</p>
+            <p className="reco-sub muted">{tr("Internships you bookmarked. Tap the bookmark on a recommendation to save it.")}</p>
           </div>
           {items && items.length > 0 && <span className="selection-count">{items.length} {tr("saved")}</span>}
         </div>
@@ -64,9 +65,9 @@ export default function SavedPage() {
 
         {items?.length === 0 && !failed && (
           <div className="empty-state">
-            <div className="empty-icon">♡</div>
+            <div className="empty-icon"><BookmarkIcon /></div>
             <h2>{tr("No saved internships yet.")}</h2>
-            <p>{tr("Tap the heart on a recommendation to keep it here.")}</p>
+            <p>{tr("Tap the bookmark on a recommendation to keep it here.")}</p>
             <Link href="/recommendations" className="apply-btn linklike">{tr("Browse recommendations")}</Link>
           </div>
         )}

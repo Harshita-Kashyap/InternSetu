@@ -6,6 +6,7 @@ import { useNavigation, useRoute } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../types";
 import { endSession } from "../store";
+import { confirmLeave } from "../unsaved";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import ReadScreenButton from "./ReadScreenButton";
@@ -30,12 +31,12 @@ export default function Header() {
   return (
     <View style={[styles.bar, { paddingTop: insets.top + 8 }]}>
       <View style={styles.row}>
-        <Pressable onPress={() => nav.navigate("Home")} style={styles.logoWrap} accessibilityRole="button" accessibilityLabel="InternSetu">
+        <Pressable onPress={() => confirmLeave(t, () => nav.navigate("Home"))} style={styles.logoWrap} accessibilityRole="button" accessibilityLabel="InternSetu">
           <Image source={require("../../assets/logo.png")} style={styles.logo} resizeMode="contain" />
         </Pressable>
         <View style={styles.right}>
           <ThemeToggle />
-          <Pressable accessibilityRole="button" style={styles.logout} onPress={async () => { await endSession(); nav.reset({ index: 0, routes: [{ name: "Login" }] }); }}>
+          <Pressable accessibilityRole="button" style={styles.logout} onPress={() => confirmLeave(t, async () => { await endSession(); nav.reset({ index: 0, routes: [{ name: "Login" }] }); })}>
             <Text style={styles.logoutTxt}>{t("Logout")}</Text>
           </Pressable>
         </View>
@@ -45,7 +46,7 @@ export default function Header() {
           {NAV.map((n) => {
             const on = n.to === route.name || (n.to === "Profile" && inSetup);
             return (
-              <Pressable key={n.to} onPress={() => !on && nav.navigate(n.to)} style={[styles.tab, on && styles.tabOn]} accessibilityRole="button" accessibilityState={{ selected: on }}>
+              <Pressable key={n.to} onPress={() => !on && confirmLeave(t, () => nav.navigate(n.to))} style={[styles.tab, on && styles.tabOn]} accessibilityRole="button" accessibilityState={{ selected: on }}>
                 <Text style={[styles.tabTxt, on && { color: colors.tealDark }]}>{t(n.label)}</Text>
               </Pressable>
             );

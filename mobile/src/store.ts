@@ -3,7 +3,7 @@ import { api, clearToken, ProfileUpdate } from "./api";
 import { loadTax, resolveId } from "./taxo";
 
 export type Profile = {
-  education?: string; degree?: string; field?: string; college?: string;
+  education?: string; degree?: string; field?: string; status?: "school" | "college" | "graduate";
   skills?: string[]; location?: string; preferredLocations?: string[]; relocate?: "nearby" | "selected" | "anywhere"; domains?: string[];
 };
 
@@ -52,7 +52,9 @@ export async function saveProfileRemote(patch: Partial<Profile>) {
   const u: ProfileUpdate = {};
   if (patch.education) { const [id] = idsOf(await loadTax("education_level"), [patch.education]); if (id) u.education_level_id = id; }
   if (patch.degree) { const id = await resolveId("degree", patch.degree); if (!id) throw new Error(`We could not match "${patch.degree}". Try a common name like B.Tech or B.Com.`); u.degree_id = id; }
+  else if (patch.degree === "") u.degree_id = null;   // moved to a level with no degree: clear the old one
   if (patch.field) { const id = await resolveId("field_of_study", patch.field); if (!id) throw new Error(`We could not match "${patch.field}". Try a common name like Computer Science.`); u.field_of_study_id = id; }
+  else if (patch.field === "") u.field_of_study_id = null;
   if (patch.skills) u.skill_ids = idsOf(await loadTax("skill"), patch.skills);
   if (patch.domains) u.preferred_sector_ids = idsOf(await loadTax("sector"), patch.domains);
   if (patch.location) {

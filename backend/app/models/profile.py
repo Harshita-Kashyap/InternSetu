@@ -27,7 +27,6 @@ class CandidateProfile(Base):
     education_level_id: Mapped[str | None] = mapped_column(ForeignKey("taxonomy_entries.id"), nullable=True)
     degree_id: Mapped[str | None] = mapped_column(ForeignKey("taxonomy_entries.id"), nullable=True)
     field_of_study_id: Mapped[str | None] = mapped_column(ForeignKey("taxonomy_entries.id"), nullable=True)
-    year_of_completion: Mapped[int | None] = mapped_column(nullable=True)
 
     home_location_id: Mapped[str | None] = mapped_column(ForeignKey("taxonomy_entries.id"), nullable=True)
     # Free text for values not in the taxonomy ("Other"). Display/contact only; the engine uses the *_id columns.

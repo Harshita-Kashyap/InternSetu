@@ -17,7 +17,7 @@ export default function SkillsScreen({ navigation }: Props) {
   const s = useSetupStyles();
   const { t, lang } = useI18n();
   const [activities, setActivities] = useState<Activity[]>([]);
-  const [moreActs, setMoreActs] = useState(false);
+  const [openActs, setOpenActs] = useState<Record<string, boolean>>({});
   const toast = useToast();
   const [selSkills, setSelSkills] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
@@ -26,6 +26,15 @@ export default function SkillsScreen({ navigation }: Props) {
   useEffect(() => { api.activities().then(setActivities).catch(() => {}); }, []);
   const idToName = new Map(sk.items.map((i) => [i.id, i.name]));
   const namesOf = (a: Activity) => a.skill_ids.map((i) => idToName.get(i)).filter(Boolean) as string[];
+  const actGroups = React.useMemo(() => {
+    const m = new Map<string, { id: string; icon: string; order: number; name: string; items: Activity[] }>();
+    for (const a of activities) {
+      const g = a.group ?? { id: "other", icon: "\u2728", order: 99, label: { en: t("Other"), hi: t("Other"), mr: t("Other") } };
+      if (!m.has(g.id)) m.set(g.id, { id: g.id, icon: g.icon, order: g.order, name: (g.label as Record<string, string | undefined>)[lang] || g.label.en, items: [] });
+      m.get(g.id)!.items.push(a);
+    }
+    return [...m.values()].sort((x, y) => x.order - y.order);
+  }, [activities, lang, t]);
   const isOn = (a: Activity) => namesOf(a).length > 0 && namesOf(a).every((n) => selSkills.includes(n));
   const toggleActivity = (a: Activity) => {
     const ns = namesOf(a);
@@ -52,16 +61,36 @@ export default function SkillsScreen({ navigation }: Props) {
         <View style={{ marginBottom: 18 }}>
           <Text style={s.h2}>{t("What have you done?")}</Text>
           <Text style={s.p}>{t("Tap everything you have done. We add the matching skills for you.")}</Text>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
-            {activities.filter((a, i) => moreActs || i < 16 || isOn(a)).map((a) => (
-              <Pressable key={a.id} onPress={() => toggleActivity(a)} accessibilityRole="button" accessibilityState={{ selected: isOn(a) }} accessibilityLabel={(a.label[lang] || a.label.en)}
-                style={{ width: "47%", minHeight: 88, padding: 10, borderRadius: 12, borderWidth: 2, borderColor: isOn(a) ? "#2da096" : "#c9d3d1", backgroundColor: isOn(a) ? "rgba(45,160,150,0.14)" : "transparent", alignItems: "center", justifyContent: "center", gap: 6 }}>
-                <Text style={{ fontSize: 28 }}>{a.icon}</Text>
-                <Text style={[s.p, { textAlign: "center", fontWeight: "600" }]}>{(a.label[lang] || a.label.en)}</Text>
-              </Pressable>
-            ))}
-          </View>
-          {activities.length > 16 ? <Pressable onPress={() => setMoreActs(!moreActs)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: "center", marginTop: 6 }}><Text style={[s.p, { fontWeight: "600" }]}>{moreActs ? t("Show fewer activities") : t("Show more activities")}</Text></Pressable> : null}
+          {actGroups.map((g) => {
+            const n = g.items.filter(isOn).length;
+            const open = openActs[g.id] ?? (n > 0 || g.order === 0);
+            return (
+              <View key={g.id} style={{ borderWidth: 1, borderColor: n > 0 ? "#2da096" : "#c9d3d1", borderRadius: 14, marginTop: 10, overflow: "hidden" }}>
+                <Pressable onPress={() => setOpenActs((o) => ({ ...o, [g.id]: !open }))} accessibilityRole="button" accessibilityState={{ expanded: open }}
+                  accessibilityLabel={`${g.name}, ${g.items.length} ${t("activities")}${n > 0 ? `, ${n} ${t("selected")}` : ""}`}
+                  style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12 }}>
+                  <Text style={{ fontSize: 24 }}>{g.icon}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[s.p, { fontWeight: "700" }]}>{g.name}</Text>
+                    <Text style={[s.p, { fontSize: 12 }]}>{g.items.length} {t("activities")}</Text>
+                  </View>
+                  {n > 0 ? <Text style={[s.p, { fontWeight: "700" }]}>{n}/{g.items.length}</Text> : null}
+                  <Text style={s.p}>{open ? "\u25B4" : "\u25BE"}</Text>
+                </Pressable>
+                {open ? (
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, padding: 10 }}>
+                    {g.items.map((a) => (
+                      <Pressable key={a.id} onPress={() => toggleActivity(a)} accessibilityRole="button" accessibilityState={{ selected: isOn(a) }} accessibilityLabel={(a.label[lang] || a.label.en)}
+                        style={{ width: "47%", minHeight: 88, padding: 10, borderRadius: 12, borderWidth: 2, borderColor: isOn(a) ? "#2da096" : "#c9d3d1", backgroundColor: isOn(a) ? "rgba(45,160,150,0.14)" : "transparent", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                        <Text style={{ fontSize: 28 }}>{a.icon}</Text>
+                        <Text style={[s.p, { textAlign: "center", fontWeight: "600" }]}>{(a.label[lang] || a.label.en)}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                ) : null}
+              </View>
+            );
+          })}
         </View>
       ) : null}
 

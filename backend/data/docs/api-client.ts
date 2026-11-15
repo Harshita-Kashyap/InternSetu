@@ -22,7 +22,7 @@ export interface ConsentStatus { has_active_consent: boolean; current_version: s
 
 export interface Profile {
   status: "draft" | "complete"; missing_fields: string[];
-  education_level_id: string | null; degree_id: string | null; field_of_study_id: string | null; year_of_completion: number | null;
+  education_level_id: string | null; degree_id: string | null; field_of_study_id: string | null;
   skill_ids: string[]; interest_ids: string[]; preferred_role_ids: string[]; preferred_sector_ids: string[];
   home_location_id: string | null; preferred_location_ids: string[];
   willing_to_relocate: boolean; willing_to_travel: boolean; duration_preference: string | null; stipend_expectation: number | null; updated_at: string;

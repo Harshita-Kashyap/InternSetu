@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60
     session_max_days: int = 14        # a session can be renewed while the person is active, but never beyond this
     log_level: str = "INFO"
-    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,http://192.168.31.88:3000,http://localhost:8081,http://localhost:19006"
+    cors_origins: str = "http://localhost:3000,http://localhost:8081,http://localhost:19006"
     consent_version: str = "1.0"
     login_max_attempts: int = 5
     login_lockout_minutes: int = 15

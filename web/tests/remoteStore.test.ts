@@ -17,7 +17,7 @@ vi.mock("../app/lib/api", async (orig) => {
       taxonomy: vi.fn(async (type: string) => taxo[type] ?? []),
       normalize: vi.fn(async (_t: string, text: string) => (text === "excell" ? { entry: { id: "S1", name: "Excel" } } : { entry: null, suggestion: null })),
       getProfile: vi.fn(async () => ({ status: "draft", missing_fields: [], education_level_id: "EDU-12", degree_id: "D1", field_of_study_id: null, field_of_study_other: "Aerospace",
-        year_of_completion: null, skill_ids: ["S1", "S2"], preferred_role_ids: [], preferred_sector_ids: ["SEC1"], home_location_id: "C1", preferred_location_ids: ["C1", "C2"],
+        skill_ids: ["S1", "S2"], preferred_role_ids: [], preferred_sector_ids: ["SEC1"], home_location_id: "C1", preferred_location_ids: ["C1", "C2"],
         willing_to_relocate: false, willing_to_travel: true, duration_preference: null, stipend_expectation: null })),
       updateProfile: patch,
     },

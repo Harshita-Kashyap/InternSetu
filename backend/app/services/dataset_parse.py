@@ -102,7 +102,6 @@ def parse_candidates(data: dict) -> list[dict]:
                 "education_level_id": edu["education_level"],
                 "degree_id": edu.get("degree"),
                 "field_of_study_id": edu.get("field_of_study"),
-                "year_of_completion": edu.get("year_of_completion"),
                 "home_location_id": loc["home_location"],
                 "willing_to_relocate": bool(loc["willing_to_relocate"]),
                 "willing_to_travel": bool(loc["willing_to_travel"]),

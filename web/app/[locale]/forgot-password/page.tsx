@@ -7,6 +7,7 @@ import { Link } from "../../../i18n/navigation";
 import AuthShell from "../../components/AuthShell";
 import { api, ApiError } from "../../lib/api";
 import { useToast } from "../../components/Toast";
+import PasswordInput from "../../components/PasswordInput";
 
 export default function ForgotPasswordPage() {
   const tr = useT();
@@ -17,10 +18,12 @@ export default function ForgotPasswordPage() {
   const [code, setCode] = useState("");
   const [pw, setPw] = useState("");
   const [done, setDone] = useState(false);
+  const [errs, setErrs] = useState<{ email?: string; code?: string; pw?: string }>({});
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return show(tr("Please enter a valid email."));
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setErrs({ email: tr("Please enter a valid email.") });
+    setErrs({});
     setSending(true);
     await api.forgotPassword(email.trim()).catch(() => {});
     setSending(false);
@@ -36,13 +39,24 @@ export default function ForgotPasswordPage() {
 
   const reset = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^\d{6}$/.test(code.trim())) return show(tr("Please enter the 6-digit code."));
+    const e2: { code?: string; pw?: string } = {};
+    if (!/^\d{6}$/.test(code.trim())) e2.code = tr("Please enter the 6-digit code.");
+    if (pw.length < 8) e2.pw = tr("Password must be at least 8 characters.");
+    else if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) e2.pw = tr("Password must contain at least one letter and one number.");
+    setErrs(e2);
+    if (e2.code || e2.pw) return;
     setSending(true);
     try {
       await api.resetPassword(email.trim(), code.trim(), pw);
       setDone(true);
     } catch (err) {
-      show(err instanceof ApiError ? err.message : tr("Something went wrong."));
+      if (err instanceof ApiError) {
+        const pm = err.fieldMessage("new_password") || err.fieldMessage("password");
+        const cm = err.fieldMessage("code");
+        if (pm || cm) setErrs({ pw: pm || undefined, code: cm || undefined });
+        else if (err.code === "invalid_code" || /code/i.test(err.message)) setErrs({ code: err.message });
+        else show(err.message);
+      } else show(tr("Something went wrong."));
     }
     setSending(false);
   };
@@ -68,23 +82,25 @@ export default function ForgotPasswordPage() {
             <p>{tr("Password changed. You can log in now.")}</p>
           </div>
         ) : sent ? (
-          <form className="login-form" onSubmit={reset}>
+          <form className="login-form" onSubmit={reset} noValidate>
             <div className="form-field">
               <label htmlFor="fc">{tr("6-digit code")}</label>
-              <input id="fc" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="123456" />
+              <input id="fc" aria-invalid={!!errs.code} aria-describedby={errs.code ? "fc-err" : undefined} className={errs.code ? "invalid" : ""} inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="123456" />
+              {errs.code && <p className="field-error" id="fc-err" role="alert">{errs.code}</p>}
             </div>
             <div className="form-field">
               <label htmlFor="fp">{tr("New password")}</label>
-              <input id="fp" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+              <PasswordInput id="fp" autoComplete="new-password" invalid={!!errs.pw} describedBy={errs.pw ? "fp-err" : undefined} value={pw} onChange={setPw} />
+              {errs.pw && <p className="field-error" id="fp-err" role="alert">{errs.pw}</p>}
             </div>
             <button type="submit" className="login-button" disabled={sending}>{sending ? tr("Loading…") : tr("Change password")}</button>
-            <button type="button" className="ghost-btn" disabled={sending} onClick={resend}>{tr("Send a new code")}</button>
+            <button type="button" className="ghost-btn form-secondary" disabled={sending} onClick={resend}>{tr("Send a new code")}</button>
           </form>
         ) : (
-          <form className="login-form" onSubmit={submit}>
+          <form className="login-form" onSubmit={submit} noValidate>
             <div className="form-field">
               <label htmlFor="fe">{tr("Email")}</label>
-              <input id="fe" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+              <input id="fe" type="email" aria-invalid={!!errs.email} className={errs.email ? "invalid" : ""} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
             </div>
             <button type="submit" className="login-button" disabled={sending}>{sending ? tr("Sending…") : tr("Send code")}</button>
           </form>
