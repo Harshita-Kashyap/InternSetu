@@ -3,7 +3,10 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.core.config import settings
 
-_connect_args = {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
+if settings.database_url.startswith("sqlite"):
+    _connect_args = {"check_same_thread": False}
+else:   # PostgreSQL: send keep-alive packets so a phone hotspot or router does not drop a quiet connection
+    _connect_args = {"connect_timeout": 15, "keepalives": 1, "keepalives_idle": 20, "keepalives_interval": 10, "keepalives_count": 5}
 
 engine = create_engine(
     settings.database_url,
