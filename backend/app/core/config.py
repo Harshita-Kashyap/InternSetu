@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     smtp_user: str | None = None
     smtp_password: str | None = None
     mail_from: str | None = None
+    brevo_api_key: str | None = None   # HTTPS email (use on Render free, which blocks SMTP ports); needs MAIL_FROM = a verified sender
     pmis_portal_url: str = "https://pminternship.mca.gov.in/"  # "Apply" opens here; InternSetu never applies for the user
 
     model_config = SettingsConfigDict(

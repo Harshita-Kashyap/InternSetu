@@ -1,8 +1,10 @@
 """Sends plain-text email. Without SMTP settings it only logs the message (development mode), so the app works
 with no email account. Set SMTP_HOST (and usually SMTP_USER / SMTP_PASSWORD / MAIL_FROM) to send real mail.
 Free options for a college project: Gmail with an app password, Brevo (300 mails/day free), Resend free tier."""
+import json
 import logging
 import smtplib
+import urllib.request
 from email.message import EmailMessage
 
 from app.core.config import settings
@@ -11,8 +13,16 @@ log = logging.getLogger("internsetu.mail")
 
 
 def smtp_configured() -> bool:
-    return bool(settings.smtp_host)
+    return bool(settings.smtp_host or settings.brevo_api_key)
 
+
+def _send_brevo(to: str, subject: str, body: str) -> bool:
+    """HTTPS (port 443) route: works where SMTP ports are blocked, e.g. Render free web services."""
+    payload = {"sender": {"email": settings.mail_from or settings.smtp_user}, "to": [{"email": to}], "subject": subject, "textContent": body}
+    req = urllib.request.Request("https://api.brevo.com/v3/smtp/email", data=json.dumps(payload).encode(), method="POST",
+                                 headers={"api-key": settings.brevo_api_key or "", "content-type": "application/json", "accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return 200 <= r.status < 300
 
 def send_email(to: str, subject: str, body: str) -> bool:
     """Returns True when handed to an SMTP server, False in log-only mode or on failure (never raises)."""
@@ -23,8 +33,12 @@ def send_email(to: str, subject: str, body: str) -> bool:
     msg["From"], msg["To"], msg["Subject"] = settings.mail_from or settings.smtp_user or "no-reply@internsetu.local", to, subject
     msg.set_content(body)
     try:
-        with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=15) as s:
-            s.starttls()
+        if settings.brevo_api_key:
+            return _send_brevo(to, subject, body)
+        smtp = smtplib.SMTP_SSL if settings.smtp_port == 465 else smtplib.SMTP
+        with smtp(settings.smtp_host, settings.smtp_port, timeout=15) as s:
+            if settings.smtp_port != 465:
+                s.starttls()
             if settings.smtp_user:
                 s.login(settings.smtp_user, settings.smtp_password or "")
             s.send_message(msg)

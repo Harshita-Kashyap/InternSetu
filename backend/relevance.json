@@ -1,0 +1,14 @@
+{
+  "dataset": "v2",
+  "candidates_evaluated": 627,
+  "k": 5,
+  "relevant_means": "label >= 2",
+  "engine": {
+    "precision@5": 0.563,
+    "ndcg@5": 0.736
+  },
+  "random_baseline": {
+    "precision@5": 0.008,
+    "ndcg@5": 0.008
+  }
+}

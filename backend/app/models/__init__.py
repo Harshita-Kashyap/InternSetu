@@ -12,3 +12,4 @@ __all__ = [
     "Internship", "InternshipSkill", "CandidateProfile", "CandidateLink",
     "SavedInternship", "AppSetting", "AdminAudit",
 ]
+from app.models.rate_event import RateEvent

@@ -1,26 +1,12 @@
-"""Simple in-memory limiter for failed logins (single server process).
-Move to Redis if you ever run more than one server instance."""
-import time
-from collections import defaultdict, deque
-
+"""Failed-login limiter stored in the database (survives restarts, shared by all server instances)."""
+from app.core import event_store
 from app.core.config import settings
 from app.core.errors import ApiError
 
 
 class LoginLimiter:
-    def __init__(self) -> None:
-        self._fails: dict[str, deque] = defaultdict(deque)
-
-    def _recent(self, key: str):
-        window = settings.login_lockout_minutes * 60
-        q = self._fails[key]
-        now = time.monotonic()
-        while q and now - q[0] > window:
-            q.popleft()
-        return q
-
     def check(self, key: str) -> None:
-        if len(self._recent(key)) >= settings.login_max_attempts:
+        if event_store.count("login_fail", key, settings.login_lockout_minutes * 60) >= settings.login_max_attempts:
             raise ApiError(
                 429,
                 "too_many_attempts",
@@ -28,13 +14,13 @@ class LoginLimiter:
             )
 
     def fail(self, key: str) -> None:
-        self._fails[key].append(time.monotonic())
+        event_store.add("login_fail", key)
 
     def reset(self, key: str) -> None:
-        self._fails.pop(key, None)
+        event_store.clear("login_fail", key)
 
     def clear(self) -> None:
-        self._fails.clear()
+        event_store.clear("login_fail")
 
 
 login_limiter = LoginLimiter()
