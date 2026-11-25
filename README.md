@@ -427,11 +427,12 @@ Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS` and `MATCHING_METHOD=baseline` 
 
 | Name | Role |
 |---|---|
-| `[Name]` | `[Role]` |
-| `[Name]` | `[Role]` |
-| `[Name]` | `[Role]` |
+| Ishika Choudhary | Recommendation layer |
+| Harshita Kashyap | Backend, mobile and deployment |
+| Jiya Khatri | Web |
+| Krishna Sharma | Testing and documentation |
 
-Guide: `[Faculty name]`, SVIIT, Indore
+Guide: `Professor swati sharma`, SVIIT, Indore
 
 ---
 
