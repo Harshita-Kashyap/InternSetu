@@ -27,7 +27,7 @@ export default function ReadAloud({ text }: { text: string }) {
   };
   return (
     <button type="button" className="ghost-btn" onClick={toggle} aria-pressed={speaking}>
-      {speaking ? "■ " + tr("Stop reading") : "🔊 " + tr("Read aloud")}
+      {speaking ? <><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> {tr("Stop reading")}</> : <><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> {tr("Read aloud")}</>}
     </button>
   );
 }

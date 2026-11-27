@@ -1,0 +1,224 @@
+{
+  "overall": {
+    "n": 700,
+    "mean_results": 5,
+    "share_at_least_3": 1.0,
+    "share_with_eligible": 0.896,
+    "mean_eligible_in_top5": 3.13,
+    "share_starter_only": 0.0,
+    "mean_top1_score": 0.519
+  },
+  "groups": {
+    "remote_district": {
+      "False": {
+        "n": 584,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.909,
+        "mean_eligible_in_top5": 3.18,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.517
+      },
+      "True": {
+        "n": 116,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.828,
+        "mean_eligible_in_top5": 2.84,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.53
+      }
+    },
+    "first_generation": {
+      "False": {
+        "n": 433,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.912,
+        "mean_eligible_in_top5": 3.14,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.509
+      },
+      "True": {
+        "n": 267,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.869,
+        "mean_eligible_in_top5": 3.11,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.535
+      }
+    },
+    "low_english": {
+      "False": {
+        "n": 373,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.928,
+        "mean_eligible_in_top5": 3.23,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.51
+      },
+      "True": {
+        "n": 327,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.859,
+        "mean_eligible_in_top5": 3.0,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.529
+      }
+    },
+    "archetype": {
+      "basic_graduate": {
+        "n": 105,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.981,
+        "mean_eligible_in_top5": 3.55,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.54
+      },
+      "diploma": {
+        "n": 98,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 1.0,
+        "mean_eligible_in_top5": 3.69,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.569
+      },
+      "graduate": {
+        "n": 140,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.914,
+        "mean_eligible_in_top5": 2.75,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.425
+      },
+      "iti_trade": {
+        "n": 90,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 1.0,
+        "mean_eligible_in_top5": 3.66,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.588
+      },
+      "postgraduate": {
+        "n": 52,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.981,
+        "mean_eligible_in_top5": 3.46,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.459
+      },
+      "rural_school": {
+        "n": 158,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.975,
+        "mean_eligible_in_top5": 3.47,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.53
+      },
+      "sparse": {
+        "n": 57,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.053,
+        "mean_eligible_in_top5": 0.18,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.501
+      }
+    },
+    "education_level": {
+      "EDU-10": {
+        "n": 77,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.831,
+        "mean_eligible_in_top5": 2.74,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.522
+      },
+      "EDU-12": {
+        "n": 162,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.778,
+        "mean_eligible_in_top5": 2.92,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.541
+      },
+      "EDU-DIPLOMA": {
+        "n": 98,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 1.0,
+        "mean_eligible_in_top5": 3.69,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.569
+      },
+      "EDU-ITI": {
+        "n": 90,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 1.0,
+        "mean_eligible_in_top5": 3.66,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.588
+      },
+      "EDU-PG": {
+        "n": 68,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.985,
+        "mean_eligible_in_top5": 3.32,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.442
+      },
+      "EDU-UG": {
+        "n": 205,
+        "mean_results": 5,
+        "share_at_least_3": 1.0,
+        "share_with_eligible": 0.888,
+        "mean_eligible_in_top5": 2.86,
+        "share_starter_only": 0.0,
+        "mean_top1_score": 0.469
+      }
+    }
+  },
+  "review": [
+    {
+      "dimension": "archetype",
+      "metric": "share_with_eligible",
+      "lowest": "sparse",
+      "highest": "diploma",
+      "gap": 0.947
+    },
+    {
+      "dimension": "archetype",
+      "metric": "mean_eligible_in_top5",
+      "lowest": "sparse",
+      "highest": "diploma",
+      "gap": 3.51
+    },
+    {
+      "dimension": "education_level",
+      "metric": "share_with_eligible",
+      "lowest": "EDU-12",
+      "highest": "EDU-DIPLOMA",
+      "gap": 0.222
+    },
+    {
+      "dimension": "education_level",
+      "metric": "mean_eligible_in_top5",
+      "lowest": "EDU-10",
+      "highest": "EDU-DIPLOMA",
+      "gap": 0.95
+    }
+  ]
+}

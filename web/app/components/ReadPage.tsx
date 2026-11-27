@@ -30,7 +30,7 @@ export default function ReadPage() {
   };
   return (
     <button type="button" className="read-page-btn" onClick={toggle} aria-pressed={speaking}>
-      {speaking ? "■ " + tr("Stop reading") : "🔊 " + tr("Read this page")}
+      {speaking ? <><span aria-hidden="true">⏹️</span><span>{tr("Stop reading")}</span></> : <><span aria-hidden="true">🔊</span><span>{tr("Read this page")}</span></>}
     </button>
   );
 }

@@ -264,12 +264,12 @@ export default function RecommendationsPage() {
               </div>
 
               <div style={{ marginTop: 16 }}>
-                <ReadAloud text={[j.title, j.company_name, j.location_name, ...j.why_recommended].filter(Boolean).join(". ")} />
+                <ReadAloud text={[j.title, j.company_name, j.location_name, ...(j.why_recommended ?? [])].filter(Boolean).join(". ")} />
                 <h4>{tr("Why this matches")}</h4>
 
-                {j.why_recommended.length > 0 ? (
+                {(j.why_recommended ?? []).length > 0 ? (
                   <ul>
-                    {j.why_recommended.map((r) => (
+                    {(j.why_recommended ?? []).map((r) => (
                       <li key={r}>{r}</li>
                     ))}
                   </ul>
@@ -279,9 +279,9 @@ export default function RecommendationsPage() {
                   </p>
                 )}
 
-                {j.considerations.length > 0 && (
+                {(j.considerations ?? []).length > 0 && (
                   <ul>
-                    {j.considerations.map((r) => (
+                    {(j.considerations ?? []).map((r) => (
                       <li key={r}>{r}</li>
                     ))}
                   </ul>

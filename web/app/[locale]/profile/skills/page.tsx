@@ -33,7 +33,7 @@ export default function SkillsPage() {
   const actGroups = (() => {
     const m = new Map<string, { id: string; icon: string; order: number; name: string; items: Activity[] }>();
     for (const a of activities) {
-      const g = a.group ?? { id: "other", icon: "✨", order: 99, label: { en: tr("Other"), hi: tr("Other"), mr: tr("Other") } };
+      const g = a.group ?? { id: "other", icon: "", order: 99, label: { en: tr("Other"), hi: tr("Other"), mr: tr("Other") } };
       if (!m.has(g.id)) m.set(g.id, { id: g.id, icon: g.icon, order: g.order, name: (g.label as Record<string, string | undefined>)[lang] || g.label.en, items: [] });
       m.get(g.id)!.items.push(a);
     }

@@ -64,25 +64,25 @@ export default function MatchModal({ id, onClose }: { id: string; onClose: () =>
               </div>
             )}
 
-            {d.why_recommended.length > 0 && <><h4>{tr("Why this matches")}</h4><ul>{d.why_recommended.map((r) => <li key={r}>{r}</li>)}</ul></>}
-            {d.considerations.length > 0 && <><h4>{tr("Things to consider")}</h4><ul>{d.considerations.map((r) => <li key={r}>{r}</li>)}</ul></>}
+            {(d.why_recommended ?? []).length > 0 && <><h4>{tr("Why this matches")}</h4><ul>{(d.why_recommended ?? []).map((r) => <li key={r}>{r}</li>)}</ul></>}
+            {(d.considerations ?? []).length > 0 && <><h4>{tr("Things to consider")}</h4><ul>{(d.considerations ?? []).map((r) => <li key={r}>{r}</li>)}</ul></>}
 
             <h4>{tr("Required skills")}</h4>
             <div className="job-skills">
-              {d.mandatory_skills.length === 0 && <small>{tr("None listed")}</small>}
-              {d.mandatory_skills.map((s) => <small key={s.id} className={missing.has(s.name) ? "" : "have"}>{missing.has(s.name) ? "✗" : "✓"} {s.name}</small>)}
+              {(d.mandatory_skills ?? []).length === 0 && <small>{tr("None listed")}</small>}
+              {(d.mandatory_skills ?? []).map((s) => <small key={s.id} className={missing.has(s.name) ? "" : "have"}>{missing.has(s.name) ? "✗" : "✓"} {s.name}</small>)}
             </div>
             {d.education_required && <p className="muted">{tr("Minimum education")}: {d.education_required}</p>}
-            {d.skill_gap.missing_preferred.length > 0 && (
+            {(d.skill_gap?.missing_preferred ?? []).length > 0 && (
               <><h4>{tr("Nice-to-have skills you could add")}</h4>
-              <div className="job-skills">{d.skill_gap.missing_preferred.map((s) => <small key={s}>{s}</small>)}</div></>
+              <div className="job-skills">{(d.skill_gap?.missing_preferred ?? []).map((s) => <small key={s}>{s}</small>)}</div></>
             )}
 
             <div className="job-bottom">
               <strong>{d.stipend_inr_per_month ? `₹${d.stipend_inr_per_month.toLocaleString("en-IN")}/${tr("mo")}` : tr("Stipend not listed")}</strong>
               <ApplyGate href={d.apply_url} />
             </div>
-            {d.distance_km != null && d.distance_km > 0 && <p className="muted">📍 {d.location_name} · {d.distance_km} km {tr("away")}</p>}
+            {d.distance_km != null && d.distance_km > 0 && <p className="muted">{d.location_name} · {d.distance_km} km {tr("away")}</p>}
             <ApplyHelp />
             {d.is_demo_data && <p className="field-hint">{tr("Demo listing: not an official PMIS vacancy. Apply only through the official PMIS portal.")}</p>}
           </>

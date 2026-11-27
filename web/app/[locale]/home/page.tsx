@@ -162,16 +162,16 @@ export default function HomePage() {
                 {j.eligible === true && j.match_percentage != null && <div className="match-pill">{Math.round(j.match_percentage)}%<small>{tr("match")}</small></div>}
               </div>
               <div className="job-tags">
-                <span className="tag">📍 {j.location_name}</span>
+                <span className="tag">{j.location_name}</span>
                 {j.distance_km != null && j.distance_km > 0 && <span className="tag">{j.distance_km} km {tr("away")}</span>}
                 <span className="tag tag-domain">{j.sector_name}</span>
-                {j.duration && <span className="tag">🕒 {j.duration}</span>}
+                {j.duration && <span className="tag">{j.duration}</span>}
                 {j.stipend_inr_per_month != null && <span className="tag">₹{j.stipend_inr_per_month.toLocaleString("en-IN")}/{tr("mo")}</span>}
                 {j.is_demo_data && <span className="tag tag-demo">{tr("Demo data")}</span>}
               </div>
               {j.eligible === true && <p className={`status ${j.low_match ? "warn" : "ok"}`}>{j.low_match ? tr("Eligible · low match") : tr("Eligible")}</p>}
               {j.eligible === false && (
-                <p className={`status ${j.education_ok !== false && j.missing_mandatory.length > 0 && j.missing_mandatory.length <= 2 ? "warn" : "bad"}`}>{j.education_ok !== false && j.missing_mandatory.length > 0 && j.missing_mandatory.length <= 2 ? `${tr("Close match")} · ` : ""}{tr("Not eligible")}: {j.missing_mandatory.length ? `${tr("needs")} ${j.missing_mandatory.slice(0, 3).join(", ")}${j.missing_mandatory.length > 3 ? ` +${j.missing_mandatory.length - 3}` : ""}` : tr("education level below requirement")}</p>
+                <p className={`status ${j.education_ok !== false && (j.missing_mandatory ?? []).length > 0 && (j.missing_mandatory ?? []).length <= 2 ? "warn" : "bad"}`}>{j.education_ok !== false && (j.missing_mandatory ?? []).length > 0 && (j.missing_mandatory ?? []).length <= 2 ? `${tr("Close match")} · ` : ""}{tr("Not eligible")}: {(j.missing_mandatory ?? []).length ? `${tr("needs")} ${(j.missing_mandatory ?? []).slice(0, 3).join(", ")}${(j.missing_mandatory ?? []).length > 3 ? ` +${(j.missing_mandatory ?? []).length - 3}` : ""}` : tr("education level below requirement")}</p>
               )}
               <div className="job-bottom">
                 <button type="button" className="ghost-btn" onClick={() => setOpen(j.internship_id)}>{tr("Check match")}</button>

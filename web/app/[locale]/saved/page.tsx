@@ -84,8 +84,8 @@ export default function SavedPage() {
                 )}
               </div>
               <div className="job-tags">
-                {j.location_name && <span className="tag">📍 {j.location_name}</span>}
-                {j.duration && <span className="tag">🕒 {j.duration}</span>}
+                {j.location_name && <span className="tag">{j.location_name}</span>}
+                {j.duration && <span className="tag">{j.duration}</span>}
                 {j.stipend_inr_per_month != null && <span className="tag tag-domain">₹{j.stipend_inr_per_month.toLocaleString("en-IN")}/{tr("mo")}</span>}
                 {j.is_demo_data && <span className="tag tag-demo">{tr("Demo data")}</span>}
               </div>

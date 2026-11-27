@@ -348,30 +348,35 @@ Test coverage includes eligibility and tiers, PMIS rules, reason codes in all la
 
 GitHub Actions runs all suites and the dataset audit on every push.
 
-Last recorded baseline (session 29): backend 199 passed; web `tsc` clean, 60 Vitest passed and `next build` OK; mobile `tsc` clean and 50 Jest passed.
+Last recorded baseline (session 29): backend 188 passed; web `tsc` clean, 60 Vitest passed and `next build` OK; mobile `tsc` clean and 50 Jest passed.
 
 ---
 
 ## Evaluation
 
-Evaluation uses the v2 synthetic candidates and `[300–500]` human-labelled pairs.
+Evaluation uses the v2 synthetic dataset: **700 candidates and 2,500 internships** (26 sectors, 70.5% low-education candidates, 52.7% small-town listings). Every number below comes from the scripts shown further down.
 
 | Metric | Result |
 |---|---|
-| Precision@5 | `[value]` |
-| NDCG@5 | `[value]` |
-| Candidates with 3 or more results | `[value]` |
-| Eligible result for sparse profiles | `[value]` |
-| Eligible result for general graduates | `[value]` |
+| Candidates with 3 or more results | 100% (700 of 700, always 5 results) |
+| Candidates with at least one Eligible result | 89.6% |
+| Mean Eligible results in top 5 | 3.13 |
+| Sparse profiles with an Eligible result | 5.3% (expected: thin profiles get Close-match / Starter picks) |
+| General graduates with an Eligible result | 91.4% |
+| Dataset audit | 0 errors; all 7 archetypes have 100% coverage |
+| Precision@5 / NDCG@5 | Pending: need labelled candidate-internship pairs (see `backend/data/docs/EVALUATION_NOTES.md`) |
 
 ```bash
-python -m app.scripts.evaluate_engine fairness
-python -m app.scripts.evaluate_engine sensitivity
+python -m app.scripts.evaluate_engine fairness --json fairness.json
+python -m app.scripts.evaluate_engine sensitivity --json sensitivity.json
+python -m app.scripts.audit_dataset --dataset v2
 ```
 
-- **Fairness:** compares results across remote-district, first-generation, low-English, sparse and graduate groups. Context flags are never used in scoring.
-- **Sensitivity:** shows how results change when each weight changes. Skills and location weights matter most.
-- **Pilot:** `[10–20]` real users from the target groups measured time to first useful result and whether the reasons were understood. Findings: `[summary]`.
+- **Fairness:** compares results across remote-district, first-generation, low-English, sparse and graduate groups. Context flags are never used in scoring. Result: every group gets 5 results; remote-district candidates have fewer Eligible results (2.84 vs 3.18 on average) and low-English candidates slightly fewer (3.00 vs 3.23). Sparse profiles (0.18 Eligible) and 10th/12th-pass candidates fall below diploma and ITI candidates because fewer listings accept them or because their profiles are thin; these gaps are flagged for review and are not caused by the context flags.
+- **Sensitivity:** shows how results change when each weight changes. Setting a weight to 0 changes the top-5 list most for skills (average overlap 0.54) and location (0.61), then sector (0.74) and education (0.77). Changing any weight by ±50% keeps overlap at 0.84 or higher, so the ranking is stable. Role has no effect because its weight is 0. Every variant still gives all candidates at least 3 results.
+- **Pilot (planned):** `[10–20]` real users from the target groups, measuring time to first useful result and whether the reasons were understood. Findings: `[summary]`.
+
+Limitation: all results are on synthetic data built by the project's own generator, so they show consistency and fairness trends, not real-world accuracy.
 
 Notes are in `backend/data/docs/EVALUATION_NOTES.md`.
 
@@ -391,8 +396,8 @@ Notes are in `backend/data/docs/EVALUATION_NOTES.md`.
 
 - **Data minimisation:** only what is needed is collected. Family income and family-job answers are treated as sensitive. The PMIS pre-check stores nothing. Aadhaar is never collected.
 - **DPDP alignment:** local-language privacy notice, recorded and withdrawable consent, data export, account deletion and a defined retention period (`[X months]`).
-- **Authentication:** hashed passwords; emailed one-time codes for login, password reset and account deletion (6 digits, expire in 5–10 minutes, single use, 5 wrong tries lock for 15 minutes, nothing stored in the database).
-- **Abuse protection:** persistent login lockout and rate limiting (Redis or database backed).
+- **Authentication:** hashed passwords; emailed one-time codes for login, password reset and account deletion (6 digits, expire in 5–10 minutes, single use, 5 wrong tries lock for 15 minutes; the codes themselves are computed, not stored).
+- **Abuse protection:** login lockout and OTP rate limiting stored in the database (`rate_events` table), so limits survive restarts and multiple servers.
 - **Authorization:** admin rights are enforced on the backend.
 - **Operations:** error monitoring and an admin audit log.
 
@@ -407,7 +412,7 @@ Notes are in `backend/data/docs/EVALUATION_NOTES.md`.
 | Web | Vercel |
 | Mobile | Expo build, or Expo Go for demos |
 
-Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS` and `MATCHING_METHOD=baseline` on the API. Migrations run through Alembic. See `DEPLOYMENT.md` for step-by-step instructions.
+Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS` and `MATCHING_METHOD=baseline` on the API. For real emails (sign-up, login and reset codes) also set `MAIL_FROM` plus either `BREVO_API_KEY` (works on Render free, which blocks SMTP ports) or `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` (paid hosts, or local). Migrations run through Alembic. See `DEPLOYMENT.md` for step-by-step instructions.
 
 ---
 
@@ -427,11 +432,12 @@ Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS` and `MATCHING_METHOD=baseline` 
 
 | Name | Role |
 |---|---|
-| `[Name]` | `[Role]` |
-| `[Name]` | `[Role]` |
-| `[Name]` | `[Role]` |
+| Harshita Kashyap | Team Lead: Mobile, Backend, Integration, Deployment |
+| Jiya Khatri | Web, Documentation |
+| Ishika Choudhary | Recommendation Layer, UML Diagrams |
+| Krishna Sharma | Documentation, Testing |
 
-Guide: `[Faculty name]`, SVIIT, Indore
+Guide: Mrs. Swati Sharma, Department of CSE, SVIIT, Indore
 
 ---
 

@@ -116,7 +116,7 @@ export default function EditProfilePage() {
           <fieldset className="edit-section"><legend>{tr("Skills")}</legend>
             <div id="skills-block" className={skillErr ? "has-error" : ""}>
             <GroupedSkillPicker title={tr("Skills")} hint={tr("Select all that apply.")} skills={skillItems} categories={skillCats} selected={p.skills ?? []} onToggle={flip("skills")} onClear={() => set("skills", [])} />
-            {skillErr && <p className="field-error skills-error" role="alert">⚠ {skillErr}</p>}
+            {skillErr && <p className="field-error skills-error" role="alert">{skillErr}</p>}
             </div>
           </fieldset>
 

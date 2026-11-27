@@ -27,3 +27,16 @@ services:
         value: "0"
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "60"
+      # Email (see backend/.env.example). Render free blocks SMTP, so set BREVO_API_KEY, or SMTP_* on a paid plan.
+      - key: MAIL_FROM
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
