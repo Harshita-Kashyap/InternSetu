@@ -20,12 +20,10 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[2] / "data"
 OUT = DATA / "v2"
 
-# ---------------------------------------------------------------- taxonomy additions
 SECTOR_OILGAS = {"id": "SEC-026", "name": "Oil & Gas", "aliases": ["Petroleum", "Refinery", "Petrol pump", "Fuel", "तेल और गैस"]}
 DOMAIN_OILGAS = {"id": "RD-OIL-GAS", "name": "Oil & Gas Operations"}
 CAT_EVERY = {"id": "SKC-EVERY", "name": "Everyday & Practical Skills"}
 CAT_OILGAS = {"id": "SKC-OILGAS", "name": "Oil & Gas Operations"}
-# (name, aliases incl. Hindi / Hinglish so the normaliser can map typed text)
 EVERY = [
     ("Crop Farming", ["farming", "kheti", "kheti bari", "खेती"]),
     ("Livestock & Dairy Care", ["pashupalan", "dairy", "doodh ka kaam", "पशुपालन"]),
@@ -54,7 +52,6 @@ OILGAS = [
     ("Instrumentation Basics", ["gauges", "pressure gauge reading"]),
     ("Hazard Identification", ["HSE", "risk spotting"]),
 ]
-# (id, name, domain, {sector: weight}, {edu: weight}, mandatory names, preferred names, aliases)
 NEW_ROLES = [
     ("ROLE-060", "Farm Field Assistant", "RD-AGRICULTURE-RURAL", {"SEC-006": 1}, {"EDU-10": 35, "EDU-12": 30, "EDU-ITI": 5, "EDU-DIPLOMA": 10},
      ["Crop Farming", "Crop Management"], ["Irrigation Techniques", "Tractor & Pump Operation", "Soil Testing", "Farm Management", "Teamwork", "Hindi Proficiency"], ["kisan sahayak"]),
@@ -105,16 +102,14 @@ NEW_ROLES = [
     ("ROLE-083", "Village Outreach Assistant", "RD-GOVERNMENT-PUBLIC-SECTOR", {"SEC-025": 2, "SEC-017": 1}, {"EDU-12": 60, "EDU-10": 25, "EDU-UG": 15},
      ["Community Outreach & Local Language", "Government Scheme Awareness"], ["Hindi Proficiency", "Regional Language Proficiency", "Public Health Awareness", "Verbal Communication"], []),
 ]
-# existing roles that should offer many 10th/12th/ITI/Diploma listings
 LOW_EDU_ROLES = {"ROLE-004", "ROLE-005", "ROLE-011", "ROLE-012", "ROLE-013", "ROLE-014", "ROLE-015", "ROLE-016", "ROLE-017", "ROLE-019", "ROLE-022",
                  "ROLE-026", "ROLE-028", "ROLE-030", "ROLE-031", "ROLE-035", "ROLE-036", "ROLE-037", "ROLE-038", "ROLE-039", "ROLE-040", "ROLE-042",
                  "ROLE-045", "ROLE-046", "ROLE-050", "ROLE-051", "ROLE-052", "ROLE-053", "ROLE-054", "ROLE-055", "ROLE-056"}
 ITI_OK = {"ROLE-005", "ROLE-012", "ROLE-013", "ROLE-014", "ROLE-015", "ROLE-016", "ROLE-035", "ROLE-037", "ROLE-056", "ROLE-053", "ROLE-028"}
 DIP_OK = ITI_OK | {"ROLE-004", "ROLE-011", "ROLE-036", "ROLE-022", "ROLE-040"}
-OILGAS_EXTRA = {"ROLE-035": 1, "ROLE-016": 1, "ROLE-012": 1, "ROLE-013": 1, "ROLE-037": 1}   # existing roles that also exist in Oil & Gas
+OILGAS_EXTRA = {"ROLE-035": 1, "ROLE-016": 1, "ROLE-012": 1, "ROLE-013": 1, "ROLE-037": 1}
 SECTOR_BOOST = {"SEC-026": 2.0}
 
-# (id, name, state, lat, lng, remote?)
 TOWNS = [
     ("LAT", "Latur", "LOC-STATE-MH", 18.40, 76.58, 0), ("SAT", "Satara", "LOC-STATE-MH", 17.68, 74.00, 0), ("YAV", "Yavatmal", "LOC-STATE-MH", 20.39, 78.13, 0),
     ("GAD", "Gadchiroli", "LOC-STATE-MH", 20.18, 80.00, 1), ("SGR", "Sagar", "LOC-STATE-MP", 23.84, 78.74, 0), ("REW", "Rewa", "LOC-STATE-MP", 24.53, 81.30, 0),
@@ -212,7 +207,6 @@ def make_internships(n, rng, prof, degs, boost=None):
     high_ids = [r for r in prof if not prof[r]["new"] and r not in LOW_EDU_ROLES]
     groups = ([(new_ids, 0.42), (low_ids, 0.36), (high_ids, 0.22)])
     weights_new = {r: (1.2 if r in ("ROLE-066", "ROLE-067", "ROLE-068", "ROLE-069") else 1.0) for r in new_ids}
-    # roles whose sectors are in demand (boost > 1) are picked more often, so thin sectors can reach the minimum
     rolef = {r: sum(w * (boost or {}).get(sec, 1.0) for sec, w in prof[r]["sectors"].items()) / max(1e-9, sum(prof[r]["sectors"].values())) for r in prof}
     out = []
     for k in range(1, n + 1):
@@ -234,18 +228,17 @@ def make_internships(n, rng, prof, degs, boost=None):
         mand = rng.sample(p["mand"][:max(m_n, min(len(p["mand"]), 4))], min(m_n, len(p["mand"])))
         rest = [s for s in dict.fromkeys(p["pref"] + p["mand"]) if s not in mand]
         pref = rng.sample(rest, min(len(rest), rng.randint(2, 5)))
-        # location: Oil & Gas near its hubs, others lean to small towns
         if sid == "SEC-026":
             loc = rng.choice(OILGAS_TOWNS)
         elif rng.random() < 0.5:
             loc = rng.choice(SMALL)
         else:
-            loc = None  # a bigger city, chosen in finish_internships()
+            loc = None
         out.append((k, rid, sid, edu, degree, field, mand, pref, loc))
     return out
 
 
-SECTOR_MIN, SECTOR_MAX = 50, 200      # #41: every sector gets 50-200 listings (at 2,500 listings)
+SECTOR_MIN, SECTOR_MAX = 50, 200
 
 
 def balance_boost(n, seed, prof, degs, sectors):
@@ -282,7 +275,7 @@ def finish_internships(rows, rng, role_name, sector_name, big_cities, rules):
             fac.append(rng.choice([TRANSPORT, TRANSPORT2]))
         fac += rng.sample(OTHER_FAC[1:], rng.randint(0, 2))
         title = role_name[rid] + rng.choice(VARIANTS)
-        while True:  # no two listings with the same company, title and place
+        while True:
             company = f"{rng.choice(FIRST)} {rng.choice(SECOND.get(sid, DEFAULT_SECOND))} {rng.choice(SUFFIX)}"
             if (company, title, loc) not in used:
                 used.add((company, title, loc))
@@ -302,8 +295,6 @@ def finish_internships(rows, rng, role_name, sector_name, big_cities, rules):
     return res
 
 
-# ---------------------------------------------------------------- candidates
-# archetype: weight, education mix, skill names pool (core first), number of skills, small-town share
 ARCH = {
     "rural_school": (0.24, {"EDU-10": 45, "EDU-12": 55}, ["Crop Farming", "Livestock & Dairy Care", "Shop Counter & Billing", "Tailoring & Stitching", "Light Vehicle Driving",
                      "Mobile Phone & UPI Use", "Cooking & Food Preparation", "Loading, Packing & Stock Handling", "Cash Handling & Basic Accounts", "Tractor & Pump Operation",
@@ -341,7 +332,7 @@ def make_candidates(n, rng, tax, skill_id, big_cities, roles_by_edu, extra_pool=
         want = rng.randint(lo, hi)
         valid = [s for s in pool if s in skill_id]
         skills = rng.sample(valid, min(want, len(valid))) if valid else []
-        if extra_pool and a != "sparse" and rng.random() < 0.7:      # #41: wider skill coverage; extras come from listings at this education level
+        if extra_pool and a != "sparse" and rng.random() < 0.7:
             more = [x for x in extra_pool.get(edu, []) if x not in {skill_id[q] for q in skills}]
             skills += [next(k for k, v in skill_id.items() if v == x) for x in rng.sample(more, min(len(more), rng.randint(1, 3)))]
         degree = field = None
@@ -369,7 +360,7 @@ def make_candidates(n, rng, tax, skill_id, big_cities, roles_by_edu, extra_pool=
         c = {
             "candidate_id": f"CAND2-{k:06d}",
             "education": {"education_level": edu, "degree": degree, "field_of_study": field, "year_of_completion": rng.randint(2019, 2026), "notes": "Synthetic educational record."},
-            "skills": [skill_id[s] for s in skills], "interests": [],   # retired in the app; key kept because the dataset format has it
+            "skills": [skill_id[s] for s in skills], "interests": [],
             "preferred_roles": roles,
             "location_preferences": {"home_location": home, "willing_to_travel": rng.random() < 0.5, "willing_to_relocate": rng.random() < (0.55 if remote else 0.35), "preferred_locations": pref_locs},
             "preferences": {"preferred_sectors": rng.sample(sec_pool, rng.randint(1, 3)), "duration_preference": rng.choice(["6 months", "9 months"]),

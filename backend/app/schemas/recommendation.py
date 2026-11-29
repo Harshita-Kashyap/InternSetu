@@ -4,8 +4,8 @@ from pydantic import BaseModel
 
 
 class ReasonCode(BaseModel):
-    code: str                     # e.g. SKILLS_MATCH, LOC_HOME (see engine/explanation/reasons.py)
-    params: dict[str, Any] = {}   # values to put in the sentence (names, counts)
+    code: str
+    params: dict[str, Any] = {}
 
 
 class RelatedSkill(BaseModel):
@@ -23,31 +23,31 @@ class SkillGap(BaseModel):
 
 class RecommendationItem(BaseModel):
     rank: int
-    internship_id: str            # e.g. ISU-000015
+    internship_id: str
     title: str
     company_name: str
-    location: str                 # city id
+    location: str
     location_name: str
     sector_name: str
     role_name: str
     duration: str | None
     stipend_inr_per_month: int | None
-    ranking_score: float          # only for ordering
-    match_percentage: float       # show this one
+    ranking_score: float
+    match_percentage: float
     low_match: bool
-    match_tag: str | None         # "Low match" or null
+    match_tag: str | None
     why_recommended: list[str]
     considerations: list[str]
-    why_codes: list[ReasonCode] = []        # same reasons as codes + parameters, for clients that translate themselves
+    why_codes: list[ReasonCode] = []
     consider_codes: list[ReasonCode] = []
     skill_gap: SkillGap
-    apply_url: str                # official PMIS portal; InternSetu never applies for the user
+    apply_url: str
     is_demo_data: bool
-    tier: str = "eligible"          # "eligible" or "near" (close match: 1-2 mandatory skills missing)
+    tier: str = "eligible"
     eligible: bool = True
-    tier_label: str = "Eligible"   # "Eligible", "Close match" or "Starter" (many skills still needed)
+    tier_label: str = "Eligible"
     starter: bool = False
-    distance_km: int | None = None   # straight-line km from your home place (null if unknown)
+    distance_km: int | None = None
 
 
 class CourseLink(BaseModel):
@@ -58,8 +58,8 @@ class CourseLink(BaseModel):
 class SkillUnlock(BaseModel):
     skill_id: str
     skill: str
-    unlocks: int                  # internships this ONE skill would make you eligible for
-    course_links: list[CourseLink] = []   # free-course search links (SWAYAM, YouTube)
+    unlocks: int
+    course_links: list[CourseLink] = []
 
 
 class SkillGapSummaryItem(BaseModel):
@@ -92,12 +92,12 @@ class RecommendationsResponse(BaseModel):
     disclaimer: str
     recommendations: list[RecommendationItem]
     skill_gap_summary: list[SkillGapSummaryItem]
-    nearest: list[NearestItem]    # only filled when nothing at all can be shown
+    nearest: list[NearestItem]
     skill_unlocks: list[SkillUnlock] = []
     close_count: int = 0
-    only_my_sectors: bool = False   # true when the list was limited to the chosen industries
-    nearby_count: int = 0           # eligible + close-match internships within ~100 km of home
-    location_message: str | None = None   # set when you prefer to stay near home and few options are near
+    only_my_sectors: bool = False
+    nearby_count: int = 0
+    location_message: str | None = None
 
 
 class SkillRef(BaseModel):
@@ -123,7 +123,6 @@ class InternshipDetail(BaseModel):
     preferred_skills: list[SkillRef]
     apply_url: str
     is_demo_data: bool
-    # how this internship fits the logged-in candidate
     eligible: bool
     match_percentage: float
     low_match: bool
@@ -145,7 +144,7 @@ class SavedItem(BaseModel):
     stipend_inr_per_month: int | None
     is_demo_data: bool
     saved_at: str
-    eligible: bool | None = None          # null until the profile is complete
+    eligible: bool | None = None
     match_percentage: float | None = None
 
 
@@ -153,7 +152,7 @@ class BrowseItem(BaseModel):
     internship_id: str
     title: str
     company_name: str
-    location: str                         # city id
+    location: str
     location_name: str
     sector_name: str
     role_name: str
@@ -162,10 +161,10 @@ class BrowseItem(BaseModel):
     is_demo_data: bool
     apply_url: str
     saved: bool
-    eligible: bool | None = None          # null until the profile is complete
-    match_percentage: float | None = None  # only for eligible internships
+    eligible: bool | None = None
+    match_percentage: float | None = None
     low_match: bool | None = None
-    missing_mandatory: list[str] = []     # why an internship is not eligible (skills)
+    missing_mandatory: list[str] = []
     education_ok: bool | None = None
     distance_km: int | None = None
 

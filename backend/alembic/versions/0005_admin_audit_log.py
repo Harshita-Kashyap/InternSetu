@@ -14,7 +14,7 @@ depends_on = None
 
 def upgrade() -> None:
     insp = sa.inspect(op.get_bind())
-    if "admin_audit_log" in insp.get_table_names():   # database built earlier from the models: nothing to do
+    if "admin_audit_log" in insp.get_table_names():
         return
     op.create_table(
         "admin_audit_log",

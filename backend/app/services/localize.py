@@ -4,7 +4,6 @@ import re
 
 from app.engine.explanation.reasons import render_all
 
-# (regex on the English sentence, hindi template, marathi template)  -- {0},{1},{2} = captured groups
 _R = [
     (r"^Skills: (\d+) of (\d+) required/preferred skills matched \((.*)\)$",
      "कौशल: {1} में से {0} आवश्यक/पसंदीदा कौशल मेल खाते हैं ({2})", "कौशल्ये: {1} पैकी {0} आवश्यक/पसंतीची कौशल्ये जुळतात ({2})"),
@@ -114,7 +113,7 @@ _CODE_FIELDS = (("why_codes", "why_recommended"), ("consider_codes", "considerat
 def tr_text(s: str, lang: str) -> str:
     if lang not in ("hi", "mr", "bn") or not isinstance(s, str):
         return s
-    if "; " in s and s.startswith(("Missing mandatory", "Education level below")):  # joined eligibility reasons
+    if "; " in s and s.startswith(("Missing mandatory", "Education level below")):
         return "; ".join(tr_text(p, lang) for p in s.split("; "))
     for rx, t in _RULES:
         m = rx.match(s)
@@ -138,7 +137,6 @@ def localize(obj, lang: str | None):
                 out[k] = [tr_text(x, lang) for x in v]
             else:
                 out[k] = localize(v, lang)
-        # Reason codes (tracker #12) are the source of truth: re-render the sentences from them in this language.
         for codes, text in _CODE_FIELDS:
             if isinstance(obj.get(codes), list) and text in obj:
                 out[text] = render_all(obj[codes], lang)

@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "../../i18n/useT";
 
-/** Apply button: before leaving for the official PMIS portal the person confirms a short self-declaration. Nothing is stored. */
 export default function ApplyGate({ href, className = "apply-btn linklike", label }: { href: string; className?: string; label?: string }) {
   const tr = useT();
   const [open, setOpen] = useState(false);

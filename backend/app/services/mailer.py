@@ -58,7 +58,7 @@ def reset_code_email(code: str, lang: str = "en") -> tuple[str, str]:
     return text.get(lang, text["en"])
 
 
-_KIND = {  # what the code is for, per language (machine-translated for mr/bn, not reviewed)
+_KIND = {
     "signup": {
         "en": ("Verify your email for InternSetu", "Your InternSetu sign-up code is {c}. It works for 10 minutes and only once. If you did not ask for it, ignore this email."),
         "hi": ("InternSetu के लिए अपना ईमेल सत्यापित करें", "आपका InternSetu साइन-अप कोड {c} है। यह 10 मिनट तक और सिर्फ़ एक बार चलेगा। अगर आपने नहीं माँगा, तो इस ईमेल को अनदेखा करें।"),

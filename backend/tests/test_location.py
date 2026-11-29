@@ -17,7 +17,7 @@ def _load():
     tax = json.loads((V2 / "internsetu_taxonomy_v2.json").read_text(encoding="utf-8"))
     with open(V2 / "locations_coordinates_v2.csv", encoding="utf-8-sig", newline="") as f:
         xy = {r["id"]: (float(r["lat"]), float(r["lng"])) for r in csv.DictReader(f)}
-    for c in tax["indian_locations"]["districts_cities"]:   # same thing the backend does from the database
+    for c in tax["indian_locations"]["districts_cities"]:
         if c["id"] in xy:
             c["lat"], c["lng"] = xy[c["id"]]
     internships = {i["internship_id"]: i for i in json.loads(
@@ -29,12 +29,12 @@ def _load():
 TAX, INTERNSHIPS, CANDS = _load()
 
 
-class _Eng:                      # just what nearby_summary needs
+class _Eng:
     tax, internships = TAX, INTERNSHIPS
 
 
 def test_haversine_known_distance_and_missing_coordinates():
-    d = haversine_km((19.076, 72.878), (18.520, 73.857))          # Mumbai - Pune, about 120 km in a straight line
+    d = haversine_km((19.076, 72.878), (18.520, 73.857))
     assert 110 < d < 130
     assert haversine_km(None, (1, 2)) is None and haversine_km((1, 2), None) is None
 
@@ -67,7 +67,7 @@ def test_nearby_summary_is_consistent_and_never_flags_people_willing_to_relocate
         if c["location_preferences"].get("willing_to_relocate"):
             assert s["few_nearby"] is False
         few += s["few_nearby"]
-    assert few > 0                       # remote-district candidates who prefer to stay near really do have few options
+    assert few > 0
 
 
 def test_people_who_prefer_to_stay_near_home_still_get_at_least_three_results():

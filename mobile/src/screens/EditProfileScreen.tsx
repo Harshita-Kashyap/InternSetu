@@ -25,7 +25,6 @@ import { eduMode } from "../eduMode";
 type Props = NativeStackScreenProps<RootStackParamList, "EditProfile">;
 type Mode = NonNullable<Profile["relocate"]>;
 
-/** Edit Profile: one prefilled, sectioned screen that updates the existing profile (not the onboarding steps). */
 export default function EditProfileScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -35,9 +34,9 @@ export default function EditProfileScreen({ navigation }: Props) {
   const edu = useTax("education_level"), degs = useTax("degree"), flds = useTax("field_of_study");
   const sk = useTax("skill"), cats = useTax("skill_category"), city = useTax("city"), sec = useTax("sector");
   const levels = edu.names.length ? edu.names : educationLevels;
-  const mode = eduMode(edu.items.find((i) => i.name === p.education)?.id);
   const [orig, setOrig] = useState<Profile | null>(null);
   const [p, setP] = useState<Profile>({});
+  const mode = eduMode(edu.items.find((i) => i.name === p.education)?.id);
   const [wasComplete, setWasComplete] = useState(false);
   const [saving, setSaving] = useState(false);
 

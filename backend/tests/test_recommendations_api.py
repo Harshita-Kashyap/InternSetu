@@ -94,7 +94,7 @@ def test_saved_internships_flow(loaded_client):
     assert loaded_client.get(f"{API}/me/saved", headers=h).json() == []
     top = loaded_client.get(f"{API}/me/recommendations", headers=h).json()["recommendations"][0]["internship_id"]
     assert loaded_client.put(f"{API}/me/saved/{top}", headers=h).json()["saved"] is True
-    assert loaded_client.put(f"{API}/me/saved/{top}", headers=h).status_code == 200  # saving twice is fine
+    assert loaded_client.put(f"{API}/me/saved/{top}", headers=h).status_code == 200
     items = loaded_client.get(f"{API}/me/saved", headers=h).json()
     assert len(items) == 1 and items[0]["internship_id"] == top and items[0]["eligible"] is True
     assert items[0]["match_percentage"] > 0
@@ -123,7 +123,6 @@ def test_deleting_account_removes_profile_and_saved(loaded_client):
     assert r.status_code == 200
     with loaded_client.db_factory() as db:
         assert db.scalar(select(func.count()).select_from(SavedInternship)) == 0
-        # only the 350 synthetic profiles' links remain
         from app.models import CandidateProfile
         assert db.scalar(select(func.count()).select_from(CandidateProfile).where(CandidateProfile.is_synthetic.is_(False))) == 0
 
@@ -133,8 +132,8 @@ def test_browse_lists_catalogue_with_eligibility_and_filters(loaded_client):
     r = loaded_client.get(f"{API}/me/internships?limit=50", headers=h).json()
     assert r["profile_complete"] and r["total"] > 50 and len(r["items"]) == 50
     flags = [i["eligible"] for i in r["items"]]
-    assert flags == sorted(flags, reverse=True)                       # eligible first
-    bad = next(i for i in r["items"] if i["eligible"] is False)         # eligibility failure != low match
+    assert flags == sorted(flags, reverse=True)
+    bad = next(i for i in r["items"] if i["eligible"] is False)
     assert bad["match_percentage"] is None
     suitable = loaded_client.get(f"{API}/me/internships?scope=suitable&limit=50", headers=h).json()
     assert suitable["total"] > 0 and all(i["eligible"] and i["match_percentage"] is not None for i in suitable["items"])
@@ -160,11 +159,10 @@ def test_browse_multi_sector_and_skill_filters_match_any_and_keep_eligibility(lo
     r = loaded_client.get(f"{API}/me/internships?limit=50&sectors={','.join(sectors)}", headers=h).json()
     assert r["total"] > 0 and all(_E.internships[i["internship_id"]]["sector_id"] in sectors for i in r["items"])
     one = loaded_client.get(f"{API}/me/internships?limit=50&sectors={sectors[0]}", headers=h).json()
-    assert one["total"] < r["total"] or len(sectors) == 1                       # ANY: more sectors, more results
+    assert one["total"] < r["total"] or len(sectors) == 1
     sk = sorted(set(_E.internships[next(iter(by_id))]["mandatory_skills"]))[:1] + ["SK-UNKNOWN"]
     s = loaded_client.get(f"{API}/me/internships?limit=50&skills={','.join(sk)}", headers=h).json()
     assert s["total"] > 0
-    # filters are preferences only: eligibility/match of a shared item is identical with and without them
     for i in s["items"]:
         b = by_id.get(i["internship_id"])
         if b:
@@ -179,11 +177,10 @@ def test_other_text_is_saved_cleaned_and_swaps_with_ids(loaded_client):
     h = auth_header(register(loaded_client).json()["access_token"])
     p = loaded_client.patch(f"{API}/me/profile", headers=h,
                             json={"degree_other": "  B.Voc   Animation ", "home_location_other": "Saugor"}).json()
-    assert p["degree_other"] == "B.Voc Animation" and p["home_location_other"] == "Saugor"   # trimmed, spaces collapsed
-    assert "home_location_id" not in p["missing_fields"]                                    # typed city counts as answered
+    assert p["degree_other"] == "B.Voc Animation" and p["home_location_other"] == "Saugor"
+    assert "home_location_id" not in p["missing_fields"]
     bad = loaded_client.patch(f"{API}/me/profile", headers=h, json={"degree_other": "<script>"})
     assert bad.status_code == 422
-    # choosing a real city clears the typed one (and vice versa)
     city = loaded_client.get(f"{API}/taxonomy/city").json()[0]["id"]
     p = loaded_client.patch(f"{API}/me/profile", headers=h, json={"home_location_id": city}).json()
     assert p["home_location_id"] == city and p["home_location_other"] is None
@@ -197,7 +194,7 @@ def test_profile_with_unlisted_city_still_gets_recommendations(loaded_client):
     assert loaded_client.patch(f"{API}/me/profile", headers=h, json={"home_location_other": "Saugor"}).status_code == 200
     assert loaded_client.post(f"{API}/me/profile/confirm", headers=h).status_code == 200
     r = loaded_client.get(f"{API}/me/internships?limit=5", headers=h)
-    assert r.status_code == 200 and r.json()["total"] > 0          # no 500 / validation error: location is never a gate
+    assert r.status_code == 200 and r.json()["total"] > 0
 
 
 def test_close_matches_fill_the_list_for_a_zero_eligible_candidate(loaded_client):
@@ -221,14 +218,14 @@ def test_only_my_sectors_flag_is_accepted_and_reported(loaded_client):
 def test_interests_are_retired_old_apps_may_still_send_them(loaded_client):
     h = auth_header(register(loaded_client, email="old@example.com").json()["access_token"])
     r = loaded_client.patch(f"{API}/me/profile", headers=h, json={**patch_payload(GOOD), "interest_ids": ["INT-001"]})
-    assert r.status_code == 200                      # accepted, not a 422
-    assert "interest_ids" not in loaded_client.get(f"{API}/me/profile", headers=h).json()   # never stored or returned
+    assert r.status_code == 200
+    assert "interest_ids" not in loaded_client.get(f"{API}/me/profile", headers=h).json()
 
 
 def test_activities_endpoint_returns_only_loaded_skills(loaded_client):
     body = loaded_client.get(f"{API}/taxonomy/activities").json()["activities"]
     known = {s["id"] for s in loaded_client.get(f"{API}/taxonomy/skill?limit=500").json()}
-    assert body and all(set(a["skill_ids"]) <= known for a in body)     # v1 test data has no everyday skills, so those tiles are hidden
+    assert body and all(set(a["skill_ids"]) <= known for a in body)
 
 
 def test_recommendations_carry_reason_codes_and_translate_from_them(loaded_client):
@@ -236,7 +233,7 @@ def test_recommendations_carry_reason_codes_and_translate_from_them(loaded_clien
     en = loaded_client.get(f"{API}/me/recommendations?lang=en", headers=h).json()["recommendations"][0]
     hi = loaded_client.get(f"{API}/me/recommendations?lang=hi", headers=h).json()["recommendations"][0]
     assert en["why_codes"] and all({"code", "params"} <= set(c) for c in en["why_codes"])
-    assert [c["code"] for c in hi["why_codes"]] == [c["code"] for c in en["why_codes"]]   # same reasons, any language
+    assert [c["code"] for c in hi["why_codes"]] == [c["code"] for c in en["why_codes"]]
     assert len(hi["why_recommended"]) == len(en["why_recommended"]) and hi["why_recommended"] != en["why_recommended"]
     d = loaded_client.get(f"{API}/me/recommendations/{en['internship_id']}", headers=h).json()
     assert d["why_codes"] == en["why_codes"]
@@ -262,7 +259,7 @@ def test_delete_account_removes_profile_and_saved(loaded_client):
     assert d.status_code == 200
     assert loaded_client.get(f"{API}/auth/me", headers=h).status_code == 401
     from app.core.otp import used_codes
-    used_codes.clear()   # a real person would get a new emailed code; the test code is the same within 5 minutes
+    used_codes.clear()
     h2 = auth_header(register(loaded_client, email="asha@example.com").json()["access_token"])
     assert loaded_client.get(f"{API}/me/saved", headers=h2).json() == []
     assert not loaded_client.get(f"{API}/me/profile", headers=h2).json().get("education_level")
@@ -274,5 +271,5 @@ def test_untranslated_language_falls_back_to_english(loaded_client):
     te = loaded_client.get(f"{API}/me/recommendations?lang=te", headers=h)
     assert te.status_code == 200 and te.json()["recommendations"][0]["why_recommended"] == en["why_recommended"]
     bn = loaded_client.get(f"{API}/me/recommendations?lang=bn", headers=h).json()["recommendations"][0]
-    assert bn["why_recommended"] != en["why_recommended"]  # Bengali sentences exist (session 10)
+    assert bn["why_recommended"] != en["why_recommended"]
     assert loaded_client.get(f"{API}/me/recommendations?lang=fr", headers=h).status_code == 422

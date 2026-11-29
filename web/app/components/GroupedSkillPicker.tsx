@@ -8,16 +8,15 @@ import { iconForCategory, orderCategories } from "../lib/skillIcons";
 
 export type GroupedSkillPickerProps = {
   title: string; hint: string;
-  skills: TaxonomyItem[];            // skill items; parent_id = category id
-  categories: TaxonomyItem[];        // skill_category items
-  selected: string[];                // selected skill NAMES (the same value the rest of the app saves)
+  skills: TaxonomyItem[];
+  categories: TaxonomyItem[];
+  selected: string[];
   onToggle: (name: string) => void;
   onClear: () => void;
 };
 
-const PREVIEW = 8;   // skills shown before "Show all"
+const PREVIEW = 8;
 
-/** Skills as "umbrella" cards: each category is a rectangle holding its related skills, so people tap what they know without opening anything. */
 export default function GroupedSkillPicker({ title, hint, skills, categories, selected, onToggle, onClear }: GroupedSkillPickerProps) {
   const tr = useT();
   const [q, setQ] = useState("");
@@ -66,7 +65,6 @@ export default function GroupedSkillPicker({ title, hint, skills, categories, se
         {shownGroups.map((g) => {
           const count = g.items.filter((s) => selected.includes(s.name)).length;
           const open = !!query || !!expanded[g.id] || g.shown.length <= PREVIEW + 2;
-          // keep a chosen skill visible even when the card is folded
           const items = open ? g.shown : [...g.shown.slice(0, PREVIEW), ...g.shown.slice(PREVIEW).filter((s) => selected.includes(s.name))];
           const hidden = g.shown.length - items.length;
           return (

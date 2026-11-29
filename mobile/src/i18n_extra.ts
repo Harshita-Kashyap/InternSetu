@@ -1,4 +1,3 @@
-// Strings added after the first release (match sheet, filters, edit profile, "Other"). Merged over the base dictionaries in i18n.tsx.
 export const hiExtra: Record<string, string> = {
  "You are not in a full-time job or full-time study. Online or distance learners, and final-year UG or PG students with a No Objection Certificate (NOC) from their institution, can still apply.": "आप पूर्णकालिक नौकरी या पूर्णकालिक पढ़ाई में नहीं हैं। ऑनलाइन या दूरस्थ शिक्षार्थी, और अपने संस्थान से अनापत्ति प्रमाणपत्र (NOC) वाले अंतिम वर्ष के UG या PG छात्र भी आवेदन कर सकते हैं।",
  "You have passed Class 10 or 12, or hold an ITI certificate, a Diploma, or a graduate or postgraduate degree such as BA, BSc, BCom, BCA, BBA, BPharma, BE or BTech, MA, MSc, MCom, MCA or MTech.": "आपने 10वीं या 12वीं पास की है, या आपके पास ITI प्रमाणपत्र, डिप्लोमा, या BA, BSc, BCom, BCA, BBA, BPharma, BE या BTech, MA, MSc, MCom, MCA या MTech जैसी स्नातक या स्नातकोत्तर डिग्री है।",
@@ -508,7 +507,6 @@ export const mrExtra: Record<string, string> = {
  "needs": "आवश्यक"
 };
 
-// Bengali (bn): reuses the web translations; machine-translated, not reviewed by a native speaker.
 export const bnExtra: Record<string, string> = {
  "You are not in a full-time job or full-time study. Online or distance learners, and final-year UG or PG students with a No Objection Certificate (NOC) from their institution, can still apply.": "আপনি পূর্ণকালীন চাকরি বা পড়াশোনায় নেই। অনলাইন বা দূরশিক্ষার শিক্ষার্থী এবং প্রতিষ্ঠানের অনাপত্তি সনদ (NOC) সহ শেষ বর্ষের UG বা PG শিক্ষার্থীরাও আবেদন করতে পারেন।",
  "You have passed Class 10 or 12, or hold an ITI certificate, a Diploma, or a graduate or postgraduate degree such as BA, BSc, BCom, BCA, BBA, BPharma, BE or BTech, MA, MSc, MCom, MCA or MTech.": "আপনি ১০ম বা ১২শ শ্রেণি পাস করেছেন, অথবা ITI সনদ, ডিপ্লোমা, বা BA, BSc, BCom, BCA, BBA, BPharma, BE বা BTech, MA, MSc, MCom, MCA বা MTech-এর মতো স্নাতক বা স্নাতকোত্তর ডিগ্রি আছে।",

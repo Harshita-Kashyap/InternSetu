@@ -4,7 +4,6 @@ import NetInfo from "@react-native-community/netinfo";
 import { useI18n } from "../i18n";
 import { useTheme } from "../theme";
 
-/** Thin bar shown at the top of every screen while the phone has no internet. */
 export default function OfflineBanner() {
   const { t } = useI18n();
   const { colors } = useTheme();

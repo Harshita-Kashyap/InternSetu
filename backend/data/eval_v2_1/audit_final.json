@@ -1,0 +1,108 @@
+{
+ "errors": {
+  "duplicate_candidates": 0,
+  "duplicate_internships": 0,
+  "invalid_skill_ids": 0,
+  "invalid_sector_role_city": 0,
+  "mandatory_in_preferred": 0,
+  "more_than_2_mandatory": 0,
+  "home_not_in_preferred_locations": 0,
+  "missing_demo_data_note": 0,
+  "duplicate_pairs": 0,
+  "unknown_ids": 0,
+  "ineligible_but_label_gt0": 0,
+  "label_vs_score_mismatch": 0,
+  "recompute_disagreement": 0,
+  "flags_present_in_formula": 0
+ },
+ "records_to_check": {},
+ "label_distribution": {
+  "0": 0.591,
+  "1": 0.098,
+  "2": 0.183,
+  "3": 0.128
+ },
+ "eligible_share": 0.586,
+ "pair_types": {
+  "near_miss": 3804,
+  "weak": 3492,
+  "relevant": 2723,
+  "strong": 1632,
+  "cross_domain": 700,
+  "semantic_near": 658,
+  "edu_mismatch": 632,
+  "location_mismatch": 359
+ },
+ "tier_expected": {
+  "eligible": 8206,
+  "close_match": 4578,
+  "none": 1216
+ },
+ "needs_human_review": 2329,
+ "labels_by_archetype": {
+  "basic_graduate": {
+   "0": 0.483,
+   "1": 0.112,
+   "2": 0.24,
+   "3": 0.164
+  },
+  "diploma": {
+   "0": 0.455,
+   "1": 0.119,
+   "2": 0.224,
+   "3": 0.202
+  },
+  "graduate": {
+   "0": 0.766,
+   "1": 0.062,
+   "2": 0.126,
+   "3": 0.045
+  },
+  "iti_trade": {
+   "0": 0.406,
+   "1": 0.127,
+   "2": 0.244,
+   "3": 0.223
+  },
+  "postgraduate": {
+   "0": 0.722,
+   "1": 0.093,
+   "2": 0.117,
+   "3": 0.067
+  },
+  "rural_school": {
+   "0": 0.516,
+   "1": 0.117,
+   "2": 0.223,
+   "3": 0.143
+  },
+  "sparse": {
+   "0": 0.968,
+   "1": 0.031,
+   "2": 0.0,
+   "3": 0.002
+  }
+ },
+ "sector_pairs_min_max": [
+  314,
+  1005
+ ],
+ "state_pairs_top5": {
+  "LOC-STATE-UP": 1352,
+  "LOC-STATE-MP": 1165,
+  "LOC-STATE-MH": 972,
+  "LOC-STATE-BR": 764,
+  "LOC-STATE-AS": 751
+ },
+ "education_pairs": {
+  "EDU-UG": 4100,
+  "EDU-12": 3240,
+  "EDU-DIPLOMA": 1960,
+  "EDU-ITI": 1800,
+  "EDU-10": 1540,
+  "EDU-PG": 1360
+ },
+ "candidates_without_label_ge2": 124,
+ "hard_negatives": 5794,
+ "recommendation": "HUMAN REVIEW"
+}

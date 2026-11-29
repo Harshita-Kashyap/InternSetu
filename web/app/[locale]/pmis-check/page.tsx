@@ -7,7 +7,6 @@ import { useT } from "../../../i18n/useT";
 import AuthShell from "../../components/AuthShell";
 import { api, L3_LANG, PmisAnswers, PmisHandoff, PmisPrecheck, PmisRules } from "../../lib/api";
 
-// Fallback so the page works even if the rules endpoint is unreachable (the server re-checks anyway).
 const FALLBACK: PmisRules = { age_min: 21, age_max: 24, family_income_limit_lakh: 8, duration_months: [6, 9], stipend_inr_per_month: 5000, official_url: "https://pminternship.mca.gov.in/", version: "local" };
 type Yes = "yes" | "no" | "unsure";
 type Key = "family_govt_job" | "excluded_qualification" | "govt_apprenticeship" | "employed_full_time" | "income";
@@ -33,7 +32,7 @@ export default function PmisCheckPage() {
     { key: "govt_apprenticeship", icon: "🛠", text: tr("Have you done, or are you doing, a government apprenticeship (NATS or NAPS)?") },
     { key: "employed_full_time", icon: "💼", text: tr("Do you have a full-time job right now?") },
   ];
-  const total = questions.length + 1; // age + yes/no questions
+  const total = questions.length + 1;
   const ageNum = parseInt(age, 10);
   const ageOk = Number.isFinite(ageNum) && ageNum >= 10 && ageNum <= 80;
 
@@ -42,7 +41,6 @@ export default function PmisCheckPage() {
     const tri = (v?: Yes) => (v === "yes" ? true : v === "no" ? false : null);
     const body: PmisAnswers = {
       age: ageNum,
-      // Only a clear "yes" to the income question is a problem; "no" means within the limit.
       family_income_lakh: a.income === "yes" ? rules.family_income_limit_lakh + 1 : a.income === "no" ? 0 : null,
       family_govt_job: tri(a.family_govt_job), excluded_qualification: tri(a.excluded_qualification),
       govt_apprenticeship: tri(a.govt_apprenticeship), employed_full_time: tri(a.employed_full_time),

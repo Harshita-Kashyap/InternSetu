@@ -29,7 +29,7 @@ describe("skill umbrella cards", () => {
     const cards = screen.getAllByRole("article");
     expect(cards.map((c) => c.getAttribute("aria-label"))).toEqual(["Everyday & Practical Skills", "Programming Languages", "Other skills"]);
     expect(within(cards[0]).getByRole("button", { name: /Cooking/ })).toBeInTheDocument();
-    expect(screen.queryByText("Brand New Category")).toBeNull();      // empty categories are not shown
+    expect(screen.queryByText("Brand New Category")).toBeNull();
   });
 
   it("folds long categories, can show all, and keeps a chosen skill visible", async () => {
@@ -49,7 +49,7 @@ describe("skill umbrella cards", () => {
     render(<Harness />);
     await user.type(screen.getByRole("searchbox"), "lang 1");
     const prog = screen.getByRole("article", { name: "Programming Languages" });
-    expect(within(prog).getAllByRole("button", { pressed: false }).length).toBe(7);      // Lang 1 and Lang 10-15
+    expect(within(prog).getAllByRole("button", { pressed: false }).length).toBe(7);
     expect(screen.queryByRole("article", { name: "Everyday & Practical Skills" })).toBeNull();
     await user.click(within(prog).getAllByRole("button", { pressed: false })[0]);
     expect(screen.getByText(/1 selected/)).toBeInTheDocument();

@@ -15,7 +15,6 @@ import { useToast } from "../../components/Toast";
 import { loadProfileRemote, saveProfileRemote } from "../../lib/store";
 import { useTax } from "../../lib/taxo";
 
-
 export default function ProfilePage() {
   const tr = useT();
   const t = useTranslations("Profile");
@@ -35,7 +34,7 @@ export default function ProfilePage() {
       if (p.degree) setDegree(p.degree);
       if (p.field) setField(p.field);
       if (p.status) setStatus(p.status);
-      else if (p.education) setStatus("college");   // returning user: do not ask again; school levels are corrected below
+      else if (p.education) setStatus("college");
     });
   }, []);
   useEffect(() => {
@@ -69,7 +68,7 @@ export default function ProfilePage() {
 
   return (
     <main className="profile-page">
-      <Header />
+      <Header setup />
       <section className="profile-container">
         <div className="profile-card card-rise">
           <StepHero art="education" eyebrow={t("eyebrow")} title={t("heading")} text={t("description")} />

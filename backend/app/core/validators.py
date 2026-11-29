@@ -3,7 +3,7 @@ import re
 def validate_password(pw: str) -> str:
     if len(pw) < 8:
         raise ValueError("Password must be at least 8 characters.")
-    if len(pw.encode("utf-8")) > 72:  # bcrypt limit
+    if len(pw.encode("utf-8")) > 72:
         raise ValueError("Password is too long (maximum 72 bytes).")
     if not re.search(r"[A-Za-z]", pw) or not re.search(r"\d", pw):
         raise ValueError("Password must contain at least one letter and one number.")

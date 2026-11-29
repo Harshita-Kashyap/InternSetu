@@ -12,7 +12,7 @@ EntryType = Literal[
 
 class TaxonomyItem(BaseModel):
     id: str
-    name: str  # English. The UI translates by `id` (see docs/INTEGRATION.md)
+    name: str
     parent_id: str | None = None
     order_rank: int | None = None
     latitude: float | None = None
@@ -30,8 +30,8 @@ class NormalizeRequest(BaseModel):
 
 
 class NormalizeResponse(BaseModel):
-    mapped: bool                      # True: use `entry`. False: sent for admin review.
-    method: str                       # exact | fuzzy | suggest | none
+    mapped: bool
+    method: str
     entry: TaxonomyItem | None = None
     suggestion: TaxonomyItem | None = None
     flagged: bool = False

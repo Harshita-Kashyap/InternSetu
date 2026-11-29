@@ -1,0 +1,301 @@
+pair_id,candidate_id,internship_id,pair_type,eligible,tier_expected,skills,education,location,sector,ref_score,relevance_label,relevance_label_orig,label_reason,label_method,dataset_version,needs_human_review,jid
+PAIR2-07153,CAND2-000477,ISU2-000946,relevant,True,eligible,0.5,1.0,0.0,1.0,0.625,3,2,"Eligible. skills 0.50, education 1.00, location 0.00, sector 1.00 -> 0.62",rule_script_v2,v2,False,J001
+PAIR2-06111,CAND2-000149,ISU2-001055,relevant,True,eligible,0.2,0.85,0.0,1.0,0.49,2,1,"Eligible. skills 0.20, education 0.85, location 0.00, sector 1.00 -> 0.49",rule_script_v2,v2,False,J002
+PAIR2-04637,CAND2-000501,ISU2-000606,relevant,True,eligible,0.4,1.0,0.0,1.0,0.59,3,2,"Eligible. skills 0.40, education 1.00, location 0.00, sector 1.00 -> 0.59",rule_script_v2,v2,False,J003
+PAIR2-03644,CAND2-000630,ISU2-001429,strong,True,eligible,0.25,1.0,0.4,1.0,0.6175,3,2,"Eligible. skills 0.25, education 1.00, location 0.40, sector 1.00 -> 0.62",rule_script_v2,v2,False,J004
+PAIR2-02370,CAND2-000222,ISU2-002382,weak,True,eligible,0.333,1.0,0.4,0.0,0.3967,1,1,"Eligible. skills 0.33, education 1.00, location 0.40, sector 0.00 -> 0.40",rule_script_v2,v2,True,J005
+PAIR2-06807,CAND2-000598,ISU2-000399,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J006
+PAIR2-03803,CAND2-000700,ISU2-000787,relevant,True,eligible,0.25,0.85,0.0,1.0,0.5075,2,1,"Eligible. skills 0.25, education 0.85, location 0.00, sector 1.00 -> 0.51",rule_script_v2,v2,False,J007
+PAIR2-06856,CAND2-000613,ISU2-001971,location_mismatch,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J008
+PAIR2-09214,CAND2-000520,ISU2-000554,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Go, React.js; Education level below requirement (candidate: EDU-ITI, required: EDU-UG)",rule_script_v2,v2,False,J009
+PAIR2-10095,CAND2-000399,ISU2-000346,cross_domain,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Teaching Methodology,rule_script_v2,v2,False,J010
+PAIR2-03442,CAND2-000419,ISU2-001722,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Inventory Management, Logistics Coordination",rule_script_v2,v2,False,J011
+PAIR2-07612,CAND2-000088,ISU2-000164,relevant,True,eligible,0.25,0.85,0.0,1.0,0.5075,2,1,"Eligible. skills 0.25, education 0.85, location 0.00, sector 1.00 -> 0.51",rule_script_v2,v2,False,J012
+PAIR2-13582,CAND2-000401,ISU2-001139,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): HRIS Systems, Employee Engagement; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J013
+PAIR2-13505,CAND2-000088,ISU2-001812,weak,True,eligible,0.25,0.85,0.0,0.0,0.2575,0,0,"Eligible. skills 0.25, education 0.85, location 0.00, sector 0.00 -> 0.26",rule_script_v2,v2,False,J014
+PAIR2-09154,CAND2-000022,ISU2-000128,relevant,True,eligible,0.167,0.75,0.0,1.0,0.4583,2,1,"Eligible. skills 0.17, education 0.75, location 0.00, sector 1.00 -> 0.46",rule_script_v2,v2,False,J015
+PAIR2-04912,CAND2-000668,ISU2-002160,weak,True,eligible,0.333,1.0,0.4,0.0,0.3967,1,1,"Eligible. skills 0.33, education 1.00, location 0.40, sector 0.00 -> 0.40",rule_script_v2,v2,True,J016
+PAIR2-10915,CAND2-000061,ISU2-000963,weak,True,eligible,0.167,0.85,0.0,0.0,0.2283,0,0,"Eligible. skills 0.17, education 0.85, location 0.00, sector 0.00 -> 0.23",rule_script_v2,v2,False,J017
+PAIR2-03862,CAND2-000140,ISU2-000816,relevant,True,eligible,0.25,0.75,0.0,1.0,0.4875,2,1,"Eligible. skills 0.25, education 0.75, location 0.00, sector 1.00 -> 0.49",rule_script_v2,v2,False,J018
+PAIR2-06825,CAND2-000679,ISU2-001230,strong,True,eligible,0.667,1.0,1.0,1.0,0.8833,3,3,"Eligible. skills 0.67, education 1.00, location 1.00, sector 1.00 -> 0.88",rule_script_v2,v2,False,J019
+PAIR2-05716,CAND2-000690,ISU2-000698,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J020
+PAIR2-11701,CAND2-000188,ISU2-000963,weak,True,eligible,0.167,0.85,0.0,0.0,0.2283,0,0,"Eligible. skills 0.17, education 0.85, location 0.00, sector 0.00 -> 0.23",rule_script_v2,v2,False,J021
+PAIR2-00820,CAND2-000306,ISU2-000860,weak,True,eligible,0.4,0.85,0.0,0.0,0.31,1,1,"Eligible. skills 0.40, education 0.85, location 0.00, sector 0.00 -> 0.31",rule_script_v2,v2,True,J022
+PAIR2-00193,CAND2-000352,ISU2-002436,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): VLSI Design,rule_script_v2,v2,False,J023
+PAIR2-10999,CAND2-000229,ISU2-001760,weak,True,eligible,0.2,1.0,0.0,0.0,0.27,0,0,"Eligible. skills 0.20, education 1.00, location 0.00, sector 0.00 -> 0.27",rule_script_v2,v2,True,J024
+PAIR2-04566,CAND2-000147,ISU2-000468,weak,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J025
+PAIR2-00282,CAND2-000500,ISU2-000128,weak,True,eligible,0.167,0.75,0.4,0.0,0.2883,0,0,"Eligible. skills 0.17, education 0.75, location 0.40, sector 0.00 -> 0.29",rule_script_v2,v2,True,J026
+PAIR2-09989,CAND2-000500,ISU2-001857,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Git Version Control, Cloud Computing Fundamentals; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J027
+PAIR2-06386,CAND2-000299,ISU2-000862,location_mismatch,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J028
+PAIR2-06274,CAND2-000172,ISU2-002178,semantic_near,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Blogging; Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-UG)",rule_script_v2,v2,False,J029
+PAIR2-07450,CAND2-000109,ISU2-002019,strong,True,eligible,0.667,0.85,0.4,1.0,0.7333,3,2,"Eligible. skills 0.67, education 0.85, location 0.40, sector 1.00 -> 0.73",rule_script_v2,v2,False,J030
+PAIR2-04441,CAND2-000612,ISU2-001180,relevant,True,eligible,0.2,0.85,0.0,1.0,0.49,2,1,"Eligible. skills 0.20, education 0.85, location 0.00, sector 1.00 -> 0.49",rule_script_v2,v2,False,J031
+PAIR2-03676,CAND2-000476,ISU2-001838,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Soil Testing, Agri-Business Management",rule_script_v2,v2,False,J032
+PAIR2-12157,CAND2-000628,ISU2-000197,strong,True,eligible,0.333,0.85,0.6,1.0,0.6567,3,2,"Eligible. skills 0.33, education 0.85, location 0.60, sector 1.00 -> 0.66",rule_script_v2,v2,False,J033
+PAIR2-02055,CAND2-000212,ISU2-001997,weak,True,eligible,0.167,1.0,0.0,0.0,0.2583,0,0,"Eligible. skills 0.17, education 1.00, location 0.00, sector 0.00 -> 0.26",rule_script_v2,v2,False,J034
+PAIR2-07329,CAND2-000249,ISU2-000088,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J035
+PAIR2-01918,CAND2-000325,ISU2-001954,weak,True,eligible,0.333,1.0,0.4,0.0,0.3967,1,1,"Eligible. skills 0.33, education 1.00, location 0.40, sector 0.00 -> 0.40",rule_script_v2,v2,True,J036
+PAIR2-03215,CAND2-000552,ISU2-000923,weak,True,eligible,0.4,0.85,0.4,0.0,0.39,1,1,"Eligible. skills 0.40, education 0.85, location 0.40, sector 0.00 -> 0.39",rule_script_v2,v2,True,J037
+PAIR2-13644,CAND2-000446,ISU2-001459,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J038
+PAIR2-09474,CAND2-000608,ISU2-002321,weak,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J039
+PAIR2-10047,CAND2-000483,ISU2-000040,relevant,True,eligible,0.333,1.0,0.0,1.0,0.5667,3,2,"Eligible. skills 0.33, education 1.00, location 0.00, sector 1.00 -> 0.57",rule_script_v2,v2,True,J040
+PAIR2-04287,CAND2-000023,ISU2-002325,relevant,True,eligible,0.5,1.0,0.0,1.0,0.625,3,2,"Eligible. skills 0.50, education 1.00, location 0.00, sector 1.00 -> 0.62",rule_script_v2,v2,False,J041
+PAIR2-09189,CAND2-000525,ISU2-000761,strong,True,eligible,0.2,1.0,0.4,1.0,0.6,3,2,"Eligible. skills 0.20, education 1.00, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J042
+PAIR2-10756,CAND2-000643,ISU2-002052,strong,True,eligible,0.25,0.85,0.4,1.0,0.5875,3,2,"Eligible. skills 0.25, education 0.85, location 0.40, sector 1.00 -> 0.59",rule_script_v2,v2,False,J043
+PAIR2-02839,CAND2-000554,ISU2-001537,weak,True,eligible,0.2,1.0,0.0,0.0,0.27,0,0,"Eligible. skills 0.20, education 1.00, location 0.00, sector 0.00 -> 0.27",rule_script_v2,v2,True,J044
+PAIR2-02678,CAND2-000698,ISU2-001057,weak,True,eligible,0.2,1.0,0.4,0.0,0.35,1,1,"Eligible. skills 0.20, education 1.00, location 0.40, sector 0.00 -> 0.35",rule_script_v2,v2,False,J045
+PAIR2-11994,CAND2-000546,ISU2-000157,relevant,True,eligible,0.4,1.0,0.0,1.0,0.59,3,2,"Eligible. skills 0.40, education 1.00, location 0.00, sector 1.00 -> 0.59",rule_script_v2,v2,False,J046
+PAIR2-07952,CAND2-000130,ISU2-001884,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Machine Maintenance, CNC Operation",rule_script_v2,v2,False,J047
+PAIR2-12775,CAND2-000591,ISU2-001066,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J048
+PAIR2-08436,CAND2-000488,ISU2-000073,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J049
+PAIR2-04921,CAND2-000570,ISU2-000711,relevant,True,eligible,0.5,1.0,0.0,1.0,0.625,3,2,"Eligible. skills 0.50, education 1.00, location 0.00, sector 1.00 -> 0.62",rule_script_v2,v2,False,J050
+PAIR2-03650,CAND2-000081,ISU2-000904,weak,True,eligible,0.167,0.85,0.0,0.0,0.2283,0,0,"Eligible. skills 0.17, education 0.85, location 0.00, sector 0.00 -> 0.23",rule_script_v2,v2,False,J051
+PAIR2-04735,CAND2-000263,ISU2-001513,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Legal Research, Legal Documentation; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J052
+PAIR2-02009,CAND2-000666,ISU2-000510,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Adobe Photoshop, Figma; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J053
+PAIR2-12751,CAND2-000609,ISU2-001634,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J054
+PAIR2-12222,CAND2-000243,ISU2-001880,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): C#, PHP; Education level below requirement (candidate: EDU-12, required: EDU-PG)",rule_script_v2,v2,False,J055
+PAIR2-04190,CAND2-000483,ISU2-000194,location_mismatch,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J056
+PAIR2-11888,CAND2-000218,ISU2-000880,weak,True,eligible,0.2,0.85,0.4,0.0,0.32,1,1,"Eligible. skills 0.20, education 0.85, location 0.40, sector 0.00 -> 0.32",rule_script_v2,v2,True,J057
+PAIR2-07853,CAND2-000336,ISU2-000698,relevant,True,eligible,0.667,0.85,0.0,1.0,0.6533,3,2,"Eligible. skills 0.67, education 0.85, location 0.00, sector 1.00 -> 0.65",rule_script_v2,v2,False,J058
+PAIR2-11907,CAND2-000260,ISU2-001500,strong,True,eligible,0.2,0.85,0.4,1.0,0.57,3,2,"Eligible. skills 0.20, education 0.85, location 0.40, sector 1.00 -> 0.57",rule_script_v2,v2,True,J059
+PAIR2-01056,CAND2-000431,ISU2-001205,strong,True,eligible,0.5,0.85,0.4,1.0,0.675,3,2,"Eligible. skills 0.50, education 0.85, location 0.40, sector 1.00 -> 0.68",rule_script_v2,v2,False,J060
+PAIR2-02493,CAND2-000121,ISU2-000229,relevant,True,eligible,0.25,0.6,0.0,1.0,0.4575,2,1,"Eligible. skills 0.25, education 0.60, location 0.00, sector 1.00 -> 0.46",rule_script_v2,v2,False,J061
+PAIR2-09841,CAND2-000178,ISU2-002052,relevant,True,eligible,0.5,0.85,0.6,0.0,0.465,2,1,"Eligible. skills 0.50, education 0.85, location 0.60, sector 0.00 -> 0.47",rule_script_v2,v2,False,J062
+PAIR2-04647,CAND2-000077,ISU2-001950,weak,True,eligible,0.333,0.85,0.4,0.0,0.3667,1,1,"Eligible. skills 0.33, education 0.85, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J063
+PAIR2-00537,CAND2-000255,ISU2-001542,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J064
+PAIR2-11835,CAND2-000457,ISU2-001057,weak,True,eligible,0.4,0.85,0.0,0.0,0.31,1,1,"Eligible. skills 0.40, education 0.85, location 0.00, sector 0.00 -> 0.31",rule_script_v2,v2,True,J065
+PAIR2-04802,CAND2-000515,ISU2-001242,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Logistics Coordination,rule_script_v2,v2,False,J066
+PAIR2-04768,CAND2-000355,ISU2-001655,weak,True,eligible,0.25,0.85,0.0,0.0,0.2575,0,0,"Eligible. skills 0.25, education 0.85, location 0.00, sector 0.00 -> 0.26",rule_script_v2,v2,False,J067
+PAIR2-12920,CAND2-000298,ISU2-000702,relevant,True,eligible,0.2,1.0,0.0,1.0,0.52,2,1,"Eligible. skills 0.20, education 1.00, location 0.00, sector 1.00 -> 0.52",rule_script_v2,v2,False,J068
+PAIR2-13790,CAND2-000554,ISU2-001012,weak,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J069
+PAIR2-11659,CAND2-000435,ISU2-002280,cross_domain,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Horticulture,rule_script_v2,v2,False,J070
+PAIR2-12196,CAND2-000425,ISU2-002392,semantic_near,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Data Interpretation; Education level below requirement (candidate: EDU-12, required: EDU-PG)",rule_script_v2,v2,False,J071
+PAIR2-13822,CAND2-000700,ISU2-000082,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J072
+PAIR2-03138,CAND2-000303,ISU2-000236,weak,True,eligible,0.333,0.85,0.4,0.0,0.3667,1,1,"Eligible. skills 0.33, education 0.85, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,True,J073
+PAIR2-11475,CAND2-000631,ISU2-000274,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J074
+PAIR2-08051,CAND2-000170,ISU2-002146,weak,True,eligible,0.25,1.0,0.0,0.0,0.2875,0,0,"Eligible. skills 0.25, education 1.00, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J075
+PAIR2-10537,CAND2-000591,ISU2-001463,weak,True,eligible,0.333,1.0,0.0,0.0,0.3167,1,1,"Eligible. skills 0.33, education 1.00, location 0.00, sector 0.00 -> 0.32",rule_script_v2,v2,True,J076
+PAIR2-12002,CAND2-000162,ISU2-000483,semantic_near,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Photography; Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-UG)",rule_script_v2,v2,False,J077
+PAIR2-12675,CAND2-000002,ISU2-001180,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J078
+PAIR2-09292,CAND2-000665,ISU2-001463,weak,True,eligible,0.333,1.0,0.4,0.0,0.3967,1,1,"Eligible. skills 0.33, education 1.00, location 0.40, sector 0.00 -> 0.40",rule_script_v2,v2,True,J079
+PAIR2-05353,CAND2-000132,ISU2-002367,weak,True,eligible,0.167,1.0,0.0,0.0,0.2583,0,0,"Eligible. skills 0.17, education 1.00, location 0.00, sector 0.00 -> 0.26",rule_script_v2,v2,False,J080
+PAIR2-01799,CAND2-000363,ISU2-001575,relevant,True,eligible,0.25,0.85,0.0,1.0,0.5075,2,1,"Eligible. skills 0.25, education 0.85, location 0.00, sector 1.00 -> 0.51",rule_script_v2,v2,False,J081
+PAIR2-04808,CAND2-000303,ISU2-000527,weak,True,eligible,0.333,0.85,0.4,0.0,0.3667,1,1,"Eligible. skills 0.33, education 0.85, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,True,J082
+PAIR2-03785,CAND2-000158,ISU2-001577,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Manufacturing Processes,rule_script_v2,v2,False,J083
+PAIR2-02446,CAND2-000217,ISU2-002266,weak,True,eligible,0.4,0.85,0.4,0.0,0.39,1,1,"Eligible. skills 0.40, education 0.85, location 0.40, sector 0.00 -> 0.39",rule_script_v2,v2,True,J084
+PAIR2-00592,CAND2-000059,ISU2-001112,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J085
+PAIR2-02600,CAND2-000608,ISU2-000741,relevant,True,eligible,0.667,1.0,0.0,1.0,0.6833,3,2,"Eligible. skills 0.67, education 1.00, location 0.00, sector 1.00 -> 0.68",rule_script_v2,v2,False,J086
+PAIR2-06700,CAND2-000086,ISU2-001761,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): C#; Education level below requirement (candidate: EDU-12, required: EDU-UG)",rule_script_v2,v2,False,J087
+PAIR2-11341,CAND2-000346,ISU2-001896,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Power Systems,rule_script_v2,v2,False,J088
+PAIR2-11124,CAND2-000210,ISU2-002109,strong,True,eligible,0.333,0.85,0.4,1.0,0.6167,3,2,"Eligible. skills 0.33, education 0.85, location 0.40, sector 1.00 -> 0.62",rule_script_v2,v2,False,J089
+PAIR2-02181,CAND2-000696,ISU2-001752,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Brand Management, Marketing Analytics; Education level below requirement (candidate: EDU-12, required: EDU-DIPLOMA)",rule_script_v2,v2,False,J090
+PAIR2-00067,CAND2-000009,ISU2-001669,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Livestock & Dairy Care,rule_script_v2,v2,False,J091
+PAIR2-10016,CAND2-000637,ISU2-000114,weak,True,eligible,0.25,1.0,0.0,0.0,0.2875,0,0,"Eligible. skills 0.25, education 1.00, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J092
+PAIR2-10440,CAND2-000626,ISU2-001061,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J093
+PAIR2-04963,CAND2-000428,ISU2-001472,weak,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J094
+PAIR2-03882,CAND2-000317,ISU2-001468,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Contract Drafting, Intellectual Property Basics; Education level below requirement (candidate: EDU-12, required: EDU-UG)",rule_script_v2,v2,False,J095
+PAIR2-09799,CAND2-000654,ISU2-000044,relevant,True,eligible,0.2,0.85,0.0,1.0,0.49,2,1,"Eligible. skills 0.20, education 0.85, location 0.00, sector 1.00 -> 0.49",rule_script_v2,v2,False,J096
+PAIR2-06848,CAND2-000158,ISU2-001112,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J097
+PAIR2-03853,CAND2-000308,ISU2-001286,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Data Visualization; Education level below requirement (candidate: EDU-12, required: EDU-UG)",rule_script_v2,v2,False,J098
+PAIR2-03220,CAND2-000227,ISU2-001103,strong,True,eligible,0.2,0.85,0.4,1.0,0.57,3,2,"Eligible. skills 0.20, education 0.85, location 0.40, sector 1.00 -> 0.57",rule_script_v2,v2,True,J099
+PAIR2-04234,CAND2-000208,ISU2-001222,weak,True,eligible,0.667,1.0,0.4,0.0,0.5133,2,1,"Eligible. skills 0.67, education 1.00, location 0.40, sector 0.00 -> 0.51",rule_script_v2,v2,False,J100
+PAIR2-01801,CAND2-000368,ISU2-002003,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): LPG Cylinder Handling,rule_script_v2,v2,False,J101
+PAIR2-04815,CAND2-000179,ISU2-001665,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J102
+PAIR2-11238,CAND2-000317,ISU2-001629,weak,True,eligible,0.333,1.0,0.4,0.0,0.3967,1,1,"Eligible. skills 0.33, education 1.00, location 0.40, sector 0.00 -> 0.40",rule_script_v2,v2,True,J103
+PAIR2-03747,CAND2-000637,ISU2-001513,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Legal Research, Legal Documentation; Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-PG)",rule_script_v2,v2,False,J104
+PAIR2-11326,CAND2-000654,ISU2-000378,relevant,True,eligible,0.25,0.85,0.0,1.0,0.5075,2,1,"Eligible. skills 0.25, education 0.85, location 0.00, sector 1.00 -> 0.51",rule_script_v2,v2,False,J105
+PAIR2-07212,CAND2-000432,ISU2-001500,strong,True,eligible,0.2,1.0,0.4,1.0,0.6,3,2,"Eligible. skills 0.20, education 1.00, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J106
+PAIR2-01784,CAND2-000409,ISU2-000693,cross_domain,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Electrical Wiring, Renewable Energy Systems",rule_script_v2,v2,False,J107
+PAIR2-12082,CAND2-000414,ISU2-000329,weak,True,eligible,0.333,1.0,0.0,0.0,0.3167,1,1,"Eligible. skills 0.33, education 1.00, location 0.00, sector 0.00 -> 0.32",rule_script_v2,v2,True,J108
+PAIR2-02020,CAND2-000064,ISU2-001928,weak,True,eligible,0.333,0.85,0.4,0.0,0.3667,1,1,"Eligible. skills 0.33, education 0.85, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J109
+PAIR2-10848,CAND2-000660,ISU2-000637,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J110
+PAIR2-06859,CAND2-000317,ISU2-000758,strong,True,eligible,0.25,0.85,0.4,1.0,0.5875,3,2,"Eligible. skills 0.25, education 0.85, location 0.40, sector 1.00 -> 0.59",rule_script_v2,v2,False,J111
+PAIR2-08721,CAND2-000176,ISU2-001669,relevant,True,eligible,0.333,1.0,0.0,1.0,0.5667,3,2,"Eligible. skills 0.33, education 1.00, location 0.00, sector 1.00 -> 0.57",rule_script_v2,v2,True,J112
+PAIR2-06808,CAND2-000295,ISU2-001291,relevant,True,eligible,0.2,0.85,0.0,1.0,0.49,2,1,"Eligible. skills 0.20, education 0.85, location 0.00, sector 1.00 -> 0.49",rule_script_v2,v2,False,J113
+PAIR2-03516,CAND2-000601,ISU2-000891,location_mismatch,True,eligible,0.333,0.75,0.0,0.0,0.2667,0,0,"Eligible. skills 0.33, education 0.75, location 0.00, sector 0.00 -> 0.27",rule_script_v2,v2,False,J114
+PAIR2-07029,CAND2-000224,ISU2-000604,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J115
+PAIR2-09481,CAND2-000084,ISU2-002382,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J116
+PAIR2-07228,CAND2-000061,ISU2-000294,location_mismatch,True,eligible,0.2,0.6,0.0,0.0,0.19,0,0,"Eligible. skills 0.20, education 0.60, location 0.00, sector 0.00 -> 0.19",rule_script_v2,v2,False,J117
+PAIR2-06029,CAND2-000546,ISU2-002035,strong,True,eligible,0.5,1.0,0.6,1.0,0.745,3,2,"Eligible. skills 0.50, education 1.00, location 0.60, sector 1.00 -> 0.74",rule_script_v2,v2,False,J118
+PAIR2-07405,CAND2-000619,ISU2-002376,relevant,True,eligible,0.167,0.85,0.0,1.0,0.4783,2,1,"Eligible. skills 0.17, education 0.85, location 0.00, sector 1.00 -> 0.48",rule_script_v2,v2,False,J119
+PAIR2-06238,CAND2-000286,ISU2-001311,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J120
+PAIR2-05856,CAND2-000575,ISU2-000621,strong,True,eligible,0.667,0.85,0.4,1.0,0.7333,3,2,"Eligible. skills 0.67, education 0.85, location 0.40, sector 1.00 -> 0.73",rule_script_v2,v2,False,J121
+PAIR2-00891,CAND2-000199,ISU2-002461,strong,True,eligible,0.25,0.6,0.4,1.0,0.5375,2,1,"Eligible. skills 0.25, education 0.60, location 0.40, sector 1.00 -> 0.54",rule_script_v2,v2,True,J122
+PAIR2-07994,CAND2-000233,ISU2-000816,strong,True,eligible,0.25,0.75,0.4,1.0,0.5675,3,2,"Eligible. skills 0.25, education 0.75, location 0.40, sector 1.00 -> 0.57",rule_script_v2,v2,True,J123
+PAIR2-06970,CAND2-000340,ISU2-000931,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J124
+PAIR2-12808,CAND2-000520,ISU2-001225,location_mismatch,True,eligible,0.5,0.85,0.0,0.0,0.345,1,1,"Eligible. skills 0.50, education 0.85, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J125
+PAIR2-09286,CAND2-000378,ISU2-002475,relevant,True,eligible,0.2,1.0,0.0,1.0,0.52,2,1,"Eligible. skills 0.20, education 1.00, location 0.00, sector 1.00 -> 0.52",rule_script_v2,v2,False,J126
+PAIR2-00291,CAND2-000601,ISU2-001005,weak,True,eligible,0.25,0.6,0.0,0.0,0.2075,0,0,"Eligible. skills 0.25, education 0.60, location 0.00, sector 0.00 -> 0.21",rule_script_v2,v2,False,J127
+PAIR2-13012,CAND2-000432,ISU2-001812,strong,True,eligible,0.25,0.85,0.4,1.0,0.5875,3,2,"Eligible. skills 0.25, education 0.85, location 0.40, sector 1.00 -> 0.59",rule_script_v2,v2,False,J128
+PAIR2-09477,CAND2-000445,ISU2-001895,weak,True,eligible,0.25,1.0,0.4,0.0,0.3675,1,1,"Eligible. skills 0.25, education 1.00, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J129
+PAIR2-10954,CAND2-000057,ISU2-001977,strong,True,eligible,0.333,1.0,0.4,1.0,0.6467,3,2,"Eligible. skills 0.33, education 1.00, location 0.40, sector 1.00 -> 0.65",rule_script_v2,v2,False,J130
+PAIR2-12644,CAND2-000055,ISU2-001736,strong,True,eligible,0.2,1.0,0.4,1.0,0.6,3,2,"Eligible. skills 0.20, education 1.00, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J131
+PAIR2-01257,CAND2-000638,ISU2-001059,weak,True,eligible,0.333,0.85,0.4,0.0,0.3667,1,1,"Eligible. skills 0.33, education 0.85, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J132
+PAIR2-08931,CAND2-000498,ISU2-001539,relevant,True,eligible,0.167,0.75,0.0,1.0,0.4583,2,1,"Eligible. skills 0.17, education 0.75, location 0.00, sector 1.00 -> 0.46",rule_script_v2,v2,False,J133
+PAIR2-03818,CAND2-000654,ISU2-001049,strong,True,eligible,0.25,0.85,0.6,1.0,0.6275,3,2,"Eligible. skills 0.25, education 0.85, location 0.60, sector 1.00 -> 0.63",rule_script_v2,v2,False,J134
+PAIR2-08194,CAND2-000528,ISU2-001196,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Laboratory Technician Skills, Health Record Management",rule_script_v2,v2,False,J135
+PAIR2-00488,CAND2-000322,ISU2-000263,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Go, Django",rule_script_v2,v2,False,J136
+PAIR2-07796,CAND2-000352,ISU2-001291,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J137
+PAIR2-01846,CAND2-000674,ISU2-002290,relevant,True,eligible,0.333,1.0,0.0,1.0,0.5667,3,2,"Eligible. skills 0.33, education 1.00, location 0.00, sector 1.00 -> 0.57",rule_script_v2,v2,True,J138
+PAIR2-10456,CAND2-000232,ISU2-001925,relevant,True,eligible,0.333,1.0,0.0,1.0,0.5667,3,2,"Eligible. skills 0.33, education 1.00, location 0.00, sector 1.00 -> 0.57",rule_script_v2,v2,True,J139
+PAIR2-09842,CAND2-000504,ISU2-000034,weak,True,eligible,0.25,0.85,0.0,0.0,0.2575,0,0,"Eligible. skills 0.25, education 0.85, location 0.00, sector 0.00 -> 0.26",rule_script_v2,v2,False,J140
+PAIR2-01401,CAND2-000502,ISU2-001689,location_mismatch,True,eligible,0.25,1.0,0.0,0.0,0.2875,0,0,"Eligible. skills 0.25, education 1.00, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J141
+PAIR2-04870,CAND2-000467,ISU2-002342,weak,True,eligible,0.333,0.75,0.4,0.0,0.3467,1,1,"Eligible. skills 0.33, education 0.75, location 0.40, sector 0.00 -> 0.35",rule_script_v2,v2,False,J142
+PAIR2-01351,CAND2-000567,ISU2-001964,weak,True,eligible,0.25,1.0,0.4,0.0,0.3675,1,1,"Eligible. skills 0.25, education 1.00, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J143
+PAIR2-08679,CAND2-000410,ISU2-000436,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J144
+PAIR2-06896,CAND2-000114,ISU2-000811,relevant,True,eligible,0.25,1.0,0.6,0.0,0.4075,2,1,"Eligible. skills 0.25, education 1.00, location 0.60, sector 0.00 -> 0.41",rule_script_v2,v2,True,J145
+PAIR2-09367,CAND2-000252,ISU2-001947,weak,True,eligible,0.2,0.75,0.0,0.0,0.22,0,0,"Eligible. skills 0.20, education 0.75, location 0.00, sector 0.00 -> 0.22",rule_script_v2,v2,False,J146
+PAIR2-01634,CAND2-000064,ISU2-001257,strong,True,eligible,0.167,0.85,0.4,1.0,0.5583,3,2,"Eligible. skills 0.17, education 0.85, location 0.40, sector 1.00 -> 0.56",rule_script_v2,v2,True,J147
+PAIR2-07720,CAND2-000135,ISU2-000683,relevant,True,eligible,0.2,1.0,0.0,1.0,0.52,2,1,"Eligible. skills 0.20, education 1.00, location 0.00, sector 1.00 -> 0.52",rule_script_v2,v2,True,J148
+PAIR2-04084,CAND2-000054,ISU2-000962,strong,True,eligible,0.333,0.6,0.4,1.0,0.5667,3,2,"Eligible. skills 0.33, education 0.60, location 0.40, sector 1.00 -> 0.57",rule_script_v2,v2,True,J149
+PAIR2-10429,CAND2-000117,ISU2-002425,weak,True,eligible,0.25,0.85,0.4,0.0,0.3375,1,1,"Eligible. skills 0.25, education 0.85, location 0.40, sector 0.00 -> 0.34",rule_script_v2,v2,False,J150
+PAIR2-09594,CAND2-000357,ISU2-002169,semantic_near,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Education level below requirement (candidate: EDU-12, required: EDU-ITI)",rule_script_v2,v2,False,J151
+PAIR2-09324,CAND2-000326,ISU2-001940,weak,True,eligible,0.75,1.0,0.0,0.0,0.4625,2,1,"Eligible. skills 0.75, education 1.00, location 0.00, sector 0.00 -> 0.46",rule_script_v2,v2,False,J152
+PAIR2-11420,CAND2-000529,ISU2-001972,relevant,True,eligible,0.5,0.75,0.0,1.0,0.575,3,2,"Eligible. skills 0.50, education 0.75, location 0.00, sector 1.00 -> 0.57",rule_script_v2,v2,True,J153
+PAIR2-08774,CAND2-000045,ISU2-001993,relevant,True,eligible,0.167,0.85,0.0,1.0,0.4783,2,1,"Eligible. skills 0.17, education 0.85, location 0.00, sector 1.00 -> 0.48",rule_script_v2,v2,False,J154
+PAIR2-03777,CAND2-000351,ISU2-001295,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Customer Relationship Management, Cold Calling; Education level below requirement (candidate: EDU-12, required: EDU-UG)",rule_script_v2,v2,False,J155
+PAIR2-05506,CAND2-000444,ISU2-001527,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J156
+PAIR2-13297,CAND2-000460,ISU2-001927,weak,True,eligible,0.5,1.0,0.0,0.0,0.375,1,1,"Eligible. skills 0.50, education 1.00, location 0.00, sector 0.00 -> 0.38",rule_script_v2,v2,True,J157
+PAIR2-02752,CAND2-000684,ISU2-002318,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J158
+PAIR2-10825,CAND2-000243,ISU2-000461,relevant,True,eligible,0.25,0.85,1.0,0.0,0.4575,2,1,"Eligible. skills 0.25, education 0.85, location 1.00, sector 0.00 -> 0.46",rule_script_v2,v2,False,J159
+PAIR2-02145,CAND2-000242,ISU2-000945,weak,True,eligible,0.5,0.85,0.0,0.0,0.345,1,1,"Eligible. skills 0.50, education 0.85, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J160
+PAIR2-10624,CAND2-000539,ISU2-001017,relevant,True,eligible,0.6,1.0,0.6,0.0,0.53,2,1,"Eligible. skills 0.60, education 1.00, location 0.60, sector 0.00 -> 0.53",rule_script_v2,v2,True,J161
+PAIR2-00769,CAND2-000212,ISU2-002071,location_mismatch,True,eligible,0.333,1.0,0.0,0.0,0.3167,1,1,"Eligible. skills 0.33, education 1.00, location 0.00, sector 0.00 -> 0.32",rule_script_v2,v2,True,J162
+PAIR2-01003,CAND2-000347,ISU2-000911,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): JavaScript, R Programming; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J163
+PAIR2-11511,CAND2-000022,ISU2-000950,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Legal Research, Intellectual Property Basics",rule_script_v2,v2,False,J164
+PAIR2-01131,CAND2-000665,ISU2-000980,weak,True,eligible,0.2,1.0,0.4,0.0,0.35,1,1,"Eligible. skills 0.20, education 1.00, location 0.40, sector 0.00 -> 0.35",rule_script_v2,v2,False,J165
+PAIR2-13815,CAND2-000217,ISU2-000794,strong,True,eligible,0.333,0.85,0.4,1.0,0.6167,3,2,"Eligible. skills 0.33, education 0.85, location 0.40, sector 1.00 -> 0.62",rule_script_v2,v2,False,J166
+PAIR2-02527,CAND2-000267,ISU2-000128,relevant,True,eligible,0.167,0.75,0.0,1.0,0.4583,2,1,"Eligible. skills 0.17, education 0.75, location 0.00, sector 1.00 -> 0.46",rule_script_v2,v2,False,J167
+PAIR2-05383,CAND2-000614,ISU2-002339,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Patient Care; Education level below requirement (candidate: EDU-12, required: EDU-UG)",rule_script_v2,v2,False,J168
+PAIR2-04112,CAND2-000196,ISU2-002297,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Power Systems,rule_script_v2,v2,False,J169
+PAIR2-11116,CAND2-000140,ISU2-000298,weak,True,eligible,0.167,0.6,0.0,0.0,0.1783,0,0,"Eligible. skills 0.17, education 0.60, location 0.00, sector 0.00 -> 0.18",rule_script_v2,v2,False,J170
+PAIR2-02449,CAND2-000541,ISU2-000722,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Machine Maintenance, Tractor & Pump Operation",rule_script_v2,v2,False,J171
+PAIR2-10156,CAND2-000668,ISU2-001279,relevant,True,eligible,0.333,1.0,0.6,0.0,0.4367,2,1,"Eligible. skills 0.33, education 1.00, location 0.60, sector 0.00 -> 0.44",rule_script_v2,v2,False,J172
+PAIR2-08962,CAND2-000455,ISU2-000118,strong,True,eligible,0.2,1.0,0.4,1.0,0.6,3,2,"Eligible. skills 0.20, education 1.00, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J173
+PAIR2-04005,CAND2-000065,ISU2-000613,strong,True,eligible,0.333,0.85,1.0,1.0,0.7367,3,2,"Eligible. skills 0.33, education 0.85, location 1.00, sector 1.00 -> 0.74",rule_script_v2,v2,False,J174
+PAIR2-10970,CAND2-000095,ISU2-000799,weak,True,eligible,0.4,0.85,0.0,0.0,0.31,1,1,"Eligible. skills 0.40, education 0.85, location 0.00, sector 0.00 -> 0.31",rule_script_v2,v2,True,J175
+PAIR2-06533,CAND2-000687,ISU2-002022,strong,True,eligible,0.4,0.85,0.4,1.0,0.64,3,2,"Eligible. skills 0.40, education 0.85, location 0.40, sector 1.00 -> 0.64",rule_script_v2,v2,False,J176
+PAIR2-02004,CAND2-000037,ISU2-000567,relevant,True,eligible,0.25,0.85,0.0,1.0,0.5075,2,1,"Eligible. skills 0.25, education 0.85, location 0.00, sector 1.00 -> 0.51",rule_script_v2,v2,False,J177
+PAIR2-05117,CAND2-000499,ISU2-001774,relevant,True,eligible,0.167,0.85,0.6,0.0,0.3483,1,1,"Eligible. skills 0.17, education 0.85, location 0.60, sector 0.00 -> 0.35",rule_script_v2,v2,False,J178
+PAIR2-07713,CAND2-000246,ISU2-001452,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Contract Drafting; Education level below requirement (candidate: EDU-ITI, required: EDU-DIPLOMA)",rule_script_v2,v2,False,J179
+PAIR2-02130,CAND2-000603,ISU2-001715,weak,True,eligible,0.25,1.0,0.4,0.0,0.3675,1,1,"Eligible. skills 0.25, education 1.00, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J180
+PAIR2-02260,CAND2-000042,ISU2-001536,relevant,True,eligible,0.4,1.0,0.0,1.0,0.59,3,2,"Eligible. skills 0.40, education 1.00, location 0.00, sector 1.00 -> 0.59",rule_script_v2,v2,False,J181
+PAIR2-08947,CAND2-000359,ISU2-002034,weak,True,eligible,0.2,0.75,0.4,0.0,0.3,1,1,"Eligible. skills 0.20, education 0.75, location 0.40, sector 0.00 -> 0.30",rule_script_v2,v2,True,J182
+PAIR2-06449,CAND2-000659,ISU2-001098,weak,True,eligible,0.333,1.0,0.4,0.0,0.3967,1,1,"Eligible. skills 0.33, education 1.00, location 0.40, sector 0.00 -> 0.40",rule_script_v2,v2,True,J183
+PAIR2-09101,CAND2-000356,ISU2-000162,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J184
+PAIR2-02774,CAND2-000685,ISU2-001827,strong,True,eligible,0.333,0.75,0.4,1.0,0.5967,3,2,"Eligible. skills 0.33, education 0.75, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J185
+PAIR2-08833,CAND2-000161,ISU2-001212,weak,True,eligible,0.5,1.0,0.4,0.0,0.455,2,1,"Eligible. skills 0.50, education 1.00, location 0.40, sector 0.00 -> 0.46",rule_script_v2,v2,False,J186
+PAIR2-13700,CAND2-000478,ISU2-001108,relevant,True,eligible,0.25,0.85,0.0,1.0,0.5075,2,1,"Eligible. skills 0.25, education 0.85, location 0.00, sector 1.00 -> 0.51",rule_script_v2,v2,False,J187
+PAIR2-09731,CAND2-000205,ISU2-001065,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Workplace Safety & PPE, LPG Cylinder Handling",rule_script_v2,v2,False,J188
+PAIR2-11872,CAND2-000290,ISU2-000180,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Applied Thermodynamics; Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-UG)",rule_script_v2,v2,False,J189
+PAIR2-02368,CAND2-000216,ISU2-002204,weak,True,eligible,0.2,1.0,0.4,0.0,0.35,1,1,"Eligible. skills 0.20, education 1.00, location 0.40, sector 0.00 -> 0.35",rule_script_v2,v2,False,J190
+PAIR2-01513,CAND2-000416,ISU2-000211,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J191
+PAIR2-05199,CAND2-000388,ISU2-002400,relevant,True,eligible,0.4,1.0,0.0,1.0,0.59,3,2,"Eligible. skills 0.40, education 1.00, location 0.00, sector 1.00 -> 0.59",rule_script_v2,v2,False,J192
+PAIR2-02121,CAND2-000301,ISU2-001188,strong,True,eligible,0.333,0.85,0.4,1.0,0.6167,3,2,"Eligible. skills 0.33, education 0.85, location 0.40, sector 1.00 -> 0.62",rule_script_v2,v2,False,J193
+PAIR2-08141,CAND2-000288,ISU2-000806,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J194
+PAIR2-05183,CAND2-000301,ISU2-001181,weak,True,eligible,0.2,0.85,0.4,0.0,0.32,1,1,"Eligible. skills 0.20, education 0.85, location 0.40, sector 0.00 -> 0.32",rule_script_v2,v2,True,J195
+PAIR2-08611,CAND2-000406,ISU2-000533,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Animal Husbandry, Livestock & Dairy Care",rule_script_v2,v2,False,J196
+PAIR2-11483,CAND2-000225,ISU2-001467,weak,True,eligible,0.2,1.0,0.0,0.0,0.27,0,0,"Eligible. skills 0.20, education 1.00, location 0.00, sector 0.00 -> 0.27",rule_script_v2,v2,True,J197
+PAIR2-03410,CAND2-000546,ISU2-002099,relevant,True,eligible,0.4,0.85,0.0,1.0,0.56,3,2,"Eligible. skills 0.40, education 0.85, location 0.00, sector 1.00 -> 0.56",rule_script_v2,v2,True,J198
+PAIR2-12735,CAND2-000310,ISU2-001363,weak,True,eligible,0.333,0.85,0.4,0.0,0.3667,1,1,"Eligible. skills 0.33, education 0.85, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J199
+PAIR2-12514,CAND2-000136,ISU2-000221,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J200
+PAIR2-06604,CAND2-000597,ISU2-000351,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Tractor & Pump Operation,rule_script_v2,v2,False,J201
+PAIR2-09536,CAND2-000268,ISU2-000976,weak,True,eligible,0.25,1.0,0.0,0.0,0.2875,0,0,"Eligible. skills 0.25, education 1.00, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J202
+PAIR2-01507,CAND2-000105,ISU2-002012,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Research Methodology, Survey Design; Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-UG)",rule_script_v2,v2,False,J203
+PAIR2-08889,CAND2-000504,ISU2-000216,strong,True,eligible,0.2,0.85,0.6,1.0,0.61,3,2,"Eligible. skills 0.20, education 0.85, location 0.60, sector 1.00 -> 0.61",rule_script_v2,v2,False,J204
+PAIR2-11683,CAND2-000204,ISU2-000017,weak,True,eligible,0.333,1.0,0.0,0.0,0.3167,1,1,"Eligible. skills 0.33, education 1.00, location 0.00, sector 0.00 -> 0.32",rule_script_v2,v2,True,J205
+PAIR2-00102,CAND2-000327,ISU2-001634,strong,True,eligible,0.333,0.85,0.6,1.0,0.6567,3,2,"Eligible. skills 0.33, education 0.85, location 0.60, sector 1.00 -> 0.66",rule_script_v2,v2,False,J206
+PAIR2-12558,CAND2-000228,ISU2-000706,relevant,True,eligible,0.333,1.0,0.0,1.0,0.5667,3,2,"Eligible. skills 0.33, education 1.00, location 0.00, sector 1.00 -> 0.57",rule_script_v2,v2,True,J207
+PAIR2-09058,CAND2-000294,ISU2-002232,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Contract Drafting; Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-UG)",rule_script_v2,v2,False,J208
+PAIR2-11512,CAND2-000093,ISU2-001663,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Community Outreach & Local Language, Government Scheme Awareness; Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-UG)",rule_script_v2,v2,False,J209
+PAIR2-13115,CAND2-000641,ISU2-000645,relevant,True,eligible,0.25,0.85,0.0,1.0,0.5075,2,1,"Eligible. skills 0.25, education 0.85, location 0.00, sector 1.00 -> 0.51",rule_script_v2,v2,False,J210
+PAIR2-07863,CAND2-000023,ISU2-001243,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Laboratory Technician Skills, Health Record Management",rule_script_v2,v2,False,J211
+PAIR2-09105,CAND2-000503,ISU2-002042,weak,True,eligible,0.167,0.75,0.4,0.0,0.2883,0,0,"Eligible. skills 0.17, education 0.75, location 0.40, sector 0.00 -> 0.29",rule_script_v2,v2,True,J212
+PAIR2-08917,CAND2-000109,ISU2-000220,strong,True,eligible,0.667,1.0,0.4,1.0,0.7633,3,3,"Eligible. skills 0.67, education 1.00, location 0.40, sector 1.00 -> 0.76",rule_script_v2,v2,False,J213
+PAIR2-11200,CAND2-000608,ISU2-001207,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J214
+PAIR2-01764,CAND2-000628,ISU2-001112,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J215
+PAIR2-03053,CAND2-000681,ISU2-001556,strong,True,eligible,0.25,0.75,0.4,1.0,0.5675,3,2,"Eligible. skills 0.25, education 0.75, location 0.40, sector 1.00 -> 0.57",rule_script_v2,v2,True,J216
+PAIR2-10664,CAND2-000451,ISU2-001287,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J217
+PAIR2-10462,CAND2-000635,ISU2-000880,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Patient Care,rule_script_v2,v2,False,J218
+PAIR2-02639,CAND2-000309,ISU2-000766,weak,True,eligible,0.2,0.85,0.4,0.0,0.32,1,1,"Eligible. skills 0.20, education 0.85, location 0.40, sector 0.00 -> 0.32",rule_script_v2,v2,True,J219
+PAIR2-11638,CAND2-000517,ISU2-000429,weak,True,eligible,0.4,0.85,0.0,0.0,0.31,1,1,"Eligible. skills 0.40, education 0.85, location 0.00, sector 0.00 -> 0.31",rule_script_v2,v2,True,J220
+PAIR2-12011,CAND2-000611,ISU2-002027,weak,True,eligible,0.25,0.85,0.4,0.0,0.3375,1,1,"Eligible. skills 0.25, education 0.85, location 0.40, sector 0.00 -> 0.34",rule_script_v2,v2,False,J221
+PAIR2-05677,CAND2-000243,ISU2-001125,strong,True,eligible,0.5,1.0,0.4,1.0,0.705,3,2,"Eligible. skills 0.50, education 1.00, location 0.40, sector 1.00 -> 0.70",rule_script_v2,v2,False,J222
+PAIR2-01026,CAND2-000659,ISU2-000616,relevant,True,eligible,0.333,0.85,1.0,0.0,0.4867,2,1,"Eligible. skills 0.33, education 0.85, location 1.00, sector 0.00 -> 0.49",rule_script_v2,v2,False,J223
+PAIR2-02098,CAND2-000024,ISU2-001339,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Data Mining; Education level below requirement (candidate: EDU-ITI, required: EDU-UG)",rule_script_v2,v2,False,J224
+PAIR2-06974,CAND2-000522,ISU2-001844,relevant,True,eligible,0.167,0.85,0.0,1.0,0.4783,2,1,"Eligible. skills 0.17, education 0.85, location 0.00, sector 1.00 -> 0.48",rule_script_v2,v2,False,J225
+PAIR2-02436,CAND2-000529,ISU2-000997,weak,True,eligible,0.2,0.75,0.0,0.0,0.22,0,0,"Eligible. skills 0.20, education 0.75, location 0.00, sector 0.00 -> 0.22",rule_script_v2,v2,False,J226
+PAIR2-07555,CAND2-000519,ISU2-002489,strong,True,eligible,0.5,0.85,0.4,1.0,0.675,3,2,"Eligible. skills 0.50, education 0.85, location 0.40, sector 1.00 -> 0.68",rule_script_v2,v2,False,J227
+PAIR2-05931,CAND2-000594,ISU2-001745,weak,True,eligible,0.25,0.85,0.4,0.0,0.3375,1,1,"Eligible. skills 0.25, education 0.85, location 0.40, sector 0.00 -> 0.34",rule_script_v2,v2,False,J228
+PAIR2-08893,CAND2-000024,ISU2-000266,weak,True,eligible,0.333,0.85,0.4,0.0,0.3667,1,1,"Eligible. skills 0.33, education 0.85, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J229
+PAIR2-09394,CAND2-000048,ISU2-000611,strong,True,eligible,0.2,1.0,0.4,1.0,0.6,3,2,"Eligible. skills 0.20, education 1.00, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J230
+PAIR2-13403,CAND2-000397,ISU2-000887,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Linux Administration,rule_script_v2,v2,False,J231
+PAIR2-03489,CAND2-000129,ISU2-001262,weak,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J232
+PAIR2-13043,CAND2-000007,ISU2-001467,relevant,True,eligible,0.2,0.85,0.0,1.0,0.49,2,1,"Eligible. skills 0.20, education 0.85, location 0.00, sector 1.00 -> 0.49",rule_script_v2,v2,True,J233
+PAIR2-13513,CAND2-000439,ISU2-001856,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Public Health Awareness,rule_script_v2,v2,False,J234
+PAIR2-00679,CAND2-000121,ISU2-001180,location_mismatch,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J235
+PAIR2-13800,CAND2-000599,ISU2-002104,weak,True,eligible,0.667,1.0,0.0,0.0,0.4333,2,1,"Eligible. skills 0.67, education 1.00, location 0.00, sector 0.00 -> 0.43",rule_script_v2,v2,False,J236
+PAIR2-11945,CAND2-000562,ISU2-000656,weak,True,eligible,0.167,0.85,0.0,0.0,0.2283,0,0,"Eligible. skills 0.17, education 0.85, location 0.00, sector 0.00 -> 0.23",rule_script_v2,v2,False,J237
+PAIR2-06093,CAND2-000314,ISU2-002168,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J238
+PAIR2-05483,CAND2-000556,ISU2-001568,relevant,True,eligible,0.2,0.75,0.0,1.0,0.47,2,1,"Eligible. skills 0.20, education 0.75, location 0.00, sector 1.00 -> 0.47",rule_script_v2,v2,False,J239
+PAIR2-07336,CAND2-000587,ISU2-001568,weak,True,eligible,0.2,0.75,0.4,0.0,0.3,1,1,"Eligible. skills 0.20, education 0.75, location 0.40, sector 0.00 -> 0.30",rule_script_v2,v2,True,J240
+PAIR2-05816,CAND2-000387,ISU2-001859,weak,True,eligible,0.25,0.6,0.4,0.0,0.2875,0,0,"Eligible. skills 0.25, education 0.60, location 0.40, sector 0.00 -> 0.29",rule_script_v2,v2,True,J241
+PAIR2-12796,CAND2-000671,ISU2-000288,relevant,True,eligible,0.5,0.85,0.6,0.0,0.465,2,1,"Eligible. skills 0.50, education 0.85, location 0.60, sector 0.00 -> 0.47",rule_script_v2,v2,False,J242
+PAIR2-03745,CAND2-000422,ISU2-000498,relevant,True,eligible,0.167,0.85,0.0,1.0,0.4783,2,1,"Eligible. skills 0.17, education 0.85, location 0.00, sector 1.00 -> 0.48",rule_script_v2,v2,False,J243
+PAIR2-09587,CAND2-000551,ISU2-001168,weak,True,eligible,0.667,0.75,0.0,0.0,0.3833,1,1,"Eligible. skills 0.67, education 0.75, location 0.00, sector 0.00 -> 0.38",rule_script_v2,v2,True,J244
+PAIR2-09668,CAND2-000495,ISU2-000903,relevant,True,eligible,0.2,1.0,0.0,1.0,0.52,2,1,"Eligible. skills 0.20, education 1.00, location 0.00, sector 1.00 -> 0.52",rule_script_v2,v2,False,J245
+PAIR2-08560,CAND2-000633,ISU2-001864,location_mismatch,True,eligible,0.2,0.75,0.0,0.0,0.22,0,0,"Eligible. skills 0.20, education 0.75, location 0.00, sector 0.00 -> 0.22",rule_script_v2,v2,False,J246
+PAIR2-06830,CAND2-000522,ISU2-002210,relevant,True,eligible,0.167,0.85,0.0,1.0,0.4783,2,1,"Eligible. skills 0.17, education 0.85, location 0.00, sector 1.00 -> 0.48",rule_script_v2,v2,False,J247
+PAIR2-13350,CAND2-000208,ISU2-001057,strong,True,eligible,0.2,1.0,0.4,1.0,0.6,3,2,"Eligible. skills 0.20, education 1.00, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J248
+PAIR2-09385,CAND2-000055,ISU2-001303,strong,True,eligible,0.167,0.85,0.4,1.0,0.5583,3,2,"Eligible. skills 0.17, education 0.85, location 0.40, sector 1.00 -> 0.56",rule_script_v2,v2,True,J249
+PAIR2-05023,CAND2-000700,ISU2-000232,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J250
+PAIR2-02025,CAND2-000607,ISU2-000925,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Machine Maintenance, Tractor & Pump Operation; Education level below requirement (candidate: EDU-12, required: EDU-ITI)",rule_script_v2,v2,False,J251
+PAIR2-00390,CAND2-000548,ISU2-000976,weak,True,eligible,0.25,1.0,0.4,0.0,0.3675,1,1,"Eligible. skills 0.25, education 1.00, location 0.40, sector 0.00 -> 0.37",rule_script_v2,v2,False,J252
+PAIR2-02952,CAND2-000678,ISU2-000980,relevant,True,eligible,0.2,1.0,0.0,1.0,0.52,2,1,"Eligible. skills 0.20, education 1.00, location 0.00, sector 1.00 -> 0.52",rule_script_v2,v2,False,J253
+PAIR2-10906,CAND2-000438,ISU2-001470,semantic_near,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Model Deployment, Statistical Analysis",rule_script_v2,v2,False,J254
+PAIR2-02976,CAND2-000631,ISU2-002319,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J255
+PAIR2-10578,CAND2-000595,ISU2-000601,semantic_near,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Contract Drafting, Intellectual Property Basics; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J256
+PAIR2-00211,CAND2-000050,ISU2-001428,strong,True,eligible,0.25,0.85,0.4,1.0,0.5875,3,2,"Eligible. skills 0.25, education 0.85, location 0.40, sector 1.00 -> 0.59",rule_script_v2,v2,False,J257
+PAIR2-08730,CAND2-000417,ISU2-000648,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J258
+PAIR2-11778,CAND2-000519,ISU2-000975,strong,True,eligible,0.4,0.85,0.4,1.0,0.64,3,2,"Eligible. skills 0.40, education 0.85, location 0.40, sector 1.00 -> 0.64",rule_script_v2,v2,False,J259
+PAIR2-10197,CAND2-000186,ISU2-000452,relevant,True,eligible,0.25,0.85,0.6,0.0,0.3775,1,1,"Eligible. skills 0.25, education 0.85, location 0.60, sector 0.00 -> 0.38",rule_script_v2,v2,True,J260
+PAIR2-04985,CAND2-000298,ISU2-001078,weak,True,eligible,0.25,0.85,0.0,0.0,0.2575,0,0,"Eligible. skills 0.25, education 0.85, location 0.00, sector 0.00 -> 0.26",rule_script_v2,v2,False,J261
+PAIR2-08812,CAND2-000078,ISU2-000733,location_mismatch,True,eligible,0.5,1.0,0.0,0.0,0.375,1,1,"Eligible. skills 0.50, education 1.00, location 0.00, sector 0.00 -> 0.38",rule_script_v2,v2,True,J262
+PAIR2-02035,CAND2-000384,ISU2-000522,location_mismatch,True,eligible,0.2,1.0,0.0,0.0,0.27,0,0,"Eligible. skills 0.20, education 1.00, location 0.00, sector 0.00 -> 0.27",rule_script_v2,v2,True,J263
+PAIR2-12762,CAND2-000674,ISU2-000004,weak,True,eligible,0.5,1.0,0.0,0.0,0.375,1,1,"Eligible. skills 0.50, education 1.00, location 0.00, sector 0.00 -> 0.38",rule_script_v2,v2,True,J264
+PAIR2-05071,CAND2-000499,ISU2-002044,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J265
+PAIR2-08367,CAND2-000079,ISU2-001393,weak,True,eligible,0.167,0.6,0.0,0.0,0.1783,0,0,"Eligible. skills 0.17, education 0.60, location 0.00, sector 0.00 -> 0.18",rule_script_v2,v2,False,J266
+PAIR2-06326,CAND2-000014,ISU2-002218,weak,True,eligible,0.2,0.85,0.0,0.0,0.24,0,0,"Eligible. skills 0.20, education 0.85, location 0.00, sector 0.00 -> 0.24",rule_script_v2,v2,False,J267
+PAIR2-09319,CAND2-000026,ISU2-000515,semantic_near,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Education level below requirement (candidate: EDU-DIPLOMA, required: EDU-UG)",rule_script_v2,v2,False,J268
+PAIR2-09276,CAND2-000097,ISU2-000128,weak,True,eligible,0.167,0.6,0.4,0.0,0.2583,0,0,"Eligible. skills 0.17, education 0.60, location 0.40, sector 0.00 -> 0.26",rule_script_v2,v2,False,J269
+PAIR2-02441,CAND2-000634,ISU2-001512,relevant,True,eligible,0.167,0.75,0.0,1.0,0.4583,2,1,"Eligible. skills 0.17, education 0.75, location 0.00, sector 1.00 -> 0.46",rule_script_v2,v2,False,J270
+PAIR2-04291,CAND2-000442,ISU2-000937,weak,True,eligible,0.5,1.0,0.0,0.0,0.375,1,1,"Eligible. skills 0.50, education 1.00, location 0.00, sector 0.00 -> 0.38",rule_script_v2,v2,True,J271
+PAIR2-02193,CAND2-000563,ISU2-001402,edu_mismatch,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Sales Techniques; Education level below requirement (candidate: EDU-12, required: EDU-DIPLOMA)",rule_script_v2,v2,False,J272
+PAIR2-03770,CAND2-000261,ISU2-001568,strong,True,eligible,0.2,0.75,0.4,1.0,0.55,3,2,"Eligible. skills 0.20, education 0.75, location 0.40, sector 1.00 -> 0.55",rule_script_v2,v2,True,J273
+PAIR2-00464,CAND2-000384,ISU2-001980,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Workplace Safety & PPE, LPG Cylinder Handling",rule_script_v2,v2,False,J274
+PAIR2-03617,CAND2-000283,ISU2-002491,strong,True,eligible,0.2,1.0,0.4,1.0,0.6,3,2,"Eligible. skills 0.20, education 1.00, location 0.40, sector 1.00 -> 0.60",rule_script_v2,v2,False,J275
+PAIR2-08442,CAND2-000543,ISU2-002390,weak,True,eligible,0.2,0.6,0.4,0.0,0.27,0,0,"Eligible. skills 0.20, education 0.60, location 0.40, sector 0.00 -> 0.27",rule_script_v2,v2,True,J276
+PAIR2-02380,CAND2-000450,ISU2-000446,weak,True,eligible,0.2,1.0,0.0,0.0,0.27,0,0,"Eligible. skills 0.20, education 1.00, location 0.00, sector 0.00 -> 0.27",rule_script_v2,v2,True,J277
+PAIR2-03662,CAND2-000523,ISU2-000994,weak,True,eligible,0.25,1.0,0.0,0.0,0.2875,0,0,"Eligible. skills 0.25, education 1.00, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J278
+PAIR2-12089,CAND2-000098,ISU2-000197,relevant,True,eligible,0.333,0.85,0.0,1.0,0.5367,2,1,"Eligible. skills 0.33, education 0.85, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J279
+PAIR2-06620,CAND2-000101,ISU2-001937,weak,True,eligible,0.4,1.0,0.0,0.0,0.34,1,1,"Eligible. skills 0.40, education 1.00, location 0.00, sector 0.00 -> 0.34",rule_script_v2,v2,False,J280
+PAIR2-04661,CAND2-000322,ISU2-001897,semantic_near,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Electrical Wiring, Renewable Energy Systems",rule_script_v2,v2,False,J281
+PAIR2-01501,CAND2-000494,ISU2-000140,strong,True,eligible,0.25,0.85,0.4,1.0,0.5875,3,2,"Eligible. skills 0.25, education 0.85, location 0.40, sector 1.00 -> 0.59",rule_script_v2,v2,False,J282
+PAIR2-08873,CAND2-000303,ISU2-001078,weak,True,eligible,0.25,0.85,0.4,0.0,0.3375,1,1,"Eligible. skills 0.25, education 0.85, location 0.40, sector 0.00 -> 0.34",rule_script_v2,v2,True,J283
+PAIR2-07767,CAND2-000001,ISU2-002023,location_mismatch,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J284
+PAIR2-01490,CAND2-000183,ISU2-000374,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J285
+PAIR2-07690,CAND2-000244,ISU2-001101,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Electrical Wiring, Workplace Safety & PPE",rule_script_v2,v2,False,J286
+PAIR2-00674,CAND2-000526,ISU2-001891,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Scriptwriting,rule_script_v2,v2,False,J287
+PAIR2-06102,CAND2-000511,ISU2-001880,semantic_near,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): C#, PHP; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J288
+PAIR2-08354,CAND2-000407,ISU2-000845,weak,True,eligible,0.5,1.0,0.4,0.0,0.455,2,1,"Eligible. skills 0.50, education 1.00, location 0.40, sector 0.00 -> 0.46",rule_script_v2,v2,False,J289
+PAIR2-06646,CAND2-000624,ISU2-000463,cross_domain,False,none,0.0,0.0,0.0,0.0,0.0,0,0,"Not eligible: Missing mandatory skill(s): Podcast Production; Education level below requirement (candidate: EDU-UG, required: EDU-PG)",rule_script_v2,v2,False,J290
+PAIR2-10683,CAND2-000592,ISU2-001782,relevant,True,eligible,0.5,0.85,0.0,1.0,0.595,3,2,"Eligible. skills 0.50, education 0.85, location 0.00, sector 1.00 -> 0.59",rule_script_v2,v2,False,J291
+PAIR2-00395,CAND2-000154,ISU2-001566,weak,True,eligible,0.333,1.0,0.0,0.0,0.3167,1,1,"Eligible. skills 0.33, education 1.00, location 0.00, sector 0.00 -> 0.32",rule_script_v2,v2,True,J292
+PAIR2-03962,CAND2-000030,ISU2-002104,location_mismatch,True,eligible,0.667,1.0,0.0,0.0,0.4333,2,1,"Eligible. skills 0.67, education 1.00, location 0.00, sector 0.00 -> 0.43",rule_script_v2,v2,False,J293
+PAIR2-05627,CAND2-000463,ISU2-000179,weak,True,eligible,0.5,1.0,0.4,0.0,0.455,2,1,"Eligible. skills 0.50, education 1.00, location 0.40, sector 0.00 -> 0.46",rule_script_v2,v2,False,J294
+PAIR2-09321,CAND2-000460,ISU2-000768,relevant,True,eligible,0.25,1.0,0.0,1.0,0.5375,2,1,"Eligible. skills 0.25, education 1.00, location 0.00, sector 1.00 -> 0.54",rule_script_v2,v2,True,J295
+PAIR2-00639,CAND2-000461,ISU2-000711,relevant,True,eligible,0.333,1.0,0.0,1.0,0.5667,3,2,"Eligible. skills 0.33, education 1.00, location 0.00, sector 1.00 -> 0.57",rule_script_v2,v2,True,J296
+PAIR2-04699,CAND2-000538,ISU2-001976,near_miss,False,close_match,0.0,0.0,0.0,0.0,0.0,0,0,Not eligible: Missing mandatory skill(s): Hotel Front Office Operations,rule_script_v2,v2,False,J297
+PAIR2-00732,CAND2-000606,ISU2-000841,weak,True,eligible,0.2,0.85,0.4,0.0,0.32,1,1,"Eligible. skills 0.20, education 0.85, location 0.40, sector 0.00 -> 0.32",rule_script_v2,v2,True,J298
+PAIR2-10027,CAND2-000629,ISU2-001298,strong,True,eligible,0.333,1.0,0.4,1.0,0.6467,3,2,"Eligible. skills 0.33, education 1.00, location 0.40, sector 1.00 -> 0.65",rule_script_v2,v2,False,J299
+PAIR2-04433,CAND2-000081,ISU2-000732,weak,True,eligible,0.333,0.85,0.0,0.0,0.2867,0,0,"Eligible. skills 0.33, education 0.85, location 0.00, sector 0.00 -> 0.29",rule_script_v2,v2,True,J300

@@ -1,6 +1,5 @@
 import { Alert, Linking } from "react-native";
 
-/** Before leaving for the official PMIS portal, ask the person to confirm they will check their own eligibility. Nothing is stored. */
 export function openApply(url: string, t: (s: string) => string, onError?: () => void) {
   Alert.alert(
     t("Before you apply"),

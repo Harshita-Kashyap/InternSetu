@@ -30,7 +30,6 @@ export default function SavedScreen({ navigation }: Props) {
     try {
       const r = await api.savedFull();
       const seen = new Set<string>();
-      // map the saved shape onto the shared card shape; drop duplicates
       setItems(r.filter((i) => !seen.has(i.internship_id) && !!seen.add(i.internship_id)).map((i) => ({
         ...i, location: "", sector_name: "", role_name: "", apply_url: "", saved: true, low_match: null, missing_mandatory: [], education_ok: null,
         eligible: i.eligible ?? null,

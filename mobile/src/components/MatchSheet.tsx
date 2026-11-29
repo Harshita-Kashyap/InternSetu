@@ -8,7 +8,6 @@ import Ring from "./Ring";
 import Button from "./Button";
 import { useTheme, Colors, fonts } from "../theme";
 
-/** "Check match": eligibility (hard rules) and the 0-100 match score are shown as two separate things. */
 export default function MatchSheet({ id, onClose, onProfile }: { id: string | null; onClose: () => void; onProfile: () => void }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

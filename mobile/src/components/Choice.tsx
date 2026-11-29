@@ -6,12 +6,11 @@ type Props = {
   label: string;
   selected: boolean;
   onPress: () => void;
-  mark?: string; // glyph shown when not selected
+  mark?: string;
   sub?: string;
-  wide?: boolean; // full-width card (used for yes/no)
+  wide?: boolean;
 };
 
-// One selectable tile used for skills, interests, work modes, domains & relocate.
 export default function Choice({ label, selected, onPress, mark = "+", sub, wide }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

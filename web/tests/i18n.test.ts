@@ -6,7 +6,6 @@ import hi from "../messages/hi.json";
 import mr from "../messages/mr.json";
 import bn from "../messages/bn.json";
 
-// same rule as i18n/useT.ts (kept local so this test needs no React/next-intl)
 const uiKey = (s: string) => {
   let x = s.replace(/:/g, " colon ");
   if (x.startsWith(" ")) x = "sp " + x;

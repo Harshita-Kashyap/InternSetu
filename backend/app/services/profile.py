@@ -6,17 +6,17 @@ from app.engine.matching.components import DURATION_WEEKS
 from app.models import CandidateLink, CandidateProfile, TaxonomyEntry, User
 from app.schemas.profile import ProfileResponse, ProfileUpdate
 
-SCALAR_TYPES = {  # field -> taxonomy type it must point to
+SCALAR_TYPES = {
     "education_level_id": "education_level", "degree_id": "degree", "field_of_study_id": "field_of_study",
     "home_location_id": "city",
 }
-LIST_FIELDS = {  # field -> (taxonomy type, link kind)
+LIST_FIELDS = {
     "skill_ids": ("skill", "skill"),
     "preferred_role_ids": ("role", "preferred_role"), "preferred_sector_ids": ("sector", "preferred_sector"),
     "preferred_location_ids": ("city", "preferred_location"),
 }
 OTHER_PAIRS = {"degree_id": "degree_other", "field_of_study_id": "field_of_study_other",
-               "home_location_id": "home_location_other"}  # id column -> free-text column (mutually exclusive)
+               "home_location_id": "home_location_other"}
 PLAIN_FIELDS = ("willing_to_relocate", "willing_to_travel", "stipend_expectation")
 
 
@@ -43,7 +43,7 @@ def missing_fields(p: CandidateProfile) -> list[str]:
 
 
 def _validate_ids(db: Session, data: ProfileUpdate) -> None:
-    wanted: dict[str, tuple[str, str]] = {}  # id -> (field, expected type)
+    wanted: dict[str, tuple[str, str]] = {}
     for f, t in SCALAR_TYPES.items():
         v = getattr(data, f)
         if f in data.model_fields_set and v is not None:
@@ -75,9 +75,9 @@ def apply_update(db: Session, p: CandidateProfile, data: ProfileUpdate) -> Candi
         if other_f in sent:
             setattr(p, other_f, getattr(data, other_f))
             if getattr(data, other_f):
-                setattr(p, id_f, None)       # typed text replaces a chosen id...
+                setattr(p, id_f, None)
         if id_f in sent and getattr(data, id_f) and other_f not in sent:
-            setattr(p, other_f, None)        # ...and a chosen id replaces typed text
+            setattr(p, other_f, None)
     if "duration_preference" in sent:
         p.duration_label = data.duration_preference
         p.duration_weeks = DURATION_WEEKS.get(data.duration_preference) if data.duration_preference else None
@@ -89,7 +89,7 @@ def apply_update(db: Session, p: CandidateProfile, data: ProfileUpdate) -> Candi
         current = {l.entry_id: l for l in p.links if l.kind == kind}
         for entry_id, link in current.items():
             if entry_id not in new:
-                p.links.remove(link)  # delete-orphan removes the row
+                p.links.remove(link)
         for entry_id in new:
             if entry_id not in current:
                 p.links.append(CandidateLink(entry_id=entry_id, kind=kind))

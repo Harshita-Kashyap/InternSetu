@@ -17,7 +17,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="taxonomy + coordinates + internships + candidates from ./data")
     ap.add_argument("--taxonomy"), ap.add_argument("--internships"), ap.add_argument("--candidates")
-    ap.add_argument("--coordinates")
+    ap.add_argument("--coordinates"), ap.add_argument("--cities", help="extra cities CSV (default data/cities_extra.csv with --all)")
     ap.add_argument("--dataset", choices=["v1", "v2"], default="v2", help="with --all: v2 (default) = rebuilt PMIS-style data in data/v2; v1 = the original 750/350 files")
     a = ap.parse_args()
     if a.all:
@@ -27,11 +27,16 @@ def main() -> None:
         a.internships = a.internships or DATA / ("v2/internsetu_internships_v2.json" if v2 else "internsetu_synthetic_internships_v1.json")
         a.candidates = a.candidates or DATA / ("v2/internsetu_candidates_v2.json" if v2 else "internsetu_synthetic_candidates_v1.json")
 
-    with SessionLocal() as db:  # order matters: taxonomy first
+    if a.all:
+        a.cities = a.cities or DATA / "cities_extra.csv"
+
+    with SessionLocal() as db:
         if a.taxonomy:
             print("taxonomy:", loader.load_taxonomy(db, a.taxonomy))
         if a.coordinates:
             print("city coordinates:", loader.load_coordinates_csv(db, a.coordinates))
+        if a.cities:
+            print("extra cities:", loader.load_cities(db, a.cities))
         if a.internships:
             print("internships:", loader.load_internships(db, a.internships))
         if a.candidates:

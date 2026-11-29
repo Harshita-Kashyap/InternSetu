@@ -48,7 +48,7 @@ export default function RecommendationsScreen({ navigation }: Props) {
         try {
           const c = JSON.parse((await AsyncStorage.getItem(RECS_CACHE_KEY)) || "null");
           if (c && c.lang === lang && c.onlyMine === onlyMine) { setData(c.data); setOfflineAt(c.savedAt); return; }
-        } catch { /* no usable saved copy */ }
+        } catch {}
       }
       if (e instanceof ApiError && e.code === "profile_incomplete") { toast(t("Please complete your profile first.")); navigation.reset({ index: 0, routes: [{ name: "Profile" }] }); return; }
       if (e instanceof ApiError && e.code === "consent_required") { navigation.reset({ index: 0, routes: [{ name: "Consent" }] }); return; }

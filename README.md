@@ -128,13 +128,15 @@ A candidate is eligible for an internship only if the **education level** requir
 | Component | Weight |
 |---|---:|
 | Skills | 35 |
-| Education | 20 |
-| Location | 20 |
+| Education | 15 |
+| Location | 25 |
 | Industry (chosen sectors) | 25 |
 | Role | 0 (not asked in the app; kept so it can be switched on later) |
 | Stipend / duration | 0 (shown only) |
 
 PMIS uses a fixed stipend and fixed 6/9-month durations, so they are shown as information and not scored. Admins can edit the weights, which must total 100%.
+
+**Why these weights.** Skills weigh most because they show whether a candidate can do the work. Sector and location show interest and whether the candidate can reach the place. Education weighs least because the hard gate already enforces the minimum level, so the score only separates field fit and over-qualification. The earlier default was 35/20/20/25; in dataset v2.1 an LLM-judge test (300 blind-rated pairs) agreed better with 35/15/25/25 (Spearman 0.463 vs 0.411 on eligible pairs, +0.05, 95% CI 0.04 to 0.07, same direction in both halves of the sample). The change was chosen before testing. The judge's rules treat an unreachable location as a cap, which favours location, so treat the gain as supporting evidence, not proof.
 
 ### 3. Tiers (so nobody gets an empty list)
 
@@ -194,8 +196,10 @@ InternSetu/
 │   │   │   ├── semantic/       TF-IDF / hybrid scorers
 │   │   │   ├── tiers.py        eligible / close match / starter selection
 │   │   │   └── geo.py          distance calculation
-│   │   └── scripts/            load_datasets, build_dataset_v2, audit_dataset,
+│   │   └── scripts/            load_datasets, build_dataset_v2 (v2.1), audit_dataset,
 │   │                           evaluate_engine, build_activity_map, create_admin, smoke_test
+│   ├── research/               evaluation scripts: pair building, labelling, audit,
+│   │                           judge sample, ranking metrics
 │   ├── alembic/                database migrations
 │   ├── data/                   datasets (v2 default), taxonomy, PMIS rules,
 │   │                           activity map, evaluation notes
@@ -265,6 +269,8 @@ uvicorn app.main:app --reload
 ```
 
 The API runs at `http://localhost:8000`, with Swagger docs at `/docs`.
+
+To rebuild the synthetic dataset: `python -m app.scripts.build_dataset_v2` (seed 42; `--sector-mode random` gives the older v2.0 behaviour). In v2.1 a candidate's preferred sectors follow the sectors where their own skills are used; internships are unchanged. The test suite rebuilds this dataset, so keep the script and the files in `backend/data/v2` in step.
 
 ### 5. Start the web app
 
@@ -354,29 +360,56 @@ Last recorded baseline (session 29): backend 188 passed; web `tsc` clean, 60 Vit
 
 ## Evaluation
 
-Evaluation uses the v2 synthetic dataset: **700 candidates and 2,500 internships** (26 sectors, 70.5% low-education candidates, 52.7% small-town listings). Every number below comes from the scripts shown further down.
+Evaluation uses the v2.1 synthetic dataset: **700 candidates and 2,500 internships** (26 sectors, 70.5% low-education candidates, 52.7% small-town listings). In v2.1 candidates' sector choices follow their skills, so part of the improvement over v2.0 (3.13 to 3.81 Eligible results in the top 5) is by construction. Every number below comes from the scripts shown further down, with the default weights 35/15/25/25.
 
 | Metric | Result |
 |---|---|
 | Candidates with 3 or more results | 100% (700 of 700, always 5 results) |
 | Candidates with at least one Eligible result | 89.6% |
-| Mean Eligible results in top 5 | 3.13 |
+| Mean Eligible results in top 5 | 3.81 |
+| Top-5 slots that would be ineligible if ranked by score alone (no gate) | 76.5% |
 | Sparse profiles with an Eligible result | 5.3% (expected: thin profiles get Close-match / Starter picks) |
 | General graduates with an Eligible result | 91.4% |
 | Dataset audit | 0 errors; all 7 archetypes have 100% coverage |
-| Precision@5 / NDCG@5 | Pending: need labelled candidate-internship pairs (see `backend/data/docs/EVALUATION_NOTES.md`) |
+| Pair audit (14,000 pairs) | 0 errors on 14 checks; verdict HUMAN REVIEW because 3,263 pairs are borderline |
+
+### Ranking quality (NDCG@5, P@5, MRR)
+
+Labelled pairs: 20 per candidate (14,000), built to include strong, partial, weak and hard-negative cases. Labels come from a rule script that uses the engine's own scoring (education and mandatory-skill gate, then the weighted score; thresholds 0.30 / 0.40 / 0.55), so **the engine scores 1.000 on NDCG@5 by construction and is a reference line, not an accuracy claim**. The comparison is with the baselines. 606 of 700 candidates are included; the rest have no positively labelled pair.
+
+| Ranker | NDCG@5 | P@5 | MRR |
+|---|---:|---:|---:|
+| Engine (reference) | 1.000 | 0.818 | 0.950 |
+| TF-IDF + gate | 0.907 | 0.760 | 0.907 |
+| LSA + gate | 0.896 | 0.760 | 0.905 |
+| TF-IDF, no gate | 0.821 | 0.713 | 0.856 |
+| Random (eligible) | 0.622 | 0.521 | 0.683 |
+
+P@5 (relevant means label 2 or 3) has a ceiling of 0.818 because many candidates have fewer than five relevant pairs in their pool; the engine reaches that ceiling. 95% bootstrap intervals are in `rank_metrics_v2.json`.
+
+### Independent check with an LLM judge
+
+Because the rule labels share the engine's formula, 300 pairs (240 eligible, 60 ineligible) were rated 0 to 3 by an LLM that saw only plain-text profiles, no scores or labels. The ratings agree with the rule labels overall (Spearman 0.62), the hard gate holds (59 of 60 ineligible pairs rated 0, no eligible pair rated 0), and agreement among eligible pairs is moderate (0.39 to 0.49 depending on thresholds), mainly because the judge treats an unreachable location as a cap. The author spot-checked 30 of the 300 ratings; this is judge-assisted evaluation, not independent human validation. A second, blind human rater is still planned.
 
 ```bash
+# from backend/
 python -m app.scripts.evaluate_engine fairness --json fairness.json
 python -m app.scripts.evaluate_engine sensitivity --json sensitivity.json
 python -m app.scripts.audit_dataset --dataset v2
+
+python research/build_pairs_v2.py  --engine app --data data/v2 --out data/eval_v2_1/pairs_v2_1.csv
+python research/label_pairs_v2.py  --engine app --data data/v2 --pairs data/eval_v2_1/pairs_v2_1.csv --out data/eval_v2_1/labels_final.csv
+python research/audit_pairs_v2.py  --engine app --data data/v2 --labels data/eval_v2_1/labels_final.csv --out data/eval_v2_1/audit_final.json
+python research/rank_metrics_v2.py --engine app --data data/v2 --labels data/eval_v2_1/labels_final.csv --out data/eval_v2_1/rank_metrics_v2.json
+# judge batches (run inside data/eval_v2_1)
+python ../../research/make_judge_sample.py --engine ../../app --data ../v2 --labels labels_final.csv --per 60
 ```
 
-- **Fairness:** compares results across remote-district, first-generation, low-English, sparse and graduate groups. Context flags are never used in scoring. Result: every group gets 5 results; remote-district candidates have fewer Eligible results (2.84 vs 3.18 on average) and low-English candidates slightly fewer (3.00 vs 3.23). Sparse profiles (0.18 Eligible) and 10th/12th-pass candidates fall below diploma and ITI candidates because fewer listings accept them or because their profiles are thin; these gaps are flagged for review and are not caused by the context flags.
-- **Sensitivity:** shows how results change when each weight changes. Setting a weight to 0 changes the top-5 list most for skills (average overlap 0.54) and location (0.61), then sector (0.74) and education (0.77). Changing any weight by ±50% keeps overlap at 0.84 or higher, so the ranking is stable. Role has no effect because its weight is 0. Every variant still gives all candidates at least 3 results.
+- **Fairness:** compares results across remote-district, first-generation, low-English, sparse and graduate groups. Context flags are never used in scoring. Result: every group gets 5 results. Candidates with an Eligible result: remote-district 82.8% vs 90.9%, first-generation 86.9% vs 91.2%, low-English 85.9% vs 92.8%. All gaps are under the 10-point review limit but are the numbers to watch. Mean Eligible results in the top 5: remote-district 3.55 vs 3.86, low-English 3.71 vs 3.90. Sparse profiles (0.18 Eligible) and 10th/12th-pass candidates (12th: 77.8%) fall below diploma and ITI candidates (both 100%) because fewer listings accept them or because their profiles are thin; these gaps are flagged for review and are not caused by the context flags.
+- **Sensitivity:** shows how results change when each weight changes. Setting a weight to 0 changes the top-5 list most for skills (average overlap 0.54), then sector (0.60), location (0.69) and education (0.84). Changing any weight by ±50% keeps overlap at 0.85 or higher, so the ranking is stable. Role has no effect because its weight is 0. Every variant still gives all candidates at least 3 results.
 - **Pilot (planned):** `[10–20]` real users from the target groups, measuring time to first useful result and whether the reasons were understood. Findings: `[summary]`.
 
-Limitation: all results are on synthetic data built by the project's own generator, so they show consistency and fairness trends, not real-world accuracy.
+Limitation: all results are on synthetic data built by the project's own generator, and the rule labels follow the engine's own rule, so they show consistency and fairness trends, not real-world accuracy.
 
 Notes are in `backend/data/docs/EVALUATION_NOTES.md`.
 
@@ -419,10 +452,11 @@ Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS` and `MATCHING_METHOD=baseline` 
 ## Limitations and Future Work
 
 - All data is synthetic. Real PMIS vacancy data would need an official source or partnership.
+- Evaluation labels follow the engine's own rule. The LLM-judge check covers 300 pairs with one LLM and a 30-pair author spot-check; an independent human rater and the planned pilot are still needed. In v2.1 candidates' sector choices follow their skills, so some gains are by construction.
 - Town coordinates are approximate, so distances are straight-line estimates.
 - Course links are curated per skill where available. Others fall back to search links.
 - Only Hindi has been checked by a native speaker. Marathi and Bengali are machine-translated and need review, and tribal-language support needs community review.
-- Emailed codes need SMTP settings to be sent; without them they are only printed in the server log (demo mode). The code limiter is in memory, so it suits one server only.
+- Emailed codes need SMTP settings to be sent; without them they are only printed in the server log (demo mode).
 - PMIS rules (age, income, duration) can change. Always verify at pminternship.mca.gov.in.
 - Future work: popular-by-state rankings from real usage, soft distance scoring, richer voice support, more regional languages and a larger pilot.
 

@@ -8,7 +8,6 @@ import AuthShell from "../../components/AuthShell";
 export default function PrivacyPage() {
   const tr = useT();
   const router = useRouter();
-  // Return to wherever the user came from (register, consent...); safe fallback for direct visits.
   const goBack = () => {
     let internal = false;
     try { internal = !!document.referrer && new URL(document.referrer).origin === window.location.origin; } catch {}

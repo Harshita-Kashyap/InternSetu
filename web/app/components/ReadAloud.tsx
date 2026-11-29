@@ -6,7 +6,6 @@ import { useT } from "../../i18n/useT";
 
 const VOICE: Record<string, string> = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", bn: "bn-IN" };
 
-/** Reads text aloud with the browser's built-in voices. Hidden when the browser has no speech support. */
 export default function ReadAloud({ text }: { text: string }) {
   const tr = useT();
   const locale = useLocale();

@@ -15,7 +15,6 @@ type Props = {
   busy?: boolean;
 };
 
-/** One internship card, used by Discover and Saved so both look and behave the same. */
 export default function JobCard({ item: j, onCheck, onSave, onRemove, busy }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

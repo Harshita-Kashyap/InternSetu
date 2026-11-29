@@ -8,7 +8,6 @@ import { useTheme, Colors, fonts } from "../theme";
 
 type Props = { options: string[]; selected: string[]; onChange: (v: string[]) => void; single?: boolean; loading?: boolean; placeholder?: string; limit?: number };
 
-/** Searchable chip picker for large backend taxonomies. Selected items always stay visible. */
 export default function TaxPicker({ options, selected, onChange, single, loading, placeholder = "Search…", limit = 24 }: Props) {
   const s = useSetupStyles();
   const { colors } = useTheme();

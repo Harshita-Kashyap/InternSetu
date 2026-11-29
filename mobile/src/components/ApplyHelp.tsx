@@ -7,7 +7,6 @@ import { useTheme } from "../theme";
 let cache: Promise<PmisHandoff> | null = null;
 const load = () => (cache ??= api.pmisHandoff().catch((e) => { cache = null; throw e; }));
 
-/** "Keep these ready before you apply" - collapsible document list next to Apply. Nothing is stored; Aadhaar is never asked for. */
 export default function ApplyHelp() {
   const { colors } = useTheme();
   const { t, lang } = useI18n();

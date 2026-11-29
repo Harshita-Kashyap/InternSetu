@@ -15,14 +15,14 @@ def test_wrong_user_purpose_secret_or_binding_fails():
     assert not verify_code(S, 8, "hash-a", "password-reset", c, now=1000)
     assert not verify_code(S, 7, "hash-a", "delete-account", c, now=1000)
     assert not verify_code("y" * 40, 7, "hash-a", "password-reset", c, now=1000)
-    assert not verify_code(S, 7, "hash-CHANGED", "password-reset", c, now=1000)   # single use: password changed
+    assert not verify_code(S, 7, "hash-CHANGED", "password-reset", c, now=1000)
 
 
 def test_expiry_between_five_and_ten_minutes():
     t = 10 * SLOT_SECONDS
     c = make_code(S, 7, "h", "p", now=t)
-    assert verify_code(S, 7, "h", "p", c, now=t + SLOT_SECONDS)           # next slot: still valid
-    assert not verify_code(S, 7, "h", "p", c, now=t + 2 * SLOT_SECONDS)   # two slots later: expired
+    assert verify_code(S, 7, "h", "p", c, now=t + SLOT_SECONDS)
+    assert not verify_code(S, 7, "h", "p", c, now=t + 2 * SLOT_SECONDS)
 
 
 def test_garbage_codes_rejected():
@@ -35,7 +35,7 @@ def test_limiter_locks_and_resend_gap():
     for i in range(3):
         assert not lim.locked("k", now=i)
         lim.wrong("k", now=i)
-    assert lim.locked("k", now=5) and not lim.locked("k", now=500)         # window passes
+    assert lim.locked("k", now=5) and not lim.locked("k", now=500)
     assert lim.can_send("k", now=0)
     lim.sent("k", now=0)
     assert not lim.can_send("k", now=30) and lim.can_send("k", now=61)

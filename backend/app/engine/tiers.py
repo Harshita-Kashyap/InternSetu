@@ -10,7 +10,7 @@ sectors, each chosen sector (up to SECTOR_SLOTS) gets at least one slot when any
 from .eligibility.eligibility import check_eligibility
 
 MAX_MISSING = 2
-MIN_RESULTS = 3          # cold start: a person with few or no skills still gets this many options
+MIN_RESULTS = 3
 COLD_START_MAX_MISSING = 99
 SECTOR_SLOTS = 3
 
@@ -41,8 +41,6 @@ def select_tiered(cand, internships, tax, scorer, k, sector_ids=(), max_missing=
         if c:
             cls[iid] = c
     if len(cls) < min(MIN_RESULTS, k):
-        # Cold-start fallback (tracker #21): too few matches, so also offer internships whose education rule is met even
-        # when more skills are missing. Fewest missing skills first; education is still never relaxed.
         for iid, i in internships.items():
             if iid not in cls:
                 c = classify(cand, i, tax, COLD_START_MAX_MISSING)
@@ -63,8 +61,6 @@ def select_tiered(cand, internships, tax, scorer, k, sector_ids=(), max_missing=
         n = cls[i][1]
         if n <= max_missing or not home_state:
             return (0, n, -sc(i), i)
-        # Cold-start picks (3+ skills missing): internships in the person's own state come first (tracker #21),
-        # then fewest missing skills, then score.
         same = getattr(tax, "city_state", {}).get(internships[i].get("location")) == home_state
         return (1, 0 if same else 1, n, -sc(i), i)
 
@@ -75,7 +71,7 @@ def select_tiered(cand, internships, tax, scorer, k, sector_ids=(), max_missing=
     wanted = list(dict.fromkeys(sector_ids))[:SECTOR_SLOTS]
     sector_of = lambda i: internships[i]["sector_id"]            # noqa: E731
 
-    def sole(i):                      # the only chosen item for one of the wanted sectors
+    def sole(i):
         return sector_of(i) in wanted and sum(sector_of(j) == sector_of(i) for j in chosen) == 1
 
     for sid in wanted:

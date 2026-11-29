@@ -22,6 +22,7 @@ import ForgotPasswordScreen from "./src/screens/ForgotPasswordScreen";
 import ConsentScreen from "./src/screens/ConsentScreen";
 import HomeScreen from "./src/screens/HomeScreen";
 import ProfileScreen from "./src/screens/ProfileScreen";
+import EditProfileScreen from "./src/screens/EditProfileScreen";
 import SkillsScreen from "./src/screens/SkillsScreen";
 import PreferencesScreen from "./src/screens/PreferencesScreen";
 import RecommendationsScreen from "./src/screens/RecommendationsScreen";
@@ -39,7 +40,6 @@ function Shell() {
 
   useEffect(() => {
     let mounted = true;
-    // Restore the session: a stored token must still be valid; a confirmed profile opens Discover directly.
     (async () => {
       try {
         if (!(await getToken())) return mounted && setInitial("Login");
@@ -47,7 +47,6 @@ function Shell() {
         const p = await api.getProfile().catch(() => null);
         mounted && setInitial(p?.status === "complete" ? "Home" : "Profile");
       } catch (e: unknown) {
-        // 401 -> token cleared by the client -> Login. Offline -> keep the session.
         mounted && setInitial(e instanceof ApiError && e.status === 0 ? "Home" : "Login");
       }
     })();
@@ -85,6 +84,7 @@ function Shell() {
               <Stack.Screen name="Consent" component={ConsentScreen} />
               <Stack.Screen name="Home" component={HomeScreen} options={{ animation: "fade" }} />
               <Stack.Screen name="Profile" component={ProfileScreen} />
+              <Stack.Screen name="EditProfile" component={EditProfileScreen} />
               <Stack.Screen name="Skills" component={SkillsScreen} />
               <Stack.Screen name="Preferences" component={PreferencesScreen} />
               <Stack.Screen name="Recommendations" component={RecommendationsScreen} options={{ animation: "fade" }} />

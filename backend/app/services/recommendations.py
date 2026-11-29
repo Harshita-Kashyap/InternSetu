@@ -44,7 +44,7 @@ def get_engine(db: Session) -> RecommendationEngine:
     with _lock:
         if _engine is None:
             from app.services.admin import apply_saved_weights
-            apply_saved_weights(db)  # admin-edited scoring weights (REQ: weights must total 100%)
+            apply_saved_weights(db)
             _engine = _build_engine(db)
         if not _engine.tax.skill_name:
             _engine = None
@@ -194,7 +194,7 @@ def browse(db: Session, profile: CandidateProfile | None, *, scope: str, q: str 
             elif scope == "suitable":
                 continue
         rows.append(row)
-    if cand is not None:  # eligible first, best match first
+    if cand is not None:
         rows.sort(key=lambda r: (not r["eligible"], -(r["match_percentage"] or 0), r["internship_id"]))
     return {"total": len(rows), "limit": limit, "offset": offset, "profile_complete": complete,
             "items": rows[offset: offset + limit]}

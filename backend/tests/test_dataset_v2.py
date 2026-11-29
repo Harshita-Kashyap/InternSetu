@@ -39,12 +39,12 @@ def test_rebuild_matches_the_committed_files_for_the_same_seed(tmp_path):
 
 def test_pmis_shaped_mix(report):
     assert 2000 <= report["internships"] <= 3000
-    assert report["low_education_share_%"] >= 50                       # many 10th / 12th / ITI / Diploma roles
+    assert report["low_education_share_%"] >= 50
     assert 4 <= report["oil_gas_share_%"] <= 15 and report["sectors_used"] == 26
     assert set(report["duration_mix"]) == {"6 months", "9 months"}
     assert set(report["mandatory_skill_count"]) <= {"1", "2"} or set(report["mandatory_skill_count"]) <= {1, 2}
     assert report["small_town_share_%"] >= 40
-    assert min(report["facility_share_%"].values()) >= 20             # food / stay / transport exist
+    assert min(report["facility_share_%"].values()) >= 20
 
 
 def test_every_candidate_gets_three_results_in_every_archetype(report):
@@ -57,8 +57,8 @@ def test_candidate_mix_covers_low_skill_and_remote_profiles():
     cands = json.loads((V2 / "internsetu_candidates_v2.json").read_text(encoding="utf-8"))["candidates"]
     flags = [c["context_flags"] for c in cands]
     assert sum(f["remote_district"] for f in flags) >= 50 and sum(f["low_english"] for f in flags) >= 100
-    assert sum(len(c["skills"]) <= 1 for c in cands) >= 30             # sparse profiles for cold-start tests
-    assert sum(bool(c["raw_inputs"]) for c in cands) >= 40             # Hindi / Hinglish raw inputs exist
+    assert sum(len(c["skills"]) <= 1 for c in cands) >= 30
+    assert sum(bool(c["raw_inputs"]) for c in cands) >= 40
 
 
 def test_hinglish_everyday_skills_map_to_the_taxonomy():

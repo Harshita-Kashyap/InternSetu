@@ -82,7 +82,6 @@ def get_skill_gap(user: ConsentedUser, db: DbSession):
     return {"skills": r["skill_gap_summary"]}
 
 
-# ------------------------------------------------------------------ saved internships
 def _find(db, internship_id: str) -> Internship:
     item = db.scalar(select(Internship).where(Internship.external_id == internship_id, Internship.is_active.is_(True)))
     if item is None:

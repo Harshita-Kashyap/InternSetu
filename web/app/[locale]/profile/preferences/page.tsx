@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useT } from "../../../../i18n/useT";
 import { useRouter } from "../../../../i18n/navigation";
 import Header from "../../../components/Header";
-import SelectOther from "../../../components/SelectOther";
+import CityCombobox from "../../../components/CityCombobox";
 import Stepper from "../../../components/Stepper";
 import StepHero from "../../../components/StepHero";
 import Illustration from "../../../components/Illustration";
@@ -62,14 +62,14 @@ export default function PreferencesPage() {
 
   return (
     <main className="profile-page">
-      <Header />
+      <Header setup />
       <section className="profile-container">
         <div className="profile-card preferences-card card-rise">
           <StepHero art="location" eyebrow={tr("STEP 3 OF 3")} title={tr("Where would you like to work?")} text={tr("Location is a preference, not a rule: internships elsewhere can still match, they just score a little lower.")} />
           <Stepper current={3} />
 
           <div className="preferences-form">
-            <SelectOther id="home" label={tr("Where do you live?")} options={cities} value={home} onChange={setHome} placeholder={tr("Type your city or town")} />
+            <CityCombobox id="home" label={tr("Where do you live?")} options={cities} value={home} onChange={setHome} placeholder={tr("Type your city or town")} />
 
             <div className="preference-group">
               <div className="preference-heading">

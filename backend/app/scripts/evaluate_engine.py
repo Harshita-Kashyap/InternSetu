@@ -23,8 +23,8 @@ from app.engine.tiers import MAX_MISSING, select_tiered
 from app.scripts.audit_dataset import load
 
 K = 5
-GAP_SHARE = 0.10        # REVIEW when two groups differ by more than 10 percentage points
-GAP_COUNT = 0.50        # ... or by more than half an eligible internship in the top 5
+GAP_SHARE = 0.10
+GAP_COUNT = 0.50
 
 
 def _run(cands, by_id, tax, weights=None, k=K):
@@ -68,7 +68,7 @@ def fairness(dataset="v2") -> dict:
         for c in cands:
             buckets[key(c)].append(c)
         out["groups"][dim] = {g: _metrics(v, picks) for g, v in sorted(buckets.items())}
-        usable = {g: m for g, m in out["groups"][dim].items() if m["n"] >= 20}      # tiny groups are too noisy to compare
+        usable = {g: m for g, m in out["groups"][dim].items() if m["n"] >= 20}
         if len(usable) >= 2:
             for metric, limit in (("share_at_least_3", GAP_SHARE), ("share_with_eligible", GAP_SHARE), ("mean_eligible_in_top5", GAP_COUNT)):
                 lo = min(usable, key=lambda g: usable[g][metric])
@@ -98,7 +98,7 @@ def sensitivity(dataset="v2") -> dict:
             w = dict(WEIGHTS)
             w[key] = WEIGHTS[key] * f
             total = sum(w.values())
-            w = {k: v / total for k, v in w.items()}           # keep the weights summing to 1
+            w = {k: v / total for k, v in w.items()}
             alt = _run(cands, by_id, tax, w)
             variants[f"{key}:{label}"] = {
                 "mean_top5_overlap": round(mean(_overlap(base[c["candidate_id"]], alt[c["candidate_id"]]) for c in cands), 3),

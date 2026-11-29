@@ -6,7 +6,6 @@ import { useTheme } from "../theme";
 
 const VOICE: Record<string, string> = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", bn: "bn-IN" };
 
-/** Reads the given text aloud in the app language. Tap again to stop. Uses the phone's own voices (works offline if installed). */
 export default function ReadAloudButton({ text, getText }: { text?: string; getText?: () => string }) {
   const { t, lang } = useI18n();
   const { colors } = useTheme();

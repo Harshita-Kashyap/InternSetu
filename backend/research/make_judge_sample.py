@@ -3,7 +3,7 @@ ap=argparse.ArgumentParser();ap.add_argument('--engine',default='.');ap.add_argu
 ap.add_argument('--per',type=int,default=60,help='eligible pairs per label 0-3; controls = per/2 close-match + per/2 ineligible');ap.add_argument('--chunk',type=int,default=50);a=ap.parse_args()
 sys.path.insert(0,a.engine); from engine.taxonomy import Taxonomy
 D=a.data+'/internsetu_%s_v2.json'; J=lambda n,k:json.load(open(D%n,encoding='utf-8'))[k]
-tax=Taxonomy(json.load(open(D%'taxonomy'))); C={c['candidate_id']:c for c in J('candidates','candidates')}; I={i['internship_id']:i for i in J('internships','internships')}
+tax=Taxonomy(json.load(open(D%'taxonomy',encoding='utf-8'))); C={c['candidate_id']:c for c in J('candidates','candidates')}; I={i['internship_id']:i for i in J('internships','internships')}
 L=pd.read_csv(a.labels); rs=1; P=a.per
 e=L[L.eligible]; parts=[e[e.relevance_label==k].sample(P,random_state=rs) for k in range(4)]
 parts.append(L[L.tier_expected=='close_match'].sample(P//2,random_state=rs)); parts.append(L[L.tier_expected=='none'].sample(P//2,random_state=rs))
@@ -19,5 +19,5 @@ def line(r):
       (f"/{tax.field_name.get(i['education_requirements'].get('field_of_study'),'')}" if i['education_requirements'].get('field_of_study') else '')+
       f"; must: {n(tax.skill_name,i['mandatory_skills'])}; nice: {n(tax.skill_name,i['preferred_skills'])}")
 ls=[line(r) for r in S.itertuples()]
-for k in range(0,len(ls),a.chunk): open(f'judge_batch_{k//a.chunk+1:02d}.txt','w').write('\n'.join(ls[k:k+a.chunk]))
+for k in range(0,len(ls),a.chunk): open(f'judge_batch_{k//a.chunk+1:02d}.txt','w',encoding='utf-8').write('\n'.join(ls[k:k+a.chunk]))
 print(len(S))

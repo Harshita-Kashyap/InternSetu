@@ -34,7 +34,7 @@ describe("profile <-> server mapping", () => {
     const p = await loadProfileRemote();
     expect(p.education).toBe("Class 12");
     expect(p.degree).toBe("B.Sc");
-    expect(p.field).toBe("Aerospace");              // free-text 'Other' value is kept
+    expect(p.field).toBe("Aerospace");
     expect(p.skills).toEqual(["Excel", "SQL"]);
     expect(p.location).toBe("Indore");
     expect(p.preferredLocations).toEqual(["Bhopal"]);
@@ -44,7 +44,7 @@ describe("profile <-> server mapping", () => {
     await saveProfileRemote({ education: "Class 12", skills: ["SQL", "Unknown"], domains: ["IT"] });
     const sent = patch.mock.calls[0][0];
     expect(sent.education_level_id).toBe("EDU-12");
-    expect(sent.skill_ids).toEqual(["S2"]);          // unknown names are dropped, not sent
+    expect(sent.skill_ids).toEqual(["S2"]);
     expect(sent.preferred_sector_ids).toEqual(["SEC1"]);
   });
 

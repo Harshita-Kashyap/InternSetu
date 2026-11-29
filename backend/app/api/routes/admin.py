@@ -19,7 +19,6 @@ def stats(admin: AdminUser, db: DbSession):
     return svc.stats(db)
 
 
-# --- scoring weights (percent; must total 100) ---
 class WeightsBody(BaseModel):
     skills: float
     education: float
@@ -51,7 +50,6 @@ def reset_weights(admin: AdminUser, db: DbSession):
     return {"weights": new}
 
 
-# --- taxonomy (names, synonyms / translations) ---
 class TaxCreate(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     parent_id: str | None = None
@@ -86,7 +84,7 @@ def taxonomy_update(entry_id: str, body: TaxUpdate, admin: AdminUser, db: DbSess
 
 
 class ResolveBody(BaseModel):
-    entry_id: str | None = None  # map to this entry (adds the text as a synonym); omit to reject
+    entry_id: str | None = None
 
 
 @router.get("/flagged")
@@ -101,12 +99,11 @@ def flagged_resolve(flag_id: int, body: ResolveBody, admin: AdminUser, db: DbSes
     return out
 
 
-# --- internships ---
 class ImportBody(BaseModel):
     csv_text: str = Field(min_length=1, max_length=5_000_000)
     dry_run: bool = True
     skip_invalid: bool = False
-    is_synthetic: bool = True  # synthetic records must stay labelled as synthetic
+    is_synthetic: bool = True
 
 
 @router.get("/internships")
@@ -121,7 +118,7 @@ def internships_import(body: ImportBody, admin: AdminUser, db: DbSession):
     degree, field_of_study, duration, stipend_inr_per_month, mandatory_skills, preferred_skills (use ; between skills),
     application_url, facilities. Names are matched to the taxonomy (names or synonyms)."""
     out = svc.import_internships_csv(db, body.csv_text, body.dry_run, body.skip_invalid, body.is_synthetic)
-    if not body.dry_run:   # a dry run changes nothing
+    if not body.dry_run:
         audit.record(db, admin, "internships.import", "", {"skip_invalid": body.skip_invalid, "is_synthetic": body.is_synthetic,
                      **{k: v for k, v in out.items() if isinstance(v, int) and not isinstance(v, bool)}})
     return out
@@ -138,13 +135,11 @@ def internship_active(external_id: str, body: ActiveBody, admin: AdminUser, db: 
     return out
 
 
-# --- audit log (who changed what) ---
 @router.get("/audit")
 def audit_log(admin: AdminUser, db: DbSession, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), action: str | None = None):
     return audit.list_entries(db, limit, offset, action)
 
 
-# --- evaluation of skill-matching methods ---
 @router.get("/evaluation")
 def evaluation(admin: AdminUser, db: DbSession, n: int = Query(100, ge=10, le=750),
                methods: str = Query("baseline,tfidf,semantic,hybrid")):

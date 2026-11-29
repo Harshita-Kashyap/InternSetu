@@ -10,7 +10,6 @@ import { api, ApiError } from "../../lib/api";
 import { endSession } from "../../lib/store";
 import { useT } from "../../../i18n/useT";
 
-/** Account settings (#39): download my data, withdraw consent, delete my account. */
 export default function AccountPage() {
   const tr = useT();
   const router = useRouter();

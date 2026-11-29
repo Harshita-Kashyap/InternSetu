@@ -34,7 +34,6 @@ export default function Home() {
       if (r.user.role === "admin") { router.push("/admin"); return; }
       const c = await api.consent().catch(() => ({ has_active_consent: true }));
       if (!c.has_active_consent) { router.push("/consent"); return; }
-      // completed profiles go straight to the discovery home; setup only when still a draft
       const prof = await api.getProfile().catch(() => null);
       router.push(prof?.status === "complete" ? "/home" : "/profile");
     } catch (e) {

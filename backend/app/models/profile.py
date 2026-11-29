@@ -7,7 +7,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 from app.core.utils import utcnow
 
-# kinds of taxonomy links on a profile
 LINK_KINDS = ("skill", "interest", "preferred_role", "preferred_sector", "preferred_location", "language")
 
 
@@ -20,7 +19,7 @@ class CandidateProfile(Base):
     user_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), unique=True, index=True, nullable=True
     )
-    external_id: Mapped[str | None] = mapped_column(String(30), unique=True, index=True, nullable=True)  # CAND-000001
+    external_id: Mapped[str | None] = mapped_column(String(30), unique=True, index=True, nullable=True)
     is_synthetic: Mapped[bool] = mapped_column(default=False, server_default=sa.false(), nullable=False)
     status: Mapped[str] = mapped_column(String(10), default="draft", server_default="draft", nullable=False)
 
@@ -29,7 +28,6 @@ class CandidateProfile(Base):
     field_of_study_id: Mapped[str | None] = mapped_column(ForeignKey("taxonomy_entries.id"), nullable=True)
 
     home_location_id: Mapped[str | None] = mapped_column(ForeignKey("taxonomy_entries.id"), nullable=True)
-    # Free text for values not in the taxonomy ("Other"). Display/contact only; the engine uses the *_id columns.
     degree_other: Mapped[str | None] = mapped_column(String(120), nullable=True)
     field_of_study_other: Mapped[str | None] = mapped_column(String(120), nullable=True)
     home_location_other: Mapped[str | None] = mapped_column(String(120), nullable=True)

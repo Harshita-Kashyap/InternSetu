@@ -3,9 +3,6 @@
 Only meaningful for eligible pairs. Rules follow the handover (section 3E).
 """
 
-# PMIS pays a fixed stipend and fixed 6/9-month duration, so "preference" (stipend/duration) no longer scores.
-# Role is not asked in the apps (#38), so it carries no weight: its 10 points moved to skills (+5) and industry (+5).
-# Keep the "role" key at 0 so it can be switched back on after the pilot. (Older defaults: 30/20/20/20/10/0, 30/25/20/15/5/5.)
 WEIGHTS = {"skills": 0.35, "education": 0.20, "location": 0.20,
            "interest_sector": 0.25, "role": 0.0, "preference": 0.0}
 

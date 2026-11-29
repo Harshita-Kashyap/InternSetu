@@ -5,7 +5,6 @@ import MicButton from "./MicButton";
 
 const OTHER = "__other__";
 
-/** Dropdown of canonical options plus "Other" with a free-text box. An existing value that is not listed is kept (shown under Other). */
 export default function SelectOther({ id, label, options, value, onChange, placeholder }: {
   id: string; label: string; options: string[]; value: string; onChange: (v: string) => void; placeholder?: string;
 }) {

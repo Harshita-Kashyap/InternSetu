@@ -7,10 +7,10 @@ from ..matching.scoring import score_pair
 from ..tiers import MAX_MISSING
 from .reasons import RANK, make, render_all
 
-LOW_MATCH_THRESHOLD = 30.0     # match_percentage below this is tagged "Low match" (still shown, never hidden)
+LOW_MATCH_THRESHOLD = 30.0
 LOW_MATCH_TAG = "Low match"
-MAX_REASONS = 3        # tracker #29: at most 3 reasons ...
-MAX_IMPROVE = 1        # ... and 1 "what to improve" item
+MAX_REASONS = 3
+MAX_IMPROVE = 1
 
 
 def _cap(why, cons):
@@ -64,7 +64,6 @@ def explain(cand, intern, tax, near=False):
         why.append(make("EDU_OK_SAME_FIELD" if same_field else "EDU_OK_OTHER_FIELD", level=level))
         if not same_field:
             cons.append(make("FIELD_DIFFERS"))
-    # Role is not asked or scored (#38), so no role reason is shown.
     if r["interest_sector_score"] == 1.0:
         why.append(make("SECTOR_MATCH", sector=tax.sector_name.get(intern["sector_id"])))
     else:
@@ -77,7 +76,7 @@ def explain(cand, intern, tax, near=False):
         cons.insert(0, make("LOW_MATCH", pct=r["match_percentage"], limit=LOW_MATCH_THRESHOLD))
     if near:
         miss = _names(r["missing_mandatory_ids"], tax)
-        if len(miss) > MAX_MISSING:      # cold start (#21): many skills missing, so call it a starting point
+        if len(miss) > MAX_MISSING:
             cons.insert(0, make("STARTER", n=len(miss), names=", ".join(miss[:3]) + (" ..." if len(miss) > 3 else "")))
         else:
             cons.insert(0, make("CLOSE_MATCH", n=len(miss), names=", ".join(miss)))

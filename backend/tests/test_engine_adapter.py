@@ -64,7 +64,7 @@ def test_enriched_recommendation_has_what_the_apps_need():
     item = ea.enrich(res["recommendations"][0], _A, n, "https://portal.example/")
     assert item["apply_url"] == "https://portal.example/" and item["is_demo_data"] is True
     assert item["sector_name"] and item["role_name"] and item["location_name"]
-    assert item["skill_gap"]["missing_mandatory_ids"] == []          # eligible => nothing mandatory missing
+    assert item["skill_gap"]["missing_mandatory_ids"] == []
     assert len(item["skill_gap"]["missing_preferred_ids"]) == len(item["skill_gap"]["missing_preferred"])
 
 

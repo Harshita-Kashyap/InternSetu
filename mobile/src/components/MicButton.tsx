@@ -3,14 +3,11 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import { useI18n } from "../i18n";
 import { useTheme } from "../theme";
 
-// expo-speech-recognition is a native module: it exists in a development/production build but NOT in Expo Go.
-// If it is missing the button simply does not appear.
 let Mod: any = null;
 try { Mod = require("expo-speech-recognition").ExpoSpeechRecognitionModule; } catch { Mod = null; }
 
 const VOICE: Record<string, string> = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", bn: "bn-IN" };
 
-/** Speak instead of typing: puts what was heard into the text box. */
 export default function MicButton({ onText }: { onText: (text: string) => void }) {
   const { t, lang } = useI18n();
   const { colors } = useTheme();

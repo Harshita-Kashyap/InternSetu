@@ -7,7 +7,6 @@ import { useT } from "../../i18n/useT";
 const VOICE: Record<string, string> = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", bn: "bn-IN" };
 type Rec = { lang: string; interimResults: boolean; onresult: ((e: any) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; start: () => void; stop: () => void };
 
-/** Microphone button: speak instead of typing. Hidden when the browser has no speech recognition (e.g. some Firefox / iOS versions). */
 export default function MicButton({ onText }: { onText: (text: string) => void }) {
   const tr = useT();
   const locale = useLocale();

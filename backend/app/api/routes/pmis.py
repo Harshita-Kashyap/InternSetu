@@ -27,7 +27,7 @@ def precheck(body: PrecheckIn):
     return pmis_rules.precheck(body.model_dump())
 
 
-_DOC_BN = {  # Bengali (machine-translated, not reviewed)
+_DOC_BN = {
     "aadhaar": "আধার কার্ড (তৈরি রাখুন; InternSetu এটি কখনও চায় না, রাখেও না)",
     "mobile": "OTP আসতে পারে এমন মোবাইল নম্বর",
     "marksheets": "আপনার সর্বোচ্চ যোগ্যতার মার্কশিট ও সার্টিফিকেট (১০ম, ১২শ, ITI, ডিপ্লোমা বা ডিগ্রি)",

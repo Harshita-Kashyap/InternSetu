@@ -22,7 +22,7 @@ describe("ChipPicker", () => {
     render(<Picker />);
     expect(screen.getAllByRole("button", { name: /Skill \d+$/ }).filter((b) => b.hasAttribute("aria-pressed"))).toHaveLength(12);
     await user.type(screen.getByRole("searchbox"), "Skill 2");
-    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(2);   // Skill 2 and Skill 20
+    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(2);
     await user.click(screen.getByRole("button", { name: "+ Skill 20" }));
     expect(screen.getByText(/1 selected/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Remove Skill 20" }));

@@ -53,7 +53,7 @@ def test_normalize_exact_fuzzy_and_flagged(loaded_client):
     with loaded_client.db_factory() as db:
         rows = list(db.scalars(select(FlaggedValue)))
         assert len(rows) == 1 and rows[0].status == "pending"
-    _norm(loaded_client, token, "Underwater  Basket Weaving")  # same text again -> not duplicated
+    _norm(loaded_client, token, "Underwater  Basket Weaving")
     with loaded_client.db_factory() as db:
         assert len(list(db.scalars(select(FlaggedValue)))) == 1
 

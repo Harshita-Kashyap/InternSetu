@@ -32,7 +32,6 @@ export default function LoginScreen({ navigation }: Props) {
       setLang(r.user.preferred_language as Lang, false);
       const c = await api.consent().catch(() => ({ has_active_consent: true }));
       if (!c.has_active_consent) { navigation.reset({ index: 0, routes: [{ name: "Consent" }] }); return; }
-      // a confirmed profile goes straight to Discover; setup only while it is still a draft
       const prof = await api.getProfile().catch(() => null);
       navigation.reset({ index: 0, routes: [{ name: prof?.status === "complete" ? "Home" : "Profile" }] });
     } catch (e) {

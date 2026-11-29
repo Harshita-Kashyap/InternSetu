@@ -1,5 +1,4 @@
 import { clearRecsCache } from "./offlineCache";
-// Typed API client for InternSetu (Next.js). Env: NEXT_PUBLIC_API_URL=http://localhost:8000
 const BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000") + "/api/v1";
 const TOKEN_KEY = "internsetu_token";
 
@@ -51,12 +50,9 @@ export type InternshipDetail = {
 export type AdminJson = Record<string, any>;
 export type AdminTaxEntry = { id: string; type: string; name: string; is_active: boolean; synonyms: string[] };
 
-/** UI languages. bn has full text; te/ta/gu exist on the server but fall back to English until translated. */
 export type Lang = "en" | "hi" | "mr" | "bn" | "te" | "ta" | "gu";
-/** A label object like {en, hi, mr}: the chosen language, else English. */
 export const pickLabel = (l: Record<string, string>, lang: string) => l[lang] || l.en;
 
-/** Server texts such as PMIS notes exist in en/hi/mr only; other languages show English. */
 export const L3_LANG = (l: string): "en" | "hi" | "mr" | "bn" => (l === "hi" || l === "mr" || l === "bn" ? l : "en");
 
 export type AuditItem = { id: number; admin_email: string | null; action: string; target: string; details: Record<string, unknown>; created_at: string };
@@ -70,7 +66,6 @@ export const getToken = () => (typeof window === "undefined" ? null : localStora
 export const setToken = (t: string) => localStorage.setItem(TOKEN_KEY, t);
 export const clearToken = () => { localStorage.removeItem(TOKEN_KEY); clearRecsCache(); };
 
-/** Seconds until a login token expires (0 if it cannot be read). */
 export function tokenSecondsLeft(token: string | null, now = Date.now()): number {
   try {
     const exp = JSON.parse(atob((token || "").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp;
@@ -78,8 +73,6 @@ export function tokenSecondsLeft(token: string | null, now = Date.now()): number
   } catch { return 0; }
 }
 
-// Sliding session: while the person keeps using the app, swap the token for a fresh one once less than 20 minutes remain.
-// The server refuses this once the login session is older than 14 days. Failures are ignored: the real request then reports them.
 const REFRESH_WHEN_LEFT = 20 * 60;
 let refreshing: Promise<void> | null = null;
 async function maybeRefresh(): Promise<void> {
@@ -90,7 +83,7 @@ async function maybeRefresh(): Promise<void> {
     try {
       const res = await fetch(BASE + "/auth/refresh", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` } });
       if (res.ok) { const body = await res.json(); if (body?.access_token) setToken(body.access_token); }
-    } catch { /* offline: try again on the next call */ }
+    } catch {}
     finally { refreshing = null; }
   })();
   await refreshing;
@@ -102,11 +95,10 @@ async function req<T>(path: string, init: RequestInit = {}, auth = true): Promis
   const token = getToken();
   if (auth && token) headers.Authorization = `Bearer ${token}`;
   let res: Response | undefined;
-  // Reads (GET) are retried twice on a network failure (weak signal); writes are never retried, so nothing is saved twice.
   const tries = (init.method ?? "GET").toUpperCase() === "GET" ? 3 : 1;
   for (let i = 0; i < tries && !res; i++) {
     if (i > 0) await new Promise((r) => setTimeout(r, i * 1200));
-    try { res = await fetch(BASE + path, { ...init, headers: { ...headers, ...(init.headers as object) } }); } catch { /* try again */ }
+    try { res = await fetch(BASE + path, { ...init, headers: { ...headers, ...(init.headers as object) } }); } catch {}
   }
   if (!res) throw new ApiError(0, "network", "Cannot reach the server. Check your connection.");
   if (res.status === 204) return undefined as T;
@@ -130,13 +122,11 @@ export const api = {
   },
   logout: () => clearToken(),
   activities: () => req<{ activities: Activity[] }>("/taxonomy/activities", {}, false).then((r) => r.activities),
-  // ---- PMIS pre-check (public, stateless: nothing is stored) ----
   pmisHandoff: () => req<PmisHandoff>("/pmis/handoff", {}, false),
   pmisRules: () => req<PmisRules>("/pmis/rules", {}, false),
   pmisPrecheck: (a: PmisAnswers) => req<PmisPrecheck>("/pmis/precheck", { method: "POST", ...json(a) }, false),
   forgotPassword: (identifier: string) => req<{ message: string }>("/auth/forgot-password", { method: "POST", ...json({ identifier }) }, false),
   resetPassword: (identifier: string, code: string, new_password: string) => req<{ message: string }>("/auth/reset-password", { method: "POST", ...json({ identifier, code, new_password }) }, false),
-  // ---- admin (role = admin) ----
   adminPing: () => req<{ status: string; admin: string }>("/admin/ping"),
   adminStats: () => req<AdminJson>("/admin/stats"),
   adminWeights: () => req<{ weights: Record<string, number>; defaults: Record<string, number> }>("/admin/weights"),

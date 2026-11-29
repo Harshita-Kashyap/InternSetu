@@ -3,7 +3,6 @@ import { AccessibilityInfo, Animated, Easing } from "react-native";
 import { SvgXml } from "react-native-svg";
 import { ART, ArtName } from "../illustrations";
 
-/** Decorative 3D-style illustration with a soft floating motion (skipped when the phone's "reduce motion" is on). Screen readers skip it. */
 export default function Illustration({ name, width = 200 }: { name: ArtName; width?: number }) {
   const y = useRef(new Animated.Value(0)).current;
   useEffect(() => {

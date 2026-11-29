@@ -1,4 +1,3 @@
-/** What the education step should ask, based on the education level the person chose. */
 export type EduMode = { degree: boolean; field: boolean; degreeRequired: boolean; fieldRequired: boolean; school: boolean };
 
 export function eduMode(levelId?: string): EduMode {

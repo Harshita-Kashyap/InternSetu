@@ -15,7 +15,6 @@ import { useTheme, Colors, fonts } from "../theme";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Account">;
 
-/** Account settings (#39): download my data, withdraw consent, delete my account. */
 export default function AccountScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

@@ -9,7 +9,6 @@ import ApplyHelp from "./ApplyHelp";
 import { api, ApiError, InternshipDetail } from "../lib/api";
 import { useT } from "../../i18n/useT";
 
-/** "Check match": eligibility (hard rules) and match score (0-100) are shown as two separate things. */
 export default function MatchModal({ id, onClose }: { id: string; onClose: () => void }) {
   const tr = useT();
   const locale = useLocale();

@@ -5,7 +5,6 @@ export const ACTION_TEXT: Record<string, string> = {
   "flagged.resolve": "Unknown value resolved", "internships.import": "Internships imported", "internship.active": "Internship switched on or off",
 };
 
-/** One short line that says what changed (for weights: only the numbers that moved). */
 export function describeAudit(a: Pick<AuditItem, "action" | "details">, tr: (s: string) => string): string {
   const d = a.details as Record<string, unknown>;
   if (a.action.startsWith("weights.")) {

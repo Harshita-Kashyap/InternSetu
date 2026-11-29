@@ -16,20 +16,10 @@ export default function AuthShell({ children, visual = true, scroll = false }: {
             <li><b className="av-dot" />{tr("Matches explained in plain words")}</li>
             <li><b className="av-dot" />{tr("Apply on the official PMIS portal")}</li>
           </ul>
-          <div className="av-steps">
-            <div className="av-steps-title">{tr("How it works")}</div>
-            <ol>
-              <li><span>1</span>{tr("Create your simple profile")}</li>
-              <li><span>2</span>{tr("See matches with reasons")}</li>
-              <li><span>3</span>{tr("Apply on the official portal")}</li>
-            </ol>
-          </div>
-          <div className="av-badges"><span>🆓 {tr("Free")}</span><span>🔒 {tr("Private and secure")}</span><span>🌐 EN · हिं · मरा · বাং</span></div>
           <p className="av-note">{tr("Free to use. We never store your Aadhaar.")}</p>
         </div>
       </aside>}
       <section className="auth-main">
-        {visual && <div className="auth-strip"><b>InternSetu</b><span>{tr("Find internships you are eligible for.")}</span></div>}
         <div className="auth-tools"><ThemeToggle /><LanguageSwitcher /></div>
         {children}
       </section>

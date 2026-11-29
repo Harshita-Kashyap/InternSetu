@@ -5,15 +5,15 @@ How it works (plain words):
 * It is also tied to the user's current password hash, so it stops working the moment the password changes (single use).
 * A code is accepted in the current and the previous time slot, so it lives 5-10 minutes.
 * Wrong guesses are counted per account (OtpLimiter); resending is rate-limited.
-Pure Python, no framework imports, so it can be tested on its own. Limits are stored in the database (rate_events), so they survive restarts and work with many servers.
+Pure Python, no framework imports, so it can be tested on its own. The limiter is in memory (one server process);
+move it to Redis/DB when more than one server runs (tracker #32).
 """
 import hashlib
 import hmac
 import time
+from collections import defaultdict, deque
 
-from app.core import event_store
-
-SLOT_SECONDS = 300          # one time slot = 5 minutes
+SLOT_SECONDS = 300
 CODE_DIGITS = 6
 
 
@@ -38,44 +38,67 @@ def verify_code(secret: str, user_id: int, binding: str, purpose: str, code: str
         return False
     slot = _slot(now)
     ok = False
-    for s in (slot, slot - 1):                      # no early exit: same work whatever the result
+    for s in (slot, slot - 1):
         ok |= hmac.compare_digest(_code_for(secret, user_id, binding, purpose, s), code)
     return ok
 
 
 class OtpLimiter:
-    """Max wrong guesses per key in a window, plus a minimum gap between sends. Stored in the database."""
+    """Max wrong guesses per key in a window, plus a minimum gap between sends."""
 
     def __init__(self, max_wrong: int = 5, window_s: int = 900, resend_gap_s: int = 60) -> None:
         self.max_wrong, self.window_s, self.resend_gap_s = max_wrong, window_s, resend_gap_s
+        self._wrong: dict[str, deque] = defaultdict(deque)
+        self._sent: dict[str, float] = {}
+
+    def _recent(self, key: str, now: float):
+        q = self._wrong[key]
+        while q and now - q[0] > self.window_s:
+            q.popleft()
+        return q
 
     def locked(self, key: str, now: float | None = None) -> bool:
-        return event_store.count("otp_wrong", key, self.window_s, now) >= self.max_wrong
+        now = time.monotonic() if now is None else now
+        return len(self._recent(key, now)) >= self.max_wrong
 
     def wrong(self, key: str, now: float | None = None) -> None:
-        event_store.add("otp_wrong", key, now)
+        now = time.monotonic() if now is None else now
+        self._recent(key, now).append(now)
 
     def can_send(self, key: str, now: float | None = None) -> bool:
-        last = event_store.last("otp_sent", key)
-        t = time.time() if now is None else now
-        return last is None or t - last >= self.resend_gap_s
+        now = time.monotonic() if now is None else now
+        last = self._sent.get(key)
+        return last is None or now - last >= self.resend_gap_s
 
     def sent(self, key: str, now: float | None = None) -> None:
-        event_store.add("otp_sent", key, now)
+        self._sent[key] = time.monotonic() if now is None else now
 
     def clear(self, key: str | None = None) -> None:
-        event_store.clear("otp_wrong", key); event_store.clear("otp_sent", key)
+        if key is None:
+            self._wrong.clear(); self._sent.clear()
+        else:
+            self._wrong.pop(key, None); self._sent.pop(key, None)
 
 
 class UsedCodes:
-    """Remembers accepted codes so a login/delete code works only once (stored in the database)."""
+    """Remembers codes that were already accepted, so a login/delete code works only once (in memory, like the limiter)."""
+
+    def __init__(self) -> None:
+        self._used: dict[str, float] = {}
 
     def use(self, user_id: int, purpose: str, code: str, now: float | None = None) -> bool:
         """True the first time this code is presented, False afterwards."""
-        return event_store.add_once("code_used", f"{purpose}|{user_id}|{code.strip()}", 3 * SLOT_SECONDS)
+        now = time.time() if now is None else now
+        for k in [k for k, t in self._used.items() if now - t > 3 * SLOT_SECONDS]:
+            del self._used[k]
+        key = f"{purpose}|{user_id}|{code.strip()}"
+        if key in self._used:
+            return False
+        self._used[key] = now
+        return True
 
     def clear(self) -> None:
-        event_store.clear("code_used")
+        self._used.clear()
 
 
 otp_limiter = OtpLimiter()

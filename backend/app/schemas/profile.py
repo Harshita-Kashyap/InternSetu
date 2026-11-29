@@ -17,7 +17,7 @@ class ProfileUpdate(BaseModel):
     degree_id: str | None = None
     field_of_study_id: str | None = None
     skill_ids: list[str] | None = Field(None, max_length=80)
-    interest_ids: list[str] | None = Field(None, exclude=True)   # retired: accepted from old apps, ignored, never stored or returned
+    interest_ids: list[str] | None = Field(None, exclude=True)
     preferred_role_ids: list[str] | None = Field(None, max_length=30)
     preferred_sector_ids: list[str] | None = Field(None, max_length=30)
     home_location_id: str | None = None
@@ -27,7 +27,7 @@ class ProfileUpdate(BaseModel):
     preferred_location_ids: list[str] | None = Field(None, max_length=30)
     willing_to_relocate: bool | None = None
     willing_to_travel: bool | None = None
-    duration_preference: str | None = None  # e.g. "2 months" (GET /taxonomy/durations)
+    duration_preference: str | None = None
     stipend_expectation: int | None = Field(None, ge=0, le=1_000_000)
 
     @field_validator("duration_preference")
@@ -57,7 +57,7 @@ class ProfileUpdate(BaseModel):
 
 
 class ProfileResponse(BaseModel):
-    status: str                    # draft | complete
+    status: str
     missing_fields: list[str]
     education_level_id: str | None
     degree_id: str | None

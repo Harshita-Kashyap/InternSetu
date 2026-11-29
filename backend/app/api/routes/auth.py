@@ -76,7 +76,7 @@ def register(payload: RegisterRequest, db: DbSession):
         full_name=payload.full_name,
         email=payload.email,
         password_hash=hash_password(payload.password),
-        role=ROLE_CANDIDATE,  # never taken from the request
+        role=ROLE_CANDIDATE,
         preferred_language=payload.preferred_language,
     )
     db.add(user)
@@ -126,14 +126,12 @@ def change_password(payload: ChangePasswordRequest, user: CurrentUser, db: DbSes
     return MessageResponse(message="Password changed.")
 
 
-# --- Password reset with a 6-digit code sent by email (no database table; see app/core/otp.py) ---
 RESET_PURPOSE = "password-reset"
 _SAME_ANSWER = "If an account exists for that email, a code has been sent."
 
 
 @router.post("/forgot-password", response_model=MessageResponse, status_code=status.HTTP_202_ACCEPTED)
 def forgot_password(payload: ForgotPasswordRequest, db: DbSession):
-    # Same answer whatever happens, so nobody can use this to find out which emails have accounts.
     parsed = _parse_identifier(payload.identifier)
     if parsed and parsed[0] == "email":
         user = db.scalar(select(User).where(User.email == parsed[1]))
@@ -159,12 +157,11 @@ def reset_password(payload: ResetPasswordRequest, db: DbSession):
     if not user or not user.is_active or not verify_code(settings.secret_key, user.id, user.password_hash, RESET_PURPOSE, payload.code):
         otp_limiter.wrong(key)
         raise bad
-    user.password_hash = hash_password(payload.new_password)     # also makes this code useless (single use)
+    user.password_hash = hash_password(payload.new_password)
     db.commit()
     otp_limiter.clear(key)
     login_limiter.reset(f"{parsed[0]}:{parsed[1]}")
     return MessageResponse(message="Password changed. You can log in now.")
-
 
 
 @router.post("/refresh", response_model=TokenResponse)

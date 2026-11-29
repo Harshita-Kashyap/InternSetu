@@ -14,7 +14,6 @@ type Props = NativeStackScreenProps<RootStackParamList, "PmisCheck">;
 type Yes = "yes" | "no" | "unsure";
 type Key = "income" | "family_govt_job" | "excluded_qualification" | "govt_apprenticeship" | "employed_full_time";
 
-/** "Can I apply to PMIS?" One question per screen. Calls the public, stateless POST /pmis/precheck; nothing is stored. */
 export default function PmisCheckScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

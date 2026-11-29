@@ -29,15 +29,15 @@ describe("skill umbrella cards (mobile)", () => {
   it("folds long categories, can show all, counts picks and lists them in a tray", async () => {
     const seen: string[][] = [];
     await render(<Harness onChange={(v) => seen.push(v)} />);
-    expect(screen.queryByText("Lang 12")).toBeNull();                 // only the first 8 of 15 are shown
+    expect(screen.queryByText("Lang 12")).toBeNull();
     await fireEvent.press(screen.getByText("Show all (+7)"));
     expect(screen.getByText("Lang 12")).toBeTruthy();
     await fireEvent.press(screen.getByText("Lang 12"));
     expect(seen.at(-1)).toEqual(["Lang 12"]);
-    expect(screen.getByText("1/15")).toBeTruthy();                      // card badge
-    expect(screen.getByText("1 selected")).toBeTruthy();                // tray heading
+    expect(screen.getByText("1/15")).toBeTruthy();
+    expect(screen.getByText("1 selected")).toBeTruthy();
     await fireEvent.press(screen.getByText("Show fewer"));
-    expect(screen.getAllByText("Lang 12").length).toBeGreaterThan(0);   // a chosen skill stays visible when folded
+    expect(screen.getAllByText("Lang 12").length).toBeGreaterThan(0);
   });
 
   it("search opens matching cards, and Clear all empties the selection", async () => {

@@ -1,6 +1,5 @@
 import Svg, { Path } from "react-native-svg";
 
-/** Standard bookmark icon: outline when not saved, filled when saved. Decorative (the button carries the label). */
 export default function BookmarkIcon({ filled = false, color = "#256b73", size = 20 }: { filled?: boolean; color?: string; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

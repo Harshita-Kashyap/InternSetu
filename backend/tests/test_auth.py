@@ -79,7 +79,6 @@ def test_login_lockout_after_five_failures(client):
         assert client.post(f"{API}/auth/login", json=bad).status_code == 401
     r = client.post(f"{API}/auth/login", json=bad)
     assert r.status_code == 429 and r.json()["error"]["code"] == "too_many_attempts"
-    # even the right password is blocked while locked
     ok = client.post(f"{API}/auth/login", json={"identifier": "asha@example.com", "password": "Secret123"})
     assert ok.status_code == 429
 
@@ -129,7 +128,6 @@ def test_password_reset_with_emailed_code(client, monkeypatch):
     assert r.status_code == 202 and len(sent) == 1
     import re
     code = re.search(r"\b\d{6}\b", sent[0][1]).group(0)
-    # an unknown email gets the same answer and no mail
     r2 = client.post(f"{API}/auth/forgot-password", json={"identifier": "nobody@example.com"})
     assert r2.status_code == 202 and r2.json() == r.json() and len(sent) == 1
     bad = client.post(f"{API}/auth/reset-password", json={"identifier": "asha@example.com", "code": "000000" if code != "000000" else "111111", "new_password": "NewPass123"})
@@ -137,7 +135,6 @@ def test_password_reset_with_emailed_code(client, monkeypatch):
     ok = client.post(f"{API}/auth/reset-password", json={"identifier": "asha@example.com", "code": code, "new_password": "NewPass123"})
     assert ok.status_code == 200
     assert client.post(f"{API}/auth/login", json={"identifier": "asha@example.com", "password": "NewPass123"}).status_code == 200
-    # single use: the same code no longer works
     again = client.post(f"{API}/auth/reset-password", json={"identifier": "asha@example.com", "code": code, "new_password": "Another123"})
     assert again.status_code == 400
 
@@ -178,18 +175,15 @@ def _capture_mail(monkeypatch):
     return sent, lambda: re.search(r"\b\d{6}\b", sent[-1][1]).group(0)
 
 
-
-
 def test_delete_account_with_emailed_code(client, monkeypatch):
     sent, last = _capture_mail(monkeypatch)
     token = register(client).json()["access_token"]
     h = auth_header(token)
-    assert client.request("DELETE", f"{API}/me", headers=h, json={}).status_code == 422                       # no proof at all
-    assert client.request("DELETE", f"{API}/me", headers=h, json={"code": "000000"}).status_code == 400        # no code requested yet
+    assert client.request("DELETE", f"{API}/me", headers=h, json={}).status_code == 422
+    assert client.request("DELETE", f"{API}/me", headers=h, json={"code": "000000"}).status_code == 400
     assert client.post(f"{API}/me/delete-code", headers=h).status_code == 202 and len(sent) == 1
-    assert client.post(f"{API}/me/delete-code", headers=h).status_code == 429                        # resend gap
+    assert client.post(f"{API}/me/delete-code", headers=h).status_code == 429
     code = last()
-    # a login code is not a delete code
     assert client.request("DELETE", f"{API}/me", headers=h, json={"code": "999999" if code != "999999" else "888888"}).status_code == 400
     ok = client.request("DELETE", f"{API}/me", headers=h, json={"code": code})
     assert ok.status_code == 200
@@ -199,16 +193,15 @@ def test_delete_account_with_emailed_code(client, monkeypatch):
 def test_register_needs_password_and_valid_code(client, monkeypatch):
     sent, last = _capture_mail(monkeypatch)
     body = {"full_name": "Ravi Kumar", "email": "ravi@example.com", "consent": True}
-    assert client.post(f"{API}/auth/register", json={**body, "code": "123456"}).status_code == 422        # no password
-    assert client.post(f"{API}/auth/register", json={**body, "password": "Secret123"}).status_code == 422  # no code
-    assert client.post(f"{API}/auth/register", json={**body, "password": "Secret123", "code": "123456"}).status_code == 400  # code never sent
+    assert client.post(f"{API}/auth/register", json={**body, "code": "123456"}).status_code == 422
+    assert client.post(f"{API}/auth/register", json={**body, "password": "Secret123"}).status_code == 422
+    assert client.post(f"{API}/auth/register", json={**body, "password": "Secret123", "code": "123456"}).status_code == 400
     r = client.post(f"{API}/auth/register-code", json={"email": "ravi@example.com"})
     assert r.status_code == 202 and len(sent) == 1
-    assert client.post(f"{API}/auth/register-code", json={"email": "ravi@example.com"}).status_code == 429   # resend gap
+    assert client.post(f"{API}/auth/register-code", json={"email": "ravi@example.com"}).status_code == 429
     code = last()
     ok = client.post(f"{API}/auth/register", json={**body, "password": "Secret123", "code": code})
     assert ok.status_code == 201 and ok.json()["access_token"]
-    # the same code cannot create a second account, and the email is now taken
     assert client.post(f"{API}/auth/register-code", json={"email": "ravi@example.com"}).status_code == 409
     assert client.post(f"{API}/auth/login", json={"identifier": "ravi@example.com", "password": "Secret123"}).status_code == 200
 
@@ -218,7 +211,7 @@ def test_register_code_is_for_one_email_and_locks(client, monkeypatch):
     client.post(f"{API}/auth/register-code", json={"email": "a1@example.com"})
     code = last()
     other = {"full_name": "Other Person", "email": "b2@example.com", "password": "Secret123", "consent": True, "code": code}
-    assert client.post(f"{API}/auth/register", json=other).status_code == 400      # a code works only for its own email
+    assert client.post(f"{API}/auth/register", json=other).status_code == 400
     for _ in range(4):
         client.post(f"{API}/auth/register", json=other)
-    assert client.post(f"{API}/auth/register", json=other).status_code == 429       # 5 wrong tries lock that email
+    assert client.post(f"{API}/auth/register", json=other).status_code == 429

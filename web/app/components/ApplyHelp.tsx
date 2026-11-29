@@ -8,7 +8,6 @@ import { useT } from "../../i18n/useT";
 let cache: Promise<PmisHandoff> | null = null;
 const load = () => (cache ??= api.pmisHandoff().catch((e) => { cache = null; throw e; }));
 
-/** Small "Documents to keep ready" list shown next to every Apply button. Nothing is stored; Aadhaar is never asked for. */
 export default function ApplyHelp() {
   const tr = useT();
   const lang = L3_LANG(useLocale());

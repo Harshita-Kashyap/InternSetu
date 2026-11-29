@@ -40,7 +40,6 @@ class _VectorScorer:
     MAX_CACHED = 2000
 
     def _cand_vec(self, cand):
-        # Keyed by the candidate's TEXT (not candidate_id): two different profiles must never share a vector.
         text = candidate_text(cand, self.tax)
         if text not in self._cvecs:
             if len(self._cvecs) >= self.MAX_CACHED:
@@ -66,7 +65,6 @@ class TfidfScorer(_VectorScorer):
         return self.vec.transform([text])
 
     def score(self, cand, intern):
-        # rows are L2-normalised, so the dot product is the cosine similarity
         s = (self._cand_vec(cand) @ self._imat[self._idx[intern["internship_id"]]].T).toarray()[0, 0]
         return float(min(max(s, 0.0), 1.0))
 
@@ -103,7 +101,7 @@ class EmbeddingScorer(_VectorScorer):
             CACHE.mkdir(exist_ok=True)
             np.save(path, mat)
         except OSError:
-            pass                      # cache is only an optimisation
+            pass
         return mat
 
     def _encode_text(self, text):
@@ -125,7 +123,6 @@ class EmbeddingScorer(_VectorScorer):
         return min(max(s, 0.0), 1.0)
 
 
-# tuned on the validation split only (experiments.run_evaluation); each component >= 0.10 so it stays a true blend
 DEFAULT_HYBRID_WEIGHTS = {"structured": 0.70, "tfidf": 0.20, "semantic": 0.10}
 
 

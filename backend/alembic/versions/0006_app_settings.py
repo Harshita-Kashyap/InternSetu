@@ -16,7 +16,7 @@ depends_on = None
 
 
 def upgrade() -> None:
-    if "app_settings" in sa.inspect(op.get_bind()).get_table_names():   # already created from the models
+    if "app_settings" in sa.inspect(op.get_bind()).get_table_names():
         return
     op.create_table(
         "app_settings",

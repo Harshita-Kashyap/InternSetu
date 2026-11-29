@@ -14,8 +14,6 @@ def load_rules() -> dict:
     return json.loads(RULES_PATH.read_text(encoding="utf-8"))
 
 
-# Bengali (machine-translated, not reviewed). Keyed by the start of the English sentence; numbers in the
-# English text are passed to the Bengali template as {0}, {1}.
 _BN = {
     "PMIS usually needs age": "PMIS-এ সাধারণত বয়স {0}-{1} বছর লাগে। আপনার বয়স এই সীমার বাইরে।",
     "Family income above": "পরিবারের বার্ষিক আয় {0} লাখ টাকার বেশি হলে যোগ্যতা নেই।",

@@ -71,8 +71,10 @@ def _client_for(db_path: Path):
 
     fastapi_app.dependency_overrides[get_db] = _get_db
     reset_engine()
-    from app.core import ratelimit  # forget failed-login counters between tests
-    ratelimit.login_limiter.clear()
+    from app.core import ratelimit
+    for v in vars(ratelimit).values():
+        if isinstance(v, ratelimit.LoginLimiter):
+            v._fails.clear()
     c = TestClient(fastapi_app)
     c.db_factory = factory
     return c, eng

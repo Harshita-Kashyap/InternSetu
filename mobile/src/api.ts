@@ -1,5 +1,3 @@
-// Typed API client for InternSetu mobile. Same contract as web/api.ts.
-// Set EXPO_PUBLIC_API_URL in .env (see .env.example). Defaults: Android emulator -> 10.0.2.2, iOS sim -> localhost.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Platform } from "react-native";
 
@@ -37,7 +35,6 @@ export type RecommendationsResponse = {
 };
 
 export type L3 = { en: string; hi: string; mr: string; bn?: string };
-/** Text in the chosen language; falls back to English when the server has no translation. */
 export const pick = (o: L3, lang: string): string => (o as Record<string, string | undefined>)[lang] || o.en;
 export type PmisRules = { age_min: number; age_max: number; family_income_limit_lakh: number; official_url: string };
 export type PmisHandoff = { official_url: string; documents: { id: string; label: L3 }[]; note: L3 };
@@ -73,10 +70,8 @@ export const setUnauthorizedHandler = (fn: (() => void) | null) => { onUnauthori
 export async function getToken() { if (token === null) token = (await AsyncStorage.getItem(TOKEN_KEY)) || ""; return token || null; }
 export async function setToken(t: string) { token = t; await AsyncStorage.setItem(TOKEN_KEY, t); }
 export async function clearToken() { token = ""; await AsyncStorage.removeItem(TOKEN_KEY); await AsyncStorage.removeItem(RECS_CACHE_KEY).catch(() => {}); }
-/** Last recommendations kept on the phone for weak connections; removed at logout. */
 export const RECS_CACHE_KEY = "internsetu_recs_cache";
 
-/** Seconds until a login token expires (0 if it cannot be read). */
 export function tokenSecondsLeft(tok: string | null, now = Date.now()): number {
   try {
     const exp = JSON.parse(atob((tok || "").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp;
@@ -84,8 +79,6 @@ export function tokenSecondsLeft(tok: string | null, now = Date.now()): number {
   } catch { return 0; }
 }
 
-// Sliding session: while the person keeps using the app, swap the token for a fresh one once less than 20 minutes remain.
-// The server refuses this once the login session is older than 14 days. Failures are ignored: the real request then reports them.
 const REFRESH_WHEN_LEFT = 20 * 60;
 let refreshing: Promise<void> | null = null;
 async function maybeRefresh(): Promise<void> {
@@ -96,7 +89,7 @@ async function maybeRefresh(): Promise<void> {
     try {
       const res = await fetch(BASE + "/auth/refresh", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${tok}` } });
       if (res.ok) { const body = await res.json(); if (body?.access_token) await setToken(body.access_token); }
-    } catch { /* offline: try again on the next call */ }
+    } catch {}
     finally { refreshing = null; }
   })();
   await refreshing;
@@ -108,14 +101,13 @@ async function req<T>(path: string, init: RequestInit = {}, auth = true): Promis
   const t = await getToken();
   if (auth && t) headers.Authorization = `Bearer ${t}`;
   let res: Response | undefined;
-  // Reads (GET) are retried twice on a network failure or timeout (weak signal); writes are never retried.
   const tries = (init.method ?? "GET").toUpperCase() === "GET" ? 3 : 1;
   for (let i = 0; i < tries && !res; i++) {
     if (i > 0) await new Promise((r) => setTimeout(r, i * 1200));
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
     try { res = await fetch(BASE + path, { ...init, headers: { ...headers, ...(init.headers as object) }, signal: ctl.signal }); }
-    catch { /* try again */ }
+    catch {}
     finally { clearTimeout(timer); }
   }
   if (!res) throw new ApiError(0, "network", "Cannot reach the server. Check your connection.");
@@ -141,7 +133,6 @@ export const api = {
   logout: () => clearToken(),
   forgotPassword: (identifier: string) => req<{ message: string }>("/auth/forgot-password", { method: "POST", ...json({ identifier }) }, false),
   resetPassword: (identifier: string, code: string, new_password: string) => req<{ message: string }>("/auth/reset-password", { method: "POST", ...json({ identifier, code, new_password }) }, false),
-  // PMIS pre-check: public and stateless, nothing is stored.
   pmisHandoff: () => req<PmisHandoff>("/pmis/handoff", {}, false),
   pmisRules: () => req<PmisRules>("/pmis/rules", {}, false),
   pmisPrecheck: (a: PmisAnswers) => req<PmisPrecheck>("/pmis/precheck", { method: "POST", ...json(a) }, false),

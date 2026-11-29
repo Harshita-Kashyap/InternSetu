@@ -24,7 +24,7 @@ def test_save_step_by_step_then_confirm(loaded_client):
     r = _patch(loaded_client, t, {"education_level_id": "EDU-UG", "field_of_study_id": "FOS-CSE"}).json()
     assert r["education_level_id"] == "EDU-UG" and "education_level_id" not in r["missing_fields"]
     r = _patch(loaded_client, t, {"skill_ids": ["SK-PROG-001", "SK-PROG-002"]}).json()
-    assert r["skill_ids"] == ["SK-PROG-001", "SK-PROG-002"] and r["education_level_id"] == "EDU-UG"  # untouched
+    assert r["skill_ids"] == ["SK-PROG-001", "SK-PROG-002"] and r["education_level_id"] == "EDU-UG"
     assert loaded_client.post(f"{API}/me/profile/confirm", headers=auth_header(t)).status_code == 422
     r = _patch(loaded_client, t, {"home_location_id": "LOC-CITY-IND", "duration_preference": "2 months"}).json()
     assert r["missing_fields"] == [] and r["status"] == "draft"
@@ -79,7 +79,7 @@ def test_cannot_edit_profile_without_consent(loaded_client):
     loaded_client.delete(f"{API}/me/consent", headers=auth_header(t))
     r = _patch(loaded_client, t, {"education_level_id": "EDU-UG"})
     assert r.status_code == 403 and r.json()["error"]["code"] == "consent_required"
-    assert loaded_client.get(f"{API}/me/profile", headers=auth_header(t)).status_code == 200  # viewing is fine
+    assert loaded_client.get(f"{API}/me/profile", headers=auth_header(t)).status_code == 200
 
 
 def test_users_cannot_see_each_others_profiles(loaded_client):

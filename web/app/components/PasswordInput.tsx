@@ -8,7 +8,6 @@ type Props = {
   placeholder?: string; invalid?: boolean; describedBy?: string;
 };
 
-/** Password field with a working Show / Hide button. The button keeps focus handling simple for keyboard and touch. */
 export default function PasswordInput({ id, value, onChange, autoComplete, placeholder, invalid, describedBy }: Props) {
   const tr = useT();
   const [show, setShow] = useState(false);

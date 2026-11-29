@@ -6,7 +6,6 @@ import { useT } from "../../i18n/useT";
 
 export type Opt = { id: string; name: string };
 
-/** Searchable checkbox dropdown with removable chips. Values are option ids. */
 export default function MultiSelect({ label, options, value, onChange, hint }: {
   label: string; options: Opt[]; value: string[]; onChange: (v: string[]) => void; hint?: string;
 }) {

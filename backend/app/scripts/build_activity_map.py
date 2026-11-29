@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data"
-A = [  # (icon, en, hi, mr, [skill names])
+A = [
     ("🌾", "Worked on a farm", "खेत में काम किया", "शेतात काम केले", ["Crop Farming", "Crop Management"]),
     ("🐄", "Looked after cattle or milk work", "पशुओं या दूध का काम किया", "जनावरांची किंवा दुधाची कामे केली", ["Livestock & Dairy Care", "Animal Husbandry"]),
     ("🚜", "Drove a tractor or ran a water pump", "ट्रैक्टर या पानी का पंप चलाया", "ट्रॅक्टर किंवा पाण्याचा पंप चालवला", ["Tractor & Pump Operation"]),
@@ -37,7 +37,6 @@ A = [  # (icon, en, hi, mr, [skill names])
     ("🗣️", "Spoke Hindi or a local language at work", "काम पर हिंदी या स्थानीय भाषा बोली", "कामावर हिंदी किंवा स्थानिक भाषा बोललो", ["Hindi Proficiency", "Regional Language Proficiency"]),
     ("🧹", "Cleaned and looked after guest rooms", "मेहमानों के कमरे साफ़ किए और संभाले", "पाहुण्यांच्या खोल्या स्वच्छ केल्या व सांभाळल्या", ["Housekeeping Management"]),
     ("✍️", "Wrote letters or reports", "पत्र या रिपोर्ट लिखी", "पत्रे किंवा अहवाल लिहिला", ["Written Communication", "Report Writing"]),
-    # --- session 8 (#41): wider coverage, plain words, one everyday sentence per activity ---
     ("🏭", "Worked in a factory or workshop", "फैक्ट्री या वर्कशॉप में काम किया", "कारखान्यात किंवा वर्कशॉपमध्ये काम केले", ["Manufacturing Processes", "CNC Operation", "Quality Control"]),
     ("🔩", "Checked pumps, valves or pipes", "पंप, वाल्व या पाइप जाँचे", "पंप, व्हॉल्व्ह किंवा पाइप तपासले", ["Pump & Valve Maintenance", "Pipeline Inspection Basics", "Instrumentation Basics"]),
     ("🏗️", "Supervised or measured building work", "निर्माण कार्य की निगरानी या नाप-जोख की", "बांधकामाची देखरेख किंवा मोजमाप केले", ["Site Supervision", "Quantity Surveying", "Construction Management"]),
@@ -135,7 +134,7 @@ BN = [
     "কম্পিউটার প্রোগ্রাম লিখেছি",
     "ডেটা, এআই বা মেশিন লার্নিং নিয়ে কাজ করেছি",
     "ইলেকট্রনিক্স বা সেন্সরের প্রজেক্ট বানিয়েছি",
-]  # Bengali labels, same order as A (machine-translated, not reviewed)
+]
 
 
 def main():

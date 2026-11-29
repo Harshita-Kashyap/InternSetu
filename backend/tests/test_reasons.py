@@ -43,8 +43,8 @@ def test_render_fills_parameters_and_falls_back_to_english():
     r = make("SKILLS_MATCH", n=2, total=5, names="Excel, Tally")
     assert render(r) == "You have 2 of the 5 skills they want (Excel, Tally)"
     assert "Excel, Tally" in render(r, "hi") and "Excel, Tally" in render(r, "mr")
-    assert render(r, "fr") == render(r, "en")                                   # unknown language -> English
-    assert render({"code": "SKILLS_MATCH", "params": {}}, "hi") == REASONS["SKILLS_MATCH"]["en"]  # bad params never crash
+    assert render(r, "fr") == render(r, "en")
+    assert render({"code": "SKILLS_MATCH", "params": {}}, "hi") == REASONS["SKILLS_MATCH"]["en"]
     assert render({"code": "NOT_A_CODE"}) == "NOT_A_CODE"
 
 
@@ -99,7 +99,7 @@ def test_localize_rebuilds_sentences_from_codes():
             "consider_codes": [make("SECTOR_OTHER")], "considerations": ["It is not in an industry you chose"]}
     hi = localize({"recommendations": [item]}, "hi")["recommendations"][0]
     assert hi["why_recommended"] == [REASONS["LOC_HOME"]["hi"]] and hi["considerations"] == [REASONS["SECTOR_OTHER"]["hi"]]
-    assert hi["why_codes"] == item["why_codes"]                                  # codes themselves are never changed
+    assert hi["why_codes"] == item["why_codes"]
     assert localize(item, "en") == item
 
 
@@ -130,8 +130,8 @@ def test_cold_start_picks_are_labelled_starter_and_close_matches_are_not():
     from app.services import engine_adapter as ea
     from app.engine.engine import STARTER_MESSAGE
     from app.services.localize import tr_text
-    empty = dict(CANDS[0], skills=[])                      # no skills at all
-    hard = {k: v for k, v in INTERNSHIPS.items() if len(v["mandatory_skills"]) >= 3}   # forces the cold-start path
+    empty = dict(CANDS[0], skills=[])
+    hard = {k: v for k, v in INTERNSHIPS.items() if len(v["mandatory_skills"]) >= 3}
     recs = Recommender(hard, TAX, StructuredScorer(TAX), 5).recommend(empty, include_near=True)
     assert len(recs) >= 3
     starters = [r for r in recs if r["starter"]]
@@ -140,7 +140,6 @@ def test_cold_start_picks_are_labelled_starter_and_close_matches_are_not():
     assert all(ea.enrich(r, _FakeEng(), empty, "u")["tier_label"] == "Starter" for r in starters[:1])
     for lg in ("hi", "mr"):
         assert tr_text(STARTER_MESSAGE, lg) != STARTER_MESSAGE and tr_text("Starter", lg) != "Starter"
-    # real close matches (1-2 skills) never get the starter label
     assert all(not r["starter"] for c in CANDS[:60] for r in REC.recommend(c, include_near=True)
                if r["consider_codes"] and r["consider_codes"][0]["code"] == "CLOSE_MATCH")
 

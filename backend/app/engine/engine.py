@@ -36,8 +36,6 @@ class DuplicateInternship(ValueError):
 class RecommendationEngine:
     def __init__(self, added_file=ADDED_FILE, embedding_model=None, hybrid_weights=None,
                  taxonomy_data=None, internships=None):
-        # INTEGRATION CHANGE (backend): optionally receive the taxonomy and the internship catalog
-        # (e.g. from the database) instead of reading the JSON files. Defaults keep the old behaviour.
         self.tax = Taxonomy(taxonomy_data if taxonomy_data is not None else load_taxonomy())
         self.internships = dict(internships) if internships is not None else load_internships()
         self.base_count = len(self.internships)
@@ -51,7 +49,6 @@ class RecommendationEngine:
             for rec in json.loads(self.added_file.read_text(encoding="utf-8")):
                 self.internships[rec["internship_id"]] = rec
 
-    # ---------------------------------------------------------------- scorers (built on first use)
     def _get_tfidf(self):
         if self._tfidf is None:
             self._tfidf = TfidfScorer(self.internships, self.tax)
@@ -61,7 +58,7 @@ class RecommendationEngine:
         if self._semantic is None:
             try:
                 self._semantic = EmbeddingScorer(self.internships, self.tax, model=self._embedding_model)
-            except Exception as e:                      # model download / load problems
+            except Exception as e:
                 raise EngineUnavailable(
                     "The semantic model (all-MiniLM-L6-v2) could not be loaded: "
                     f"{type(e).__name__}: {e}. Check your internet connection for the first run, "
@@ -92,7 +89,6 @@ class RecommendationEngine:
                 "methods_ready": {"baseline": True, "tfidf": self._tfidf is not None,
                                   "semantic": self._semantic is not None}}
 
-    # ---------------------------------------------------------------- recommend
     def recommend(self, profile, k=MAX_K, method="hybrid", include_near=False, only_sectors=False):
         """Validate `profile`, then return up to k ranked recommendations (empty list if none are eligible)."""
         if method not in METHODS:
@@ -120,7 +116,6 @@ class RecommendationEngine:
                 "eligible_internships_in_catalog": eligible_n, "count": len(recs),
                 "message": message, "recommendations": recs}
 
-    # ---------------------------------------------------------------- add internship
     def add_internship(self, record):
         """Validate and add one internship; it is saved to the 'added' file so it survives a restart."""
         rec = normalize_internship(record, self.tax)
@@ -129,7 +124,7 @@ class RecommendationEngine:
                 raise DuplicateInternship(f"An internship with ID '{rec['internship_id']}' already exists.")
             rec.update({"data_source": "api", "dataset_version": "added"})
             self.internships[rec["internship_id"]] = rec
-            self._tfidf = None                                   # IDF changes with the catalog -> rebuild lazily
+            self._tfidf = None
             if self._semantic is not None:
                 self._semantic.extend({rec["internship_id"]: rec})
             saved = self._persist()

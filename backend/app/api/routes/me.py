@@ -95,6 +95,6 @@ def delete_my_account(payload: DeleteAccountRequest, user: CurrentUser, db: DbSe
         otp_limiter.clear(key)
     elif not verify_password(payload.password or "", user.password_hash):
         raise ApiError(400, "wrong_password", "Your password is incorrect.")
-    db.delete(user)  # consents are removed by cascade
+    db.delete(user)
     db.commit()
     return MessageResponse(message="Your account and data have been deleted.")

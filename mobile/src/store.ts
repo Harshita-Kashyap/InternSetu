@@ -7,7 +7,6 @@ export type Profile = {
   skills?: string[]; location?: string; preferredLocations?: string[]; relocate?: "nearby" | "selected" | "anywhere"; domains?: string[];
 };
 
-// Local cache only for fields the backend has no column for (college) and as an offline fallback.
 const PROFILE_KEY = "internsetu_profile";
 
 export async function loadProfile(): Promise<Profile> {
@@ -27,7 +26,6 @@ const nameOf = (items: Named, id?: string | null) => items.find((i) => i.id === 
 const namesOf = (items: Named, ids: string[]) => ids.map((i) => nameOf(items, i)).filter(Boolean) as string[];
 const idsOf = (items: Named, names: string[]) => names.map((n) => items.find((i) => i.name === n)?.id).filter(Boolean) as string[];
 
-/** Server profile (ids) -> UI profile (names), merged with local-only fields. */
 export async function loadProfileRemote(): Promise<Profile> {
   const local = await loadProfile();
   try {
@@ -47,12 +45,11 @@ export async function loadProfileRemote(): Promise<Profile> {
   } catch { return local; }
 }
 
-/** UI profile (names) -> PATCH /me/profile (ids). Throws Error with a user-facing message. */
 export async function saveProfileRemote(patch: Partial<Profile>) {
   const u: ProfileUpdate = {};
   if (patch.education) { const [id] = idsOf(await loadTax("education_level"), [patch.education]); if (id) u.education_level_id = id; }
   if (patch.degree) { const id = await resolveId("degree", patch.degree); if (!id) throw new Error(`We could not match "${patch.degree}". Try a common name like B.Tech or B.Com.`); u.degree_id = id; }
-  else if (patch.degree === "") u.degree_id = null;   // moved to a level with no degree: clear the old one
+  else if (patch.degree === "") u.degree_id = null;
   if (patch.field) { const id = await resolveId("field_of_study", patch.field); if (!id) throw new Error(`We could not match "${patch.field}". Try a common name like Computer Science.`); u.field_of_study_id = id; }
   else if (patch.field === "") u.field_of_study_id = null;
   if (patch.skills) u.skill_ids = idsOf(await loadTax("skill"), patch.skills);
@@ -64,8 +61,8 @@ export async function saveProfileRemote(patch: Partial<Profile>) {
       u.home_location_id = home;
       const mode = patch.relocate ?? "nearby";
       const extra = mode === "nearby" ? [] : idsOf(cities, patch.preferredLocations ?? []).filter((id) => id !== home);
-      u.preferred_location_ids = [home, ...extra];   // matching: preferred cities
-      u.willing_to_relocate = mode === "anywhere";    // matching: open to relocate
+      u.preferred_location_ids = [home, ...extra];
+      u.willing_to_relocate = mode === "anywhere";
       u.willing_to_travel = mode !== "nearby";
     }
   }

@@ -16,11 +16,11 @@ ENTRY_TYPES = (
 class TaxonomyEntry(Base):
     __tablename__ = "taxonomy_entries"
 
-    id: Mapped[str] = mapped_column(String(40), primary_key=True)  # e.g. SK-PROG-001
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
     type: Mapped[str] = mapped_column(String(20), index=True, nullable=False)
-    name: Mapped[str] = mapped_column(String(200), nullable=False)  # English
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
     parent_id: Mapped[str | None] = mapped_column(String(40), index=True, nullable=True)
-    order_rank: Mapped[int | None] = mapped_column(nullable=True)  # education levels: low -> high
+    order_rank: Mapped[int | None] = mapped_column(nullable=True)
     latitude: Mapped[float | None] = mapped_column(nullable=True)
     longitude: Mapped[float | None] = mapped_column(nullable=True)
     is_active: Mapped[bool] = mapped_column(default=True, server_default=sa.true(), nullable=False)

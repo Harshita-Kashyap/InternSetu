@@ -15,7 +15,7 @@ export default function LanguageSwitcher() {
   const tr = useT();
   const locale = useLocale();
   const router = useRouter();
-  const pathname = usePathname(); // locale-free path, so the same page stays open
+  const pathname = usePathname();
 
   return (
     <select

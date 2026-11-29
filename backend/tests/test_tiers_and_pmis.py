@@ -66,7 +66,7 @@ def test_default_weights_ignore_stipend_and_duration_and_total_one():
     assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9 and WEIGHTS["preference"] == 0.0
 
 
-class _E:                                    # minimal engine for skill_unlocks
+class _E:
     tax, internships = TAX, INTERNSHIPS
 
 
@@ -101,8 +101,8 @@ def test_only_sectors_keeps_every_result_inside_the_chosen_sectors_and_may_retur
         recs = rec.recommend(c, include_near=True, only_sectors=True)
         assert all(INTERNSHIPS[r["internship_id"]]["sector_id"] in chosen for r in recs)
     c = dict(CANDS[0], preferences={**CANDS[0]["preferences"], "preferred_sectors": ["SEC-NOPE"]})
-    assert rec.recommend(c, include_near=True, only_sectors=True) == []          # "nothing fits" case
-    assert len(rec.recommend(c, include_near=True)) >= 3                           # toggle off: still gets results
+    assert rec.recommend(c, include_near=True, only_sectors=True) == []
+    assert len(rec.recommend(c, include_near=True)) >= 3
 
 
 def test_explanations_are_capped_at_three_reasons_and_one_improvement_tip():
@@ -157,7 +157,6 @@ def test_cold_start_picks_prefer_the_home_state():
         picks = select_tiered(cand, hard, TAX, SCORER, 5, [])
         near = [i for i, _s, t, _n in picks if t == "near"]
         states = [TAX.city_state.get(hard[i]["location"]) == home for i in near]
-        # once a listing from another state appears, no own-state listing may follow it
         assert states == sorted(states, reverse=True)
         checked += 1
     assert checked >= 5

@@ -61,11 +61,11 @@ def _problems(res):
 
 def test_csv_import_rejects_duplicates_limits_and_bad_values(client, admin, monkeypatch):
     ok = "Acme,Dev Intern,x,IT,Developer,Indore,Undergraduate,8 weeks,Python,SQL,5000,EXT-1,https://x.in\n"
-    res = _dry(client, admin, ok + ok.replace("EXT-1", "EXT-2"))                      # same company/title/place twice
+    res = _dry(client, admin, ok + ok.replace("EXT-1", "EXT-2"))
     assert res["rows_valid"] == 1 and "duplicate of another row" in _problems(res)
-    res = _dry(client, admin, ok + ok.replace("Acme", "Beta"))                        # same external_id twice
+    res = _dry(client, admin, ok + ok.replace("Acme", "Beta"))
     assert "appears more than once" in _problems(res)
-    monkeypatch.setattr("app.services.admin.MAX_MANDATORY_SKILLS", 1)               # the test taxonomy only has two skills
+    monkeypatch.setattr("app.services.admin.MAX_MANDATORY_SKILLS", 1)
     res = _dry(client, admin, "Acme,Dev,x,IT,Developer,Indore,Undergraduate,8 weeks,Python;SQL,,5000,,\n")
     assert "too many mandatory skills" in _problems(res)
     monkeypatch.undo()

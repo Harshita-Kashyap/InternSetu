@@ -30,7 +30,7 @@ def parse_taxonomy(data: dict) -> dict:
             for alias in it.get("aliases", []):
                 synonyms.append((it["id"], alias))
 
-    add("education_level", data["education_levels"], ranked=True)  # list order = low to high
+    add("education_level", data["education_levels"], ranked=True)
     add("degree", data["degrees"], "education_level")
     add("field_of_study", data["fields_of_study"])
     add("skill_category", data["skill_categories"])

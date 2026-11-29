@@ -16,7 +16,7 @@ class Recommender:
         k = k or self.k
         sectors = cand["preferences"].get("preferred_sectors", [])
         pool = self.internships
-        if only_sectors and sectors:   # "only my industries": nothing outside the chosen sectors is considered
+        if only_sectors and sectors:
             pool = {iid: i for iid, i in self.internships.items() if i["sector_id"] in set(sectors)}
         if include_near:
             picks = [(iid, sc, tier) for iid, sc, tier, _n in select_tiered(cand, pool, self.tax, self.scorer, k, sectors)]

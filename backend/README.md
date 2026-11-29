@@ -18,6 +18,7 @@ copy .env.example .env                     # then edit .env (see below)
 3. `python -m app.scripts.check_db` - optional, confirms the database connection.
 4. `alembic upgrade head` - creates all tables.
 5. `python -m app.scripts.load_datasets --all` - loads the v2 data: taxonomy, city coordinates, 2,500 internships, 700 candidates (add `--dataset v1` for the original 750/350 files; rebuild v2 with `python -m app.scripts.build_dataset_v2`, check with `python -m app.scripts.audit_dataset`)
+   plus about 170 extra Indian cities from `data/cities_extra.csv` (name, state, lat, lng, aliases; add rows and re-run `python -m app.scripts.load_datasets --cities data/cities_extra.csv`)
    from `data/` (safe to re-run; **required**, otherwise there is nothing to recommend).
 6. `python -m app.scripts.create_admin --name "Your Name" --email you@example.com` - admin account (asks for password).
 7. `uvicorn app.main:app --reload` - API on http://localhost:8000, docs at `/docs`.

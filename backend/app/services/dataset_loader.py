@@ -1,6 +1,7 @@
 """Writes parsed dataset rows into the database. Safe to run again (it replaces, never duplicates)."""
 import csv
 import json
+import re
 from pathlib import Path
 
 from sqlalchemy import delete, select
@@ -21,10 +22,10 @@ def _read_json(path) -> dict:
 
 def load_taxonomy(db: Session, path) -> dict:
     parsed = parse.parse_taxonomy(_read_json(path))
-    have = {x.id: x for x in db.scalars(select(TaxonomyEntry))}   # one query instead of one per entry
+    have = {x.id: x for x in db.scalars(select(TaxonomyEntry))}
     for e in parsed["entries"]:
         existing = have.get(e["id"])
-        if existing:  # keep coordinates already loaded
+        if existing:
             for k in ("type", "name", "parent_id", "order_rank"):
                 setattr(existing, k, e[k])
         else:
@@ -43,7 +44,7 @@ def load_taxonomy(db: Session, path) -> dict:
     return {"entries": len(parsed["entries"]), "synonyms": len(seen)}
 
 
-CHUNK = 250   # rows per transaction: few round trips, and a dropped connection only loses one chunk
+CHUNK = 250
 
 
 def _retry(db: Session, fn, tries: int = 4):
@@ -115,9 +116,47 @@ def load_candidates(db: Session, path) -> int:
 def load_coordinates_csv(db: Session, path) -> int:
     with open(path, encoding="utf-8", newline="") as f:
         rows = {r["id"]: (float(r["lat"]), float(r["lng"])) for r in csv.DictReader(f) if r.get("lat") and r.get("lng")}
-    have = set(db.scalars(select(TaxonomyEntry.id).where(TaxonomyEntry.id.in_(list(rows)))).all())   # one query, not one per city
+    have = set(db.scalars(select(TaxonomyEntry.id).where(TaxonomyEntry.id.in_(list(rows)))).all())
     for e in db.scalars(select(TaxonomyEntry).where(TaxonomyEntry.id.in_(list(have)))):
         e.latitude, e.longitude = rows[e.id]
     db.commit()
     return len(have)
 
+
+def load_cities(db: Session, path) -> dict:
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    cities = list(db.scalars(select(TaxonomyEntry).where(TaxonomyEntry.type == "city")))
+    by_name = {normalize_text(c.name): c for c in cities}
+    synonyms = {(s.entry_id, s.normalized) for s in db.scalars(select(TaxonomySynonym))}
+    for s in db.scalars(select(TaxonomySynonym).where(TaxonomySynonym.entry_id.in_([c.id for c in cities]))):
+        by_name.setdefault(s.normalized, next(c for c in cities if c.id == s.entry_id))
+    states = set(db.scalars(select(TaxonomyEntry.id).where(TaxonomyEntry.type == "state")))
+    taken = {c.id for c in cities}
+    created = updated = 0
+    for r in rows:
+        key = normalize_text(r["name"])
+        entry = by_name.get(key)
+        if entry is None:
+            base = "LOC-CITY-" + re.sub(r"[^A-Z0-9]+", "", r["name"].upper())[:24]
+            new_id, n = base, 2
+            while new_id in taken:
+                new_id, n = f"{base}{n}", n + 1
+            parent = f"LOC-STATE-{r['state']}"
+            entry = TaxonomyEntry(id=new_id, type="city", name=r["name"].strip(), parent_id=parent if parent in states else None)
+            db.add(entry)
+            taken.add(new_id)
+            by_name[key] = entry
+            created += 1
+        else:
+            updated += 1
+        if entry.latitude is None and r.get("lat") and r.get("lng"):
+            entry.latitude, entry.longitude = float(r["lat"]), float(r["lng"])
+        db.flush()
+        for alias in filter(None, (a.strip() for a in (r.get("aliases") or "").split("|"))):
+            norm = normalize_text(alias)
+            if norm and (entry.id, norm) not in synonyms:
+                db.add(TaxonomySynonym(entry_id=entry.id, synonym=alias, normalized=norm))
+                synonyms.add((entry.id, norm))
+    db.commit()
+    return {"created": created, "already_present": updated}

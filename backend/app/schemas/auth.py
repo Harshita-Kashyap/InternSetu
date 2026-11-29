@@ -5,7 +5,7 @@ from pydantic import BaseModel, EmailStr, Field, field_validator, model_validato
 from app.core.validators import clean_name, validate_password
 from app.schemas.user import UserResponse
 
-from app.core.languages import LanguageCode  # en, hi, mr, bn, te, ta, gu (server text falls back to English where untranslated)
+from app.core.languages import LanguageCode
 
 
 def _blank_to_none(v):
@@ -56,14 +56,14 @@ class RegisterCodeRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    identifier: str = Field(min_length=1, max_length=255)  # email
+    identifier: str = Field(min_length=1, max_length=255)
     password: str = Field(min_length=1, max_length=200)
 
 
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
-    expires_in: int  # seconds
+    expires_in: int
     user: UserResponse
 
 
@@ -82,7 +82,7 @@ class ForgotPasswordRequest(BaseModel):
 
 
 class ResetPasswordRequest(BaseModel):
-    identifier: str = Field(min_length=1, max_length=255)   # the email the code was sent to
+    identifier: str = Field(min_length=1, max_length=255)
     code: str = Field(min_length=6, max_length=6)
     new_password: str
 

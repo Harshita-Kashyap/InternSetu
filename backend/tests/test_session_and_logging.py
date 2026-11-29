@@ -18,7 +18,7 @@ def test_refresh_gives_a_new_token_and_keeps_the_session_start(client):
     new = r.json()["access_token"]
     new_claims = decode_token(new)
     assert new != old and new_claims["exp"] > old_claims["exp"]
-    assert new_claims["ss"] == old_claims["ss"]                       # renewing never moves the start of the session
+    assert new_claims["ss"] == old_claims["ss"]
     assert client.get(f"{API}/auth/me", headers=auth_header(new)).status_code == 200
 
 
@@ -32,7 +32,7 @@ def test_refresh_needs_a_valid_token(client):
 
 def test_a_session_older_than_the_limit_cannot_be_renewed(client):
     uid = register(client).json()["user"]["id"]
-    long_ago = int(time.time()) - 15 * 86400                          # limit is 14 days
+    long_ago = int(time.time()) - 15 * 86400
     old_session = create_access_token(uid, "candidate", session_start=long_ago)
     r = client.post(f"{API}/auth/refresh", headers=auth_header(old_session))
     assert r.status_code == 401 and r.json()["error"]["code"] == "session_too_old"
@@ -63,8 +63,7 @@ def test_logs_have_the_request_but_no_secrets_and_a_crash_gives_a_clean_500(clie
         app.router.routes = [x for x in app.router.routes if getattr(x, "path", "") != "/_boom"]
     assert r.status_code == 500 and r.json()["error"]["code"] == "server_error" and "req-test-1" in r.json()["error"]["message"]
     assert r.headers["X-Request-ID"] == "req-test-1"
-    # only our own log lines (the test client logs its own requests, with query strings, under a different name)
     text = "\n".join(r.getMessage() + (r.exc_text or "") for r in caplog.records if r.name.startswith("internsetu"))
     text += "\n".join("".join(__import__("traceback").format_exception(*r.exc_info)) for r in caplog.records if r.name.startswith("internsetu") and r.exc_info)
     assert "/api/v1/auth/login" in text and "req-test-1" in text and "kaboom" in text
-    assert "Secret-Password-1" not in text and "SECRETQUERY" not in text and GOOD["email"] not in text   # no passwords, queries or emails in logs
+    assert "Secret-Password-1" not in text and "SECRETQUERY" not in text and GOOD["email"] not in text

@@ -9,6 +9,7 @@ import Header from "../../../components/Header";
 import ChipPicker from "../../../components/ChipPicker";
 import GroupedSkillPicker from "../../../components/GroupedSkillPicker";
 import SelectOther from "../../../components/SelectOther";
+import CityCombobox from "../../../components/CityCombobox";
 import { useToast } from "../../../components/Toast";
 import { api } from "../../../lib/api";
 import { loadProfileRemote, saveProfileRemote, Profile } from "../../../lib/store";
@@ -16,7 +17,6 @@ import { useTax } from "../../../lib/taxo";
 
 type Mode = NonNullable<Profile["relocate"]>;
 
-/** Edit Profile: one prefilled, sectioned page that updates the existing profile (PATCH), not the onboarding steps. */
 export default function EditProfilePage() {
   const tr = useT();
   const router = useRouter();
@@ -48,7 +48,6 @@ export default function EditProfilePage() {
   const mode = eduMode(levelItems.find((i) => i.name === p.education)?.id);
   const [skillErr, setSkillErr] = useState("");
   useEffect(() => { if (p.skills?.length) setSkillErr(""); }, [p.skills]);
-  // Show the problem where the person is looking (toast) and next to the field, not only at the top of the page.
   const fail = (msg: string, targetId?: string) => {
     setErr(msg);
     show(msg);
@@ -121,7 +120,7 @@ export default function EditProfilePage() {
           </fieldset>
 
           <fieldset className="edit-section"><legend>{tr("Location and preferences")}</legend>
-            <SelectOther id="home" label={tr("Where do you live?")} options={cities} value={p.location ?? ""} onChange={(v) => set("location", v)} placeholder={tr("Type your city or town")} />
+            <CityCombobox id="home" label={tr("Where do you live?")} options={cities} value={p.location ?? ""} onChange={(v) => set("location", v)} placeholder={tr("Type your city or town")} />
             <div className="choice-grid three" role="radiogroup" aria-label={tr("Location preference")}>
               {modes.map((m) => (
                 <button key={m.id} type="button" role="radio" aria-checked={p.relocate === m.id} className={`choice-card ${p.relocate === m.id ? "selected" : ""}`} onClick={() => set("relocate", m.id)}>

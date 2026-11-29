@@ -24,7 +24,6 @@ function Orb({ size, top, left, right, delay }: { size: number; top?: number; le
   );
 }
 
-// Shared shell for Login / Register / Forgot password: cream bg, floating orbs, logo, card.
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

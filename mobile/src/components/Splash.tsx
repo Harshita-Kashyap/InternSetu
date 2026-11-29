@@ -12,7 +12,6 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme, type Colors, fonts } from "../theme";
 
-// Splash screen with hero animation, progress bar, and skip option.
 export default function Splash({ onDone }: { onDone: () => void }) {
   const { colors } = useTheme();
   const styles = makeStyles(colors);

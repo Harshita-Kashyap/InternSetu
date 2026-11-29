@@ -19,7 +19,6 @@ DISCLAIMER = (
 DEMO_NOTICE = "Demo data: these are synthetic internships for research, not real PMIS listings."
 
 
-# ----------------------------------------------------------------------------- taxonomy
 def build_taxonomy(entries: list[dict]) -> dict:
     """entries: dicts with id, type, name, parent_id, order_rank  ->  the dict shape the engine's Taxonomy expects."""
     by: dict[str, list[dict]] = defaultdict(list)
@@ -45,7 +44,6 @@ def build_taxonomy(entries: list[dict]) -> dict:
     }
 
 
-# ----------------------------------------------------------------------------- internships
 def internship_record(row: dict) -> dict:
     """row: flat dict (same keys as dataset_parse.parse_internships) -> engine internship record."""
     return {
@@ -71,7 +69,6 @@ def internship_record(row: dict) -> dict:
     }
 
 
-# ----------------------------------------------------------------------------- candidate profile
 def profile_dict(p) -> dict:
     """p: a CandidateProfile (or any object with the same attributes) -> engine profile dict."""
     def ids(kind):
@@ -85,7 +82,6 @@ def profile_dict(p) -> dict:
         "preferred_roles": ids("preferred_role"),
         "location_preferences": {
             "home_location": p.home_location_id,
-            # a typed city that is not in the taxonomy: no location credit for "home", never a gate
             "home_location_unlisted": bool(not p.home_location_id and getattr(p, "home_location_other", None)),
             "willing_to_travel": bool(p.willing_to_travel),
             "willing_to_relocate": bool(p.willing_to_relocate),
@@ -99,7 +95,6 @@ def profile_dict(p) -> dict:
     }
 
 
-# ----------------------------------------------------------------------------- result shaping
 def skill_gap_ids(cand: dict, intern: dict) -> dict:
     have = set(cand["skills"])
     return {
@@ -186,11 +181,10 @@ def skill_unlocks(engine, cand: dict, limit: int = 8) -> list[dict]:
             for s, n in ranked[:limit]]
 
 
-# ----------------------------------------------------------------------------- location (tracker #20)
-NEARBY_KM = 100        # "near your home": same place, or within this many km (straight line)
-FEW_NEARBY = 3         # fewer than this many reachable internships nearby -> tell the person
+NEARBY_KM = 100
+FEW_NEARBY = 3
 
-FACILITY_GROUPS = {    # filter keys -> exact facility text in the data (a person picks keys, never raw text)
+FACILITY_GROUPS = {
     "food": "Meals provided on working days",
     "stay": "Accommodation assistance for outstation interns",
     "transport": "Company transport from nearby town",

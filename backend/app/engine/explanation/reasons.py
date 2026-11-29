@@ -13,7 +13,6 @@ Adding a language: add one more key to every entry in REASONS (tests/test_reason
 LANGS = ("en", "hi", "mr", "bn")
 
 REASONS: dict[str, dict[str, str]] = {
-    # ---- why recommended ----
     "SKILLS_MATCH": {
         "en": "You have {n} of the {total} skills they want ({names})",
         "hi": "उन्हें जो {total} कौशल चाहिए, उनमें से {n} आपके पास हैं ({names})",
@@ -74,7 +73,6 @@ REASONS: dict[str, dict[str, str]] = {
         "mr": "हे दुसऱ्या राज्यात आहे, आणि तुम्ही तिथे जाऊ शकता असे सांगितले आहे",
         "bn": "এটি অন্য রাজ্যে, আর আপনি বলেছেন আপনি সেখানে যেতে পারবেন",
     },
-    # ---- things to consider / what to improve ----
     "FIELD_DIFFERS": {
         "en": "Your subject is different from the one they list",
         "hi": "आपका विषय उनके बताए विषय से अलग है",
@@ -105,7 +103,6 @@ REASONS: dict[str, dict[str, str]] = {
         "mr": "सुरुवातीचा पर्याय: आधी आणखी {n} कौशल्ये हवीत ({names}). ती एक-एक करून शिका.",
         "bn": "শুরুর পথ: আগে আরও {n}টি দক্ষতা লাগবে ({names})। একটা একটা করে শিখুন।",
     },
-    # ---- not eligible (internship detail) ----
     "NEED_SKILLS": {
         "en": "Skills you still need: {names}",
         "hi": "जो कौशल अभी चाहिए: {names}",
@@ -120,7 +117,6 @@ REASONS: dict[str, dict[str, str]] = {
     },
 }
 
-# Order used when more than MAX_REASONS apply: skills, place, role, industry, education.
 RANK = {"SKILLS_MATCH": 0, "LOC_HOME": 1, "LOC_PREFERRED": 1, "LOC_HOME_STATE": 1, "LOC_OTHER_STATE": 1,
         "ROLE_MATCH": 2, "ROLE_RELATED": 2, "SECTOR_MATCH": 3, "EDU_OK_SAME_FIELD": 4, "EDU_OK_OTHER_FIELD": 4}
 

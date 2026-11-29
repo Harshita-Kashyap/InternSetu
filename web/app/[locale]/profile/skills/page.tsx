@@ -69,7 +69,7 @@ export default function SkillsPage() {
   if (!ready) {
     return (
       <main className="profile-page">
-        <Header />
+        <Header setup />
         <section className="profile-container"><p className="muted" role="status">{tr("Loading…")}</p></section>
       </main>
     );
@@ -77,7 +77,7 @@ export default function SkillsPage() {
 
   return (
     <main className="profile-page">
-      <Header />
+      <Header setup />
       <section className="profile-container">
         <div className="profile-card skills-card card-rise">
           <StepHero art="skills" eyebrow={tr("STEP 2 OF 3")} title={tr("Tell us what you're good at")} text={tr("Select the skills you already have.")} />

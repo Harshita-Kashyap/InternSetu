@@ -16,7 +16,7 @@ const NAV = [
   { href: "/account", label: "Account" },
 ];
 
-export default function Header({ label = "Profile setup" }: { label?: string }) {
+export default function Header({ label = "Profile setup", setup = false }: { label?: string; setup?: boolean }) {
   const tr = useT();
   const router = useRouter();
   const path = usePathname() ?? "";
@@ -29,18 +29,25 @@ export default function Header({ label = "Profile setup" }: { label?: string }) 
   return (
     <>
     <OfflineBanner />
-    <header className="profile-header">
+    <header className={`profile-header${setup ? " profile-header--setup" : ""}`}>
+      {setup ? (
+        <div className="profile-brand setup-brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="InternSetu" className="header-logo" />
+        </div>
+      ) : (
       <Link href="/home" className="profile-brand" aria-label="InternSetu home" onClick={leave}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.png" alt="InternSetu" className="header-logo" />
       </Link>
-      <nav className="header-nav" aria-label={tr("Main")}>
+      )}
+      {!setup && <nav className="header-nav" aria-label={tr("Main")}>
         {NAV.map((n) => (
           <Link key={n.href} href={n.href} className={active(n.href) ? "on" : ""} aria-current={active(n.href) ? "page" : undefined} onClick={leave}>
             {tr(n.label)}
           </Link>
         ))}
-      </nav>
+      </nav>}
       <div className="profile-header-right">
         <span className="header-label">{label}</span>
         <LanguageSwitcher />

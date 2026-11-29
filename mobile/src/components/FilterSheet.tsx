@@ -7,7 +7,6 @@ import { useTheme, Colors, fonts } from "../theme";
 
 type Props = { visible: boolean; title: string; options: string[]; single?: boolean; loading?: boolean; value: string[]; onChange: (v: string[]) => void; onClose: () => void };
 
-/** Bottom sheet with a searchable list. Multi-select by default; pass `single` to keep one value (used for the sector and city filters). */
 export default function FilterSheet({ visible, title, options, single, loading, value, onChange, onClose }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

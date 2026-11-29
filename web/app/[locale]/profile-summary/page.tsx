@@ -22,7 +22,7 @@ export default function ProfileSummaryPage() {
   if (!ready) {
     return (
       <main className="profile-page">
-        <Header />
+        <Header setup />
         <section className="profile-container"><p className="muted" role="status">{tr("Loading…")}</p></section>
       </main>
     );
@@ -59,7 +59,7 @@ export default function ProfileSummaryPage() {
 
   return (
     <main className="profile-page">
-      <Header />
+      <Header setup />
 
       <section className="profile-container">
         <div className="profile-card card-rise">
@@ -72,33 +72,16 @@ export default function ProfileSummaryPage() {
           </div>
 
           {missingItems.length > 0 && (
-            <div
-              role="alert"
-              style={{
-                padding: "14px",
-                marginBottom: "20px",
-                border: "1px solid #e8bd70",
-                borderRadius: "12px",
-                background: "#fff8e8",
-                color: "#714b0c",
-              }}
-            >
+            <div role="alert" className="review-alert">
               <strong>{tr("Your profile needs a few more details.")}</strong>
-              <p style={{ marginBottom: 0 }}>
+              <p>
                 {tr("Please complete")}: {missingItems.join(", ")}.
               </p>
             </div>
           )}
 
           <div className="profile-form">
-            <section
-              style={{
-                padding: "18px",
-                marginBottom: "16px",
-                border: "1px solid #e5e7eb",
-                borderRadius: "14px",
-              }}
-            >
+            <section className="review-section">
               <h2>{tr("Education")}</h2>
               <p><strong>{tr("Education level:")}</strong> {value(profile.education)}</p>
               <p><strong>{tr("Degree / qualification:")}</strong> {value(profile.degree)}</p>
@@ -108,20 +91,13 @@ export default function ProfileSummaryPage() {
                 className="register-button"
                 onClick={() => editSection("/profile")}
               >
-                Edit Education
+                {tr("Edit education")}
               </button>
             </section>
 
-            <section
-              style={{
-                padding: "18px",
-                marginBottom: "16px",
-                border: "1px solid #e5e7eb",
-                borderRadius: "14px",
-              }}
-            >
+            <section className="review-section">
               <h2>{tr("Skills")}</h2>
-              <p><strong>{tr("Skills:")}</strong> {skills.join(", ") || "Not provided"}</p>
+              <p><strong>{tr("Skills:")}</strong> {skills.join(", ") || tr("Not provided")}</p>
               <button
                 type="button"
                 className="register-button"
@@ -131,18 +107,11 @@ export default function ProfileSummaryPage() {
               </button>
             </section>
 
-            <section
-              style={{
-                padding: "18px",
-                marginBottom: "20px",
-                border: "1px solid #e5e7eb",
-                borderRadius: "14px",
-              }}
-            >
+            <section className="review-section">
               <h2>{tr("Internship preferences")}</h2>
               <p><strong>{tr("Preferred location:")}</strong> {value(profile.location)}</p>
-              <p><strong>{tr("Location preference:")}</strong> {profile.relocate === "nearby" ? tr("Nearby only") : profile.relocate === "selected" ? `${tr("Selected cities")}: ${(profile.preferredLocations ?? []).join(", ")}` : profile.relocate === "anywhere" ? tr("Can move anywhere") : "Not provided"}</p>
-              <p><strong>{tr("Preferred domains:")}</strong> {domains.join(", ") || "Not provided"}</p>
+              <p><strong>{tr("Location preference:")}</strong> {profile.relocate === "nearby" ? tr("Nearby only") : profile.relocate === "selected" ? `${tr("Selected cities")}: ${(profile.preferredLocations ?? []).join(", ")}` : profile.relocate === "anywhere" ? tr("Can move anywhere") : tr("Not provided")}</p>
+              <p><strong>{tr("Preferred domains:")}</strong> {domains.join(", ") || tr("Not provided")}</p>
               <button
                 type="button"
                 className="register-button"
@@ -154,7 +123,7 @@ export default function ProfileSummaryPage() {
 
             <button
               type="button"
-              className="primary-button"
+              className="profile-continue"
               onClick={getRecommendations}
             >
               {tr("Get recommendations")}
@@ -164,7 +133,6 @@ export default function ProfileSummaryPage() {
               type="button"
               className="register-button"
               onClick={() => router.push("/profile/preferences")}
-              style={{ marginTop: "10px" }}
             >
               {tr("Back to Preferences")}
             </button>

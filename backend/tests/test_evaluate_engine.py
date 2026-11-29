@@ -4,7 +4,7 @@ from app.scripts import evaluate_engine as ev
 def test_fairness_report_shape_and_coverage():
     r = ev.fairness("v2")
     assert r["overall"]["n"] == 700
-    assert r["overall"]["share_at_least_3"] == 1.0           # every candidate gets >= 3 results
+    assert r["overall"]["share_at_least_3"] == 1.0
     assert {"remote_district", "first_generation", "low_english", "archetype", "education_level"} <= set(r["groups"])
     for rv in r["review"]:
         assert rv["gap"] > 0 and rv["dimension"] in r["groups"]

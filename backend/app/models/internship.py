@@ -7,15 +7,15 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 from app.core.utils import utcnow
 
-MANDATORY = "mandatory"  # decides eligibility (REQ-4.4.2)
-PREFERRED = "preferred"  # only changes the score
+MANDATORY = "mandatory"
+PREFERRED = "preferred"
 
 
 class Internship(Base):
     __tablename__ = "internships"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    external_id: Mapped[str] = mapped_column(String(30), unique=True, index=True, nullable=False)  # ISU-000001
+    external_id: Mapped[str] = mapped_column(String(30), unique=True, index=True, nullable=False)
     company_name: Mapped[str] = mapped_column(String(200), nullable=False)
     title: Mapped[str] = mapped_column(String(250), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
@@ -46,4 +46,4 @@ class InternshipSkill(Base):
 
     internship_id: Mapped[int] = mapped_column(ForeignKey("internships.id", ondelete="CASCADE"), primary_key=True)
     skill_id: Mapped[str] = mapped_column(ForeignKey("taxonomy_entries.id"), primary_key=True, index=True)
-    kind: Mapped[str] = mapped_column(String(10), nullable=False)  # mandatory | preferred
+    kind: Mapped[str] = mapped_column(String(10), nullable=False)

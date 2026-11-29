@@ -22,7 +22,7 @@ def _warm_up():
             eng._get_tfidf()
             try:
                 eng._get_semantic()
-            except Exception:  # semantic model optional; hybrid falls back with a clear error
+            except Exception:
                 pass
     except Exception:
         pass
@@ -44,7 +44,7 @@ app = FastAPI(
     version="0.2.0",
 )
 
-app.add_middleware(RequestLogMiddleware)   # added first = inside CORS, so even a 500 answer carries CORS headers
+app.add_middleware(RequestLogMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,

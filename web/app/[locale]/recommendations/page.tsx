@@ -89,7 +89,6 @@ export default function RecommendationsPage() {
 
   const recs = data?.recommendations ?? [];
 
-  // Prepare and sort skills that would improve internship matches.
   const helpfulSkills = Array.from(
     new Map(
       (data?.skill_gap_summary ?? []).map((skill) => [
@@ -107,7 +106,6 @@ export default function RecommendationsPage() {
       <Header label={tr("Your recommendations")} />
 
       <section className="reco-wrap">
-        {/* Recommendations Hero */}
         <div className="reco-hero card-rise">
           <div>
             <Illustration name="results" className="login-hero" />
@@ -177,7 +175,6 @@ export default function RecommendationsPage() {
           </p>
         )}
 
-        {/* Closest Matches */}
         {!loading &&
           recs.length === 0 &&
           (data?.nearest?.length ?? 0) > 0 && (
@@ -228,7 +225,6 @@ export default function RecommendationsPage() {
           </section>
         )}
 
-        {/* Recommended Internships */}
         <div className="job-grid stagger">
           {recs.map((j) => (
             <article className="job-card" key={j.internship_id}>
@@ -335,7 +331,6 @@ export default function RecommendationsPage() {
             </article>
           ))}
         </div>
-
 
         {data?.disclaimer && (
           <p className="field-hint">{data.disclaimer}</p>

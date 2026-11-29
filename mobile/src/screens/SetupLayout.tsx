@@ -10,7 +10,6 @@ import { useTheme, Colors, fonts, shadow } from "../theme";
 
 type Props = { art?: ArtName; step: 1 | 2 | 3; eyebrow: string; title: string; subtitle: string; children: React.ReactNode; footer?: React.ReactNode };
 
-// Shared layout for the 3 profile-setup screens (mirrors .profile-card on the web).
 export default function SetupLayout({ art, step, eyebrow, title, subtitle, children, footer }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

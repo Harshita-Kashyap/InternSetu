@@ -8,7 +8,7 @@ from app.core.languages import LanguageCode
 
 
 class SettingsUpdate(BaseModel):
-    preferred_language: LanguageCode  # only used by the apps to pick the UI language
+    preferred_language: LanguageCode
 
 
 class UserResponse(BaseModel):

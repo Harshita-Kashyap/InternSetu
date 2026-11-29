@@ -27,7 +27,6 @@ def _ensure_table(db: Session):
     AppSetting.__table__.create(bind=db.get_bind(), checkfirst=True)
 
 
-# ------------------------------------------------------------------------------------------ weights
 def current_weights() -> dict:
     return {k: round(v * 100, 2) for k, v in WEIGHTS.items()}
 
@@ -65,7 +64,6 @@ def reset_weights(db: Session) -> dict:
     return set_weights(db, DEFAULT_WEIGHTS)
 
 
-# ------------------------------------------------------------------------------------------ taxonomy
 def _entry_out(e: TaxonomyEntry) -> dict:
     return {"id": e.id, "type": e.type, "name": e.name, "parent_id": e.parent_id, "is_active": e.is_active,
             "synonyms": sorted(s.synonym for s in e.synonyms)}
@@ -163,7 +161,6 @@ def resolve_flagged(db: Session, flag_id: int, entry_id: str | None) -> dict:
     return {"id": f.id, "status": f.status}
 
 
-# ------------------------------------------------------------------------------------------ CSV import
 CSV_COLUMNS = ["external_id", "company_name", "title", "description", "sector", "role", "location", "min_education",
                "degree", "field_of_study", "duration", "stipend_inr_per_month", "mandatory_skills", "preferred_skills",
                "application_url", "facilities"]
@@ -180,7 +177,7 @@ def _name_maps(db: Session) -> dict[str, dict[str, str]]:
 
 MAX_IMPORT_ROWS = 5000
 MAX_IMPORT_BYTES = 5_000_000
-MAX_MANDATORY_SKILLS = 2        # tracker #4: only 1-2 hard-mandatory skills per listing
+MAX_MANDATORY_SKILLS = 2
 MAX_TEXT = 200
 
 
@@ -321,7 +318,6 @@ def set_internship_active(db: Session, external_id: str, active: bool) -> dict:
     return {"internship_id": i.external_id, "is_active": i.is_active}
 
 
-# ------------------------------------------------------------------------------------------ stats / evaluation
 def stats(db: Session) -> dict:
     cnt = lambda stmt: db.scalar(select(func.count()).select_from(stmt.subquery())) or 0  # noqa: E731
     by_type = dict(db.execute(select(TaxonomyEntry.type, func.count()).where(TaxonomyEntry.is_active.is_(True)).group_by(TaxonomyEntry.type)).all())

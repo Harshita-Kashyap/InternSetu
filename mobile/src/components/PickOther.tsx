@@ -11,7 +11,6 @@ type Props = {
   searchPlaceholder?: string; otherPlaceholder?: string; limit?: number;
 };
 
-/** Searchable single choice from the taxonomy, plus "Other" with a free-text box. An unlisted saved value opens Other prefilled. */
 export default function PickOther({ label, options, loading, value, onChange, searchPlaceholder, otherPlaceholder, limit }: Props) {
   const s = useSetupStyles();
   const { t } = useI18n();

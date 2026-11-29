@@ -19,7 +19,7 @@ MIN_LEN_FOR_FUZZY_ACCEPT = 4
 @dataclass(frozen=True)
 class Match:
     entry_id: str | None
-    method: str  # exact | fuzzy | suggest | none
+    method: str
     score: float
 
     @property
@@ -31,7 +31,7 @@ class TaxonomyIndex:
     def __init__(self) -> None:
         self._norm: dict[str, dict[str, str]] = {}
         self._compact: dict[str, dict[str, str]] = {}
-        self.collisions: list[tuple[str, str, str]] = []  # (type, label, id) ignored because already used
+        self.collisions: list[tuple[str, str, str]] = []
 
     def add(self, entry_id: str, entry_type: str, labels: Iterable[str]) -> None:
         norm = self._norm.setdefault(entry_type, {})

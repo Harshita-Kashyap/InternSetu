@@ -32,7 +32,7 @@ class RequestLogMiddleware(BaseHTTPMiddleware):
         started = time.perf_counter()
         try:
             response = await call_next(request)
-        except Exception:  # an unexpected crash: log it with the traceback, answer with a clean JSON error
+        except Exception:
             ms = int((time.perf_counter() - started) * 1000)
             log.exception("request id=%s %s %s -> 500 (%d ms) unhandled error", rid, request.method, request.url.path, ms)
             response = JSONResponse(

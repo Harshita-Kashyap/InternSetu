@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useT } from "../../i18n/useT";
 
-/** Plain-words notice when the phone or computer loses its internet connection (#42). */
 export default function OfflineBanner() {
   const tr = useT();
   const [offline, setOffline] = useState(false);

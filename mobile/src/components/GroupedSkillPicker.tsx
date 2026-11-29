@@ -7,17 +7,16 @@ import { iconForCategory, orderCategories } from "../skillIcons";
 import type { TaxonomyItem } from "../api";
 
 type Props = {
-  skills: TaxonomyItem[];          // parent_id = skill category id
-  categories: TaxonomyItem[];      // skill categories
-  selected: string[];              // selected skill NAMES
+  skills: TaxonomyItem[];
+  categories: TaxonomyItem[];
+  selected: string[];
   onChange: (v: string[]) => void;
   loading?: boolean;
   placeholder?: string;
 };
 
-const PREVIEW = 8;   // skills shown before "Show all"
+const PREVIEW = 8;
 
-/** Skills as "umbrella" cards: each category is a rectangle holding its related skills, so people tap what they know without opening anything. */
 export default function GroupedSkillPicker({ skills, categories, selected, onChange, loading, placeholder = "Search…" }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);

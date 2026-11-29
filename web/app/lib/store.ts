@@ -7,7 +7,6 @@ export type Profile = {
   skills?: string[]; location?: string; preferredLocations?: string[]; relocate?: "nearby" | "selected" | "anywhere"; domains?: string[];
 };
 
-// Local cache only for things the backend has no field for (college, workMode) and as an offline fallback.
 const PROFILE_KEY = "internsetu_profile";
 const SESSION_KEY = "internsetu_session";
 
@@ -29,7 +28,6 @@ const namesOf = (items: { id: string; name: string }[], ids: string[]) => ids.ma
 const idsOf = (items: { id: string; name: string }[], names: string[]) =>
   names.map((n) => items.find((i) => i.name === n)?.id).filter(Boolean) as string[];
 
-/** Server profile (ids) -> UI profile (names), plus local-only fields. */
 export async function loadProfileRemote(): Promise<Profile> {
   const local = loadProfile();
   try {
@@ -49,12 +47,11 @@ export async function loadProfileRemote(): Promise<Profile> {
   } catch { return local; }
 }
 
-/** UI profile (names) -> PATCH /me/profile (ids). Throws Error with a user-facing message. */
 export async function saveProfileRemote(patch: Partial<Profile>) {
   const u: ProfileUpdate = {};
   if (patch.education) { const m = idsOf(await loadTax("education_level"), [patch.education]); if (m[0]) u.education_level_id = m[0]; }
   if (patch.degree) Object.assign(u, idOrOther(await loadTax("degree"), patch.degree, "degree_id", "degree_other"));
-  else if (patch.degree === "") { u.degree_id = null; u.degree_other = null; }   // moved to a level that has no degree: clear the old one
+  else if (patch.degree === "") { u.degree_id = null; u.degree_other = null; }
   if (patch.field) Object.assign(u, idOrOther(await loadTax("field_of_study"), patch.field, "field_of_study_id", "field_of_study_other"));
   else if (patch.field === "") { u.field_of_study_id = null; u.field_of_study_other = null; }
   if (patch.skills) u.skill_ids = idsOf(await loadTax("skill"), patch.skills);
@@ -62,15 +59,14 @@ export async function saveProfileRemote(patch: Partial<Profile>) {
   if (patch.location) {
     const cities = await loadTax("city");
     Object.assign(u, idOrOther(cities, patch.location, "home_location_id", "home_location_other"));
-    const home = findId(cities, patch.location);               // typed city: no id, no "home" credit, still never a gate
+    const home = findId(cities, patch.location);
     const mode = patch.relocate ?? "nearby";
     const extra = mode === "nearby" ? [] : idsOf(cities, patch.preferredLocations ?? []).filter((id) => id !== home);
-    u.preferred_location_ids = home ? [home, ...extra] : extra; // matching uses these as "preferred cities"
-    u.willing_to_relocate = mode === "anywhere";               // matching uses this as "open to relocate"
+    u.preferred_location_ids = home ? [home, ...extra] : extra;
+    u.willing_to_relocate = mode === "anywhere";
     u.willing_to_travel = mode !== "nearby";
   }
   if (Object.keys(u).length) await api.updateProfile(u);
   saveProfile(patch);
 }
 
-// Consent now lives on the server (api.consent / api.giveConsent / api.withdrawConsent).

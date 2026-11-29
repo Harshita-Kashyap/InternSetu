@@ -1,4 +1,3 @@
-// Lightweight i18n: English text is the key; hi/mr/bn fall back to English if a string is missing.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setFontScript } from "./theme";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
