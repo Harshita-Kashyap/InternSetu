@@ -14,7 +14,7 @@ Applications are always completed on the official PMIS portal. InternSetu never 
 
 > **Demo data only.** All candidates and internships in this release are synthetic. They are labelled **Demo data** in every app and language and are not official PMIS vacancies.
 >
-> Items in `[square brackets]` are placeholders to fill in before submission (team names, final numbers, links).
+
 
 ---
 
