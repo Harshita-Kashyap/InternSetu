@@ -477,4 +477,7 @@ Guide: Mrs. Swati Sharma, Department of CSE, SVIIT, Indore
 
 ## License
 
-`[Choose a license, e.g. MIT, or "Academic project, all rights reserved"]`
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
